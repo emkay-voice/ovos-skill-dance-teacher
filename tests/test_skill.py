@@ -16,7 +16,7 @@ def test_teach_me_the_waltz(skill):
     steps, ended = [], []
     skill.bus.on("ovos.dance_teacher.step", lambda m: steps.append(m.data))
     skill.bus.on("ovos.dance_teacher.ended", lambda m: ended.append(m.data))
-    skill.handle_dance(utterance("teach me the waltz"))
+    skill.handle_dance(utterance("let's dance the waltz"))
     assert skill.said[0] == "Let's dance the waltz."
     assert "1, 2, 3" in skill.said and skill.said[-1] == "Well danced!"
     assert skill.pages == ["SYSTEM_ImageFrame"] and steps[0]["dance"] == "waltz"
@@ -38,9 +38,28 @@ def test_the_band_plays_the_dance(skill):
     assert stops and stops[-1]["finish"]
 
 
+def test_a_lesson_with_the_band_getting_faster(skill):
+    asked, tempos = [], []
+
+    def band(message):
+        asked.append(message.data)
+        skill.bus.emit(message.response({"ok": True, "bar_start": 0.0, "top_start": 0.0, "tempo": message.data["tempo"],
+                                         "beats_per_bar": 3}))
+
+    def tempo(message):
+        tempos.append(message.data["tempo"])
+        skill.bus.emit(message.response({"ok": True, "bar_start": 0.0, "change_start": 0.0, "change_bar": 0,
+                                         "tempo": message.data["tempo"], "beats_per_bar": 3}))
+    skill.bus.on("ovos.jamband.background.start", band)
+    skill.bus.on("ovos.jamband.background.tempo", tempo)
+    skill.handle_lesson(utterance("teach me the waltz"))
+    assert "First watch: slowly, without music." in skill.said and skill.said[-1] == "Well danced!"
+    assert asked[0]["tempo"] == 72 and tempos and tempos[-1] == 90 and tempos == sorted(tempos)
+
+
 def test_which_dance(skill):
     skill.answers = ["salsa please"]
-    skill.handle_dance(utterance("teach me to dance"))
+    skill.handle_lesson(utterance("teach me to dance"))
     assert skill.said[0].startswith("Which dance?") and skill.said[1] == "Let's dance salsa."
 
 

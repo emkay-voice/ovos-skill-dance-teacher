@@ -12,18 +12,28 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""The teacher: dances one dance's basic step with you, in time.
+"""The teacher: a dance lesson, or just a dance, in time.
 
 Nothing here knows about OVOS. The skill hands in how to say something,
 how to show the dance (a "motion": which dance, from when, how fast - the
 skill draws its frames on the clock), the music and a Controls object.
 
-Timing: the dance starts on the music's top (the bar after the band's
-intro), and every count is put on the clock from there - not after the
-speech - so the counting keeps the pace of the music and the picture even
-when the voice is a little slow. Emkay counts the first rounds aloud (the
-dance's own counts: "one, two, three", "two, three, cha-cha-cha"), then
-lets you dance on your own; the picture keeps counting.
+A lesson goes:
+
+1. watch: the step slowly, without music, while Emkay tells how it goes;
+2. counted: slowly, Emkay counting, still without music;
+3. with the band, at the tempo to learn it at, counted;
+4. a little faster each time (the band changes its tempo on a bar line);
+5. the whole dance at its real tempo, on your own - and a last chord.
+
+"Slower" goes back a step, "again" does this step once more, "pause"
+holds until "continue". A dance without the lesson is the last steps
+only: with the band, counted at first, then on your own.
+
+Timing: every count is put on the clock from the music's bar lines (or
+the clock's, without music) - not after the speech - so the counting
+keeps the pace of the music and the picture even when the voice is a
+little slow.
 """
 import math
 import random
@@ -37,7 +47,15 @@ class Stopped(Exception):
 
 
 class Again(Exception):
-    """Start the dance again."""
+    """This part once more."""
+
+
+class Slower(Exception):
+    """Back a step: slower."""
+
+
+class Paused(Exception):
+    """Pause was asked for."""
 
 
 class Controls:
@@ -47,14 +65,27 @@ class Controls:
         self.wake = threading.Event()
         self.stopped = False
         self.again = False
+        self.slower = False
+        self.paused = False
+
+    def _set(self, name, value=True):
+        setattr(self, name, value)
+        self.wake.set()
 
     def stop(self):
-        self.stopped = True
-        self.wake.set()
+        self._set("stopped")
 
     def do_again(self):
-        self.again = True
-        self.wake.set()
+        self._set("again")
+
+    def go_slower(self):
+        self._set("slower")
+
+    def pause(self):
+        self._set("paused")
+
+    def resume(self):
+        self._set("paused", False)
 
     def wait(self, seconds):
         woken = self.wake.wait(seconds) if seconds > 0 else self.wake.is_set()
@@ -86,10 +117,38 @@ def join_list(items, word):
     return f"{', '.join(items[:-1])} {word} {items[-1]}"
 
 
-#: rounds counted aloud; then one word to dance on your own, then quiet
+#: rounds counted aloud in a dance without the lesson; then one word to dance on your own
 COUNTED_ROUNDS = 2
 #: beats of lead-in at least (the band's intro is whole bars, at least this long)
 LEAD_IN_BEATS = 6
+#: the watching step and the first counted one, this much of the tempo to learn at
+WATCH_SPEED, COUNT_SPEED = 0.6, 0.8
+#: the tempo steps from the tempo to learn at up to the dance's own
+FASTER_STEPS = 2
+MIN_TEMPO = 40
+
+
+def meter_of(dance):
+    return int(dance.get("meter", 3 if dance.get("style") in ("waltz", "viennese_waltz") else 4))
+
+
+def lesson_plan(dance):
+    """The lesson's parts: (kind, tempo, rounds, counted rounds)."""
+    slow, full = int(dance.get("slow") or dance["tempo"]), int(dance["tempo"])
+    plan = [("watch", max(MIN_TEMPO, round(slow * WATCH_SPEED)), 1, 0),
+            ("count", max(MIN_TEMPO, round(slow * COUNT_SPEED)), 1, 1),
+            ("band", slow, 2, 2)]
+    if full > slow:
+        for k in range(1, FASTER_STEPS + 1):
+            tempo = round(slow + (full - slow) * k / (FASTER_STEPS + 1))
+            plan.append(("faster", tempo, 2, 1))
+    plan.append(("routine", full, int(dance.get("rounds", 4)), 0))
+    return plan
+
+
+def dance_plan(dance):
+    """Just the dance: with the band at its own tempo, counted at first."""
+    return [("dance", int(dance["tempo"]), int(dance.get("rounds", 4)), COUNTED_ROUNDS)]
 
 
 class Teacher:
@@ -102,20 +161,24 @@ class Teacher:
             say: say(text, wait=True) - wait=False returns at once (a count).
             show: show(motion) - motion: {"dance", "start" (the clock's time of
                 beat 0), "beat" (seconds), "count_in" ([counts] before beat 0),
-                "frozen" (a clock time to stand still at) or none}.
-            music: (begin, end): begin(dance, tempo, intro_bars) starts the
-                band and returns {"top" (clock time the intro ends), "beat",
-                "bar"} or None; end() lets it end on a last chord.
+                "frozen" (true: stand still)}.
+            music: an object with begin(dance, tempo, intro) -> grid or None,
+                tempo(tempo) -> grid or None (a new tempo on the next bar line)
+                and end(); a grid is {"base" (the clock's time of a bar line),
+                "beat", "bar", "start" (when the dance may begin: after the
+                intro, or on the bar the new tempo begins)}. None: no music.
             voice_ahead: seconds a count is said early (a slow voice).
         """
         self.texts, self.dances = texts, dances
         self._say, self._show = say, show
         self.controls = controls
         self._clock = clock
-        self._begin, self._end = music or (lambda dance, tempo, intro: None, lambda: None)
+        self.music = music
         self.count_aloud = count_aloud
         self._pick = pick or random.choice
         self.voice_ahead = voice_ahead
+        self._grid = None            # the band's beat grid while it plays
+        self._tempo = None           # the band's tempo now
         self.status = {}
 
     # -- small pieces ------------------------------------------------------
@@ -124,9 +187,14 @@ class Teacher:
         c = self.controls
         if c.stopped:
             raise Stopped()
+        if c.paused:
+            raise Paused()
         if c.again:
             c.again = False
             raise Again()
+        if c.slower:
+            c.slower = False
+            raise Slower()
 
     def phrase(self, key, **values):
         text = self.texts["say"][key]
@@ -149,63 +217,141 @@ class Teacher:
                 return
             self.controls.wait(left)
 
-    # -- a dance -------------------------------------------------------------
+    def _ready(self, dance_id):
+        self._show({"dance": dance_id, "start": self._clock() + 3600, "beat": 1.0, "frozen": True})
+
+    # -- music ---------------------------------------------------------------
+
+    def _band(self, dance, tempo, intro):
+        """The band at `tempo`: started, or its tempo changed. The grid, or None."""
+        if not self.music:
+            return None
+        if self._grid is None:
+            self._grid = self.music.begin(dance, tempo, intro)
+        elif self._tempo != tempo:
+            self._grid = self.music.tempo(tempo) or self._grid
+        else:                          # the same tempo: from the next bar line
+            g = self._grid
+            now = self._clock()
+            nxt = g["base"] + math.ceil((now - g["base"]) / g["bar"] + 1e-9) * g["bar"]
+            self._grid = dict(g, start=nxt)
+        self._tempo = tempo if self._grid else None
+        return self._grid
+
+    def _silence(self, finish=False):
+        if self._grid is not None and self.music:
+            self.music.end(finish)
+        self._grid, self._tempo = None, None
+
+    # -- a lesson, or a dance ---------------------------------------------------
+
+    def lesson(self, dance_id):
+        self._run(dance_id, lesson_plan(self.dances[dance_id]), lesson=True)
 
     def run(self, dance_id):
+        self._run(dance_id, dance_plan(self.dances[dance_id]), lesson=False)
+
+    def _run(self, dance_id, plan, lesson):
         dance = self.dances[dance_id]
         words = self.texts["dances"][dance_id]
-        self._show({"dance": dance_id, "start": self._clock() + 3600, "beat": 1.0})     # ready, still
+        self._ready(dance_id)
         self.say(self.phrase("intro", name=words["name"]))
-        for line in words["how"]:
-            self.say(line)
-        while True:
-            try:
-                self._dance(dance_id, dance, words)
-                break
-            except Again:
-                self._end()
-                self._say(self.phrase("again"), True)
+        if not lesson:
+            for line in words["how"]:
+                self.say(line)
+        i = 0
+        try:
+            while i < len(plan):
+                kind, tempo, rounds, counted = plan[i]
+                self.status = {"dance": dance_id, "part": kind, "tempo": tempo}
+                try:
+                    self._part(dance_id, dance, words, kind, tempo, rounds, counted)
+                    i += 1
+                except Again:
+                    self._say(self.phrase("again"), True)
+                except Slower:
+                    back = max(0, i - 1)
+                    if kind not in ("watch", "count") and plan[back][0] in ("watch", "count"):
+                        back = i               # with the band: not back to no music - the band slower
+                        plan = plan[:i] + [(kind, max(MIN_TEMPO, round(tempo * 0.88)), rounds, counted)] + plan[i + 1:]
+                    i = back
+                    self._say(self.phrase("slower"), True)
+                except Paused:
+                    self._silence()
+                    self._ready(dance_id)
+                    self._say(self.phrase("paused"), True)
+                    while self.controls.paused and not self.controls.stopped:
+                        self.controls.wait(1.0)
+                    if self.controls.stopped:
+                        raise Stopped()
+                    self._say(self.phrase("continue"), True)
+        finally:
+            self._silence(finish=not self.controls.stopped)
         self.status = {}
-        self._show({"dance": dance_id, "start": self._clock() + 3600, "beat": 1.0})
+        self._ready(dance_id)
         self.say(self.phrase("well_done"))
 
-    def _dance(self, dance_id, dance, words):
-        tempo = int(dance.get("slow") or dance["tempo"])
-        meter = int(dance.get("meter", 3 if dance.get("style") in ("waltz", "viennese_waltz") else 4))
-        intro = max(2, math.ceil(LEAD_IN_BEATS / meter))
-        self.say(self.phrase("ready"))
-        music = None
-        try:
-            music = self._begin(dance, tempo, intro)
-            if music:
-                beat, top = music["beat"], music["top"]
+    def _part(self, dance_id, dance, words, kind, tempo, rounds, counted):
+        meter = meter_of(dance)
+        beats = dance["beats"]
+        count_in = words.get("count_in")
+        if kind in ("watch", "count"):
+            self._silence()
+            beat = 60.0 / tempo
+            if kind == "watch":
+                # the step slowly, while Emkay tells how it goes
+                self.say(self.phrase("watch"))
+                start = self._clock() + beat
+                self._show({"dance": dance_id, "start": start, "beat": beat})
+                for line in words["how"]:
+                    self.say(line)
+                done = math.ceil(max(1.0, (self._clock() - start) / (beats * beat)) - 1e-9)
+                self.until(start + max(rounds, done) * beats * beat)
+                self._ready(dance_id)
+                return
+            self.say(self.phrase("count_slow"))
+            top = self._clock() + LEAD_IN_BEATS * beat
+        else:
+            intro = max(2, math.ceil(LEAD_IN_BEATS / meter))
+            first = self._grid is None
+            say_first = {"band": "with_band", "faster": "faster", "routine": "full_tempo"}.get(kind)
+            if first and say_first:
+                self.say(self.phrase(say_first))
+            elif first:
+                self.say(self.phrase("ready"))
+            grid = self._band(dance, tempo, intro)
+            if grid:
+                beat = grid["beat"]
+                top = grid["start"]
+                if not first:          # a breather: say what comes, the dance from the bar after
+                    if say_first:
+                        self.say(self.phrase(say_first), wait=False)
+                    top += max(grid["bar"], 2 * beat if not count_in else 4 * beat)
             else:
                 beat = 60.0 / tempo
+                if not first and say_first:
+                    self.say(self.phrase(say_first), wait=False)
                 top = self._clock() + LEAD_IN_BEATS * beat
-            count_in = words.get("count_in")
-            counts = ["5", "6", "7", "8"] if count_in else []
-            self._show({"dance": dance_id, "start": top, "beat": beat, "count_in": counts})
-            # the lead-in: "five, six, seven, eight" (a line dance) or "ready ... and"
-            if count_in:
-                self.until(top - 4 * beat - self.voice_ahead)
-                if self.count_aloud:
-                    self.say(count_in, wait=False)
-            else:
-                self.until(top - 2 * beat - self.voice_ahead)
-                self.say(self.phrase("go"), wait=False)
-            rounds = int(dance.get("rounds", 4))
-            calls = [(float(at), text) for at, text in words.get("calls", [])]
-            beats = dance["beats"]
-            for r in range(rounds):
-                self.status = {"dance": dance_id, "round": r + 1, "of": rounds}
-                if r == COUNTED_ROUNDS and rounds > COUNTED_ROUNDS + 1:
-                    self.until(top + r * beats * beat - beat - self.voice_ahead)
-                    self.say(self.phrase("on_your_own"), wait=False)
-                for at, text in calls:
-                    self.until(top + (r * beats + at) * beat - self.voice_ahead)
-                    if self.count_aloud and r < COUNTED_ROUNDS:
-                        self.say(text, wait=False)
-            self.until(top + rounds * beats * beat)
-        finally:
-            if music:
-                self._end()
+        self._show({"dance": dance_id, "start": top, "beat": beat,
+                    "count_in": ["5", "6", "7", "8"] if count_in else []})
+        if count_in:
+            self.until(top - 4 * beat - self.voice_ahead)
+            if self.count_aloud:
+                self.say(count_in, wait=False)
+        else:
+            self.until(top - 2 * beat - self.voice_ahead)
+            self.say(self.phrase("go"), wait=False)
+        calls = [(float(at), text) for at, text in words.get("calls", [])]
+        for r in range(rounds):
+            self.status["round"] = r + 1
+            if kind == "dance" and r == counted and r > 0 and rounds > counted:
+                self.until(top + r * beats * beat - beat - self.voice_ahead)
+                self.say(self.phrase("on_your_own"), wait=False)
+            elif r == 0 and kind == "routine":
+                self.until(top - self.voice_ahead)
+                self.say(self.phrase("on_your_own"), wait=False)
+            for at, text in calls:
+                self.until(top + (r * beats + at) * beat - self.voice_ahead)
+                if self.count_aloud and r < counted:
+                    self.say(text, wait=False)
+        self.until(top + rounds * beats * beat)

@@ -26,7 +26,22 @@
   "or": "ou",
   "and": "e",
   "mirror_on": "Como num espelho: a sua esquerda fica à esquerda.",
-  "mirror_off": "Sem espelho."
+  "mirror_off": "Sem espelho.",
+  "watch": "Primeiro observe: devagar, sem música.",
+  "count_slow": "Agora devagar, e eu conto.",
+  "with_band": "Agora com a banda, ainda devagar.",
+  "faster": [
+   "Um pouco mais rápido.",
+   "E um pouco mais rápido.",
+   "Agora mais rápido."
+  ],
+  "full_tempo": "E agora no ritmo verdadeiro da dança!",
+  "slower": "Um pouco mais devagar.",
+  "paused": "Pausa. Diga continuar quando estiver pronto.",
+  "continue": [
+   "Vamos continuar.",
+   "E seguimos."
+  ]
  },
  "dances": {
   "waltz": {

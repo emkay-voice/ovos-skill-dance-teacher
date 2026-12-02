@@ -26,7 +26,22 @@
   "or": "or",
   "and": "and",
   "mirror_on": "Like in a mirror: your left is on the left.",
-  "mirror_off": "Not mirrored."
+  "mirror_off": "Not mirrored.",
+  "watch": "First watch: slowly, without music.",
+  "count_slow": "Now slowly, and I'll count.",
+  "with_band": "Now with the band, still slowly.",
+  "faster": [
+   "A little faster.",
+   "And a bit faster.",
+   "Faster now."
+  ],
+  "full_tempo": "And now at the dance's real tempo!",
+  "slower": "A bit slower.",
+  "paused": "Paused. Say continue when you're ready.",
+  "continue": [
+   "Let's go on.",
+   "And on we go."
+  ]
  },
  "dances": {
   "waltz": {

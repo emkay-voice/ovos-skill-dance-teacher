@@ -26,7 +26,22 @@
   "or": "o",
   "and": "i",
   "mirror_on": "Com en un mirall: la teva esquerra és a l'esquerra.",
-  "mirror_off": "Sense mirall."
+  "mirror_off": "Sense mirall.",
+  "watch": "Primer mira: a poc a poc, sense música.",
+  "count_slow": "Ara a poc a poc, i jo compto.",
+  "with_band": "Ara amb la banda, encara a poc a poc.",
+  "faster": [
+   "Una mica més ràpid.",
+   "I una mica més ràpid.",
+   "Ara més ràpid."
+  ],
+  "full_tempo": "I ara al tempo de debò del ball!",
+  "slower": "Una mica més lent.",
+  "paused": "En pausa. Digues continua quan estiguis a punt.",
+  "continue": [
+   "Continuem.",
+   "I endavant."
+  ]
  },
  "dances": {
   "waltz": {

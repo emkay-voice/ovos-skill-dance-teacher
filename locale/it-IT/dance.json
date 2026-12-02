@@ -26,7 +26,22 @@
   "or": "o",
   "and": "e",
   "mirror_on": "Come in uno specchio: la tua sinistra è a sinistra.",
-  "mirror_off": "Non a specchio."
+  "mirror_off": "Non a specchio.",
+  "watch": "Prima guarda: piano, senza musica.",
+  "count_slow": "Adesso piano, e conto io.",
+  "with_band": "Adesso con la band, ancora piano.",
+  "faster": [
+   "Un po' più veloce.",
+   "E ancora un po' più veloce.",
+   "Adesso più veloce."
+  ],
+  "full_tempo": "E adesso al vero tempo del ballo!",
+  "slower": "Un po' più piano.",
+  "paused": "In pausa. Di' continua quando sei pronto.",
+  "continue": [
+   "Andiamo avanti.",
+   "E via."
+  ]
  },
  "dances": {
   "waltz": {

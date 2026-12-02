@@ -26,7 +26,22 @@
   "or": "ou",
   "and": "e",
   "mirror_on": "Coma nun espello: a túa esquerda está á esquerda.",
-  "mirror_off": "Sen espello."
+  "mirror_off": "Sen espello.",
+  "watch": "Primeiro mira: amodo, sen música.",
+  "count_slow": "Agora amodo, e eu conto.",
+  "with_band": "Agora coa banda, aínda amodo.",
+  "faster": [
+   "Un pouco máis rápido.",
+   "E algo máis rápido.",
+   "Agora máis rápido."
+  ],
+  "full_tempo": "E agora ao ritmo de verdade do baile!",
+  "slower": "Un pouco máis amodo.",
+  "paused": "En pausa. Di continúa cando esteas listo.",
+  "continue": [
+   "Seguimos.",
+   "E adiante."
+  ]
  },
  "dances": {
   "waltz": {

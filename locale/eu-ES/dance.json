@@ -26,7 +26,22 @@
   "or": "edo",
   "and": "eta",
   "mirror_on": "Ispiluan bezala: zure ezkerra ezkerrean dago.",
-  "mirror_off": "Ispilurik gabe."
+  "mirror_off": "Ispilurik gabe.",
+  "watch": "Lehenik begiratu: poliki, musikarik gabe.",
+  "count_slow": "Orain poliki, eta nik zenbatuko dut.",
+  "with_band": "Orain taldearekin, oraindik poliki.",
+  "faster": [
+   "Pixka bat azkarrago.",
+   "Eta pixka bat azkarrago.",
+   "Orain azkarrago."
+  ],
+  "full_tempo": "Eta orain dantzaren benetako tempoan!",
+  "slower": "Pixka bat motelago.",
+  "paused": "Etenda. Esan jarraitu prest zaudenean.",
+  "continue": [
+   "Jarrai dezagun.",
+   "Eta aurrera."
+  ]
  },
  "dances": {
   "waltz": {

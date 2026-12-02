@@ -26,7 +26,22 @@
   "or": "o",
   "and": "y",
   "mirror_on": "Como en un espejo: tu izquierda está a la izquierda.",
-  "mirror_off": "Sin espejo."
+  "mirror_off": "Sin espejo.",
+  "watch": "Primero mira: despacio, sin música.",
+  "count_slow": "Ahora despacio, y yo cuento.",
+  "with_band": "Ahora con la banda, todavía despacio.",
+  "faster": [
+   "Un poco más rápido.",
+   "Y algo más rápido.",
+   "Ahora más rápido."
+  ],
+  "full_tempo": "¡Y ahora al ritmo de verdad del baile!",
+  "slower": "Un poco más despacio.",
+  "paused": "En pausa. Di continúa cuando estés listo.",
+  "continue": [
+   "Seguimos.",
+   "Y adelante."
+  ]
  },
  "dances": {
   "waltz": {

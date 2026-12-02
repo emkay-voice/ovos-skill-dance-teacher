@@ -26,7 +26,22 @@
   "or": "of",
   "and": "en",
   "mirror_on": "Als in een spiegel: jouw links is links.",
-  "mirror_off": "Niet gespiegeld."
+  "mirror_off": "Niet gespiegeld.",
+  "watch": "Eerst kijken: langzaam, zonder muziek.",
+  "count_slow": "Nu langzaam, en ik tel.",
+  "with_band": "Nu met de band, nog langzaam.",
+  "faster": [
+   "Iets sneller.",
+   "En nog wat sneller.",
+   "Nu sneller."
+  ],
+  "full_tempo": "En nu op het echte tempo van de dans!",
+  "slower": "Iets langzamer.",
+  "paused": "Pauze. Zeg verder als je klaar bent.",
+  "continue": [
+   "We gaan verder.",
+   "En door."
+  ]
  },
  "dances": {
   "waltz": {

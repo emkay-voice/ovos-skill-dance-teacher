@@ -26,7 +26,22 @@
   "or": "eller",
   "and": "og",
   "mirror_on": "Som i et spejl: din venstre er til venstre.",
-  "mirror_off": "Ikke spejlvendt."
+  "mirror_off": "Ikke spejlvendt.",
+  "watch": "Se først med: langsomt, uden musik.",
+  "count_slow": "Nu langsomt, og jeg tæller.",
+  "with_band": "Nu med bandet, stadig langsomt.",
+  "faster": [
+   "Lidt hurtigere.",
+   "Og lidt hurtigere.",
+   "Hurtigere nu."
+  ],
+  "full_tempo": "Og nu i dansens rigtige tempo!",
+  "slower": "Lidt langsommere.",
+  "paused": "Pause. Sig fortsæt, når du er klar.",
+  "continue": [
+   "Så fortsætter vi.",
+   "Og videre."
+  ]
  },
  "dances": {
   "waltz": {

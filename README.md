@@ -8,26 +8,28 @@ way dance teachers count, and has [ovos-skill-jamband](https://github.com/emkay-
 play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
-> **Status: a first alpha.** Five basic steps to dance with Emkay – waltz, cha-cha, swing, salsa and a
-> line dance of our own – with footprints, the figure, the counts and the band. Lessons that start slow
-> and get faster, couples, and the lanciers and square dance are next; the work is tracked in the issues
+> **Status: alpha.** Five basic steps to learn and dance with Emkay – waltz, cha-cha, swing, salsa and a
+> line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
+> slow and get faster. Couples, and the lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
 
 ```
-"teach me the waltz"            Emkay tells how the box step goes, the band plays its intro -
-                                "Ready, and" - and you dance it together: "1, 2, 3 ... 4, 5, 6"
-"let's dance the cha-cha"       "2, 3, cha-cha-cha"
+"teach me the waltz"            a lesson: the box step slowly while Emkay tells how it goes, then
+                                counted - "1, 2, 3 ... 4, 5, 6" - then with the band, a little faster
+                                each time, and at last the whole dance at its real tempo
+"let's dance the cha-cha"       just the dance, with the band: "2, 3, cha-cha-cha"
 "teach me the line dance"       counted in: "5, 6, 7, 8"
 "what dances do you know?"
+"slower" / "again"              back a step / this part once more
+"pause" / "continue"
 "mirror it"                     your left on the left, like a teacher facing the class - or not
 "just the feet"                 the footprints alone (say it again for the figure)
-"again" / "stop"
+"stop"
 
-"lær mig vals", "lad os danse cha-cha-cha", "spejlvend", "kun fødderne"   (Danish)
+"lær mig vals", "lad os danse cha-cha-cha", "langsommere", "spejlvend", "kun fødderne"   (Danish)
 ```
 
-Emkay counts the first two rounds aloud, then says "now on your own!" and lets you dance; the picture
-keeps counting. Without the jam band (or without a MIDI instrument) the dance is counted on the clock.
+Emkay counts the first rounds of each part aloud, then lets you dance; the picture keeps counting. Without the jam band (or without a MIDI instrument) the dance is counted on the clock.
 
 ![Every dance's steps](docs/steps.svg)
 
@@ -69,11 +71,15 @@ All of it in every Emkay language (those with at least 80 % of OVOS translated).
 
 1. Emkay shows the step slowly, without music, and tells what happens.
 2. Then slowly, counted.
-3. Then with music, at a slow tempo.
-4. Then a little faster each time, up to the dance's real tempo.
+3. Then with the band, at the tempo to learn it at (`slow` in the dance file), counted twice round.
+4. Then a little faster, twice, the band changing its tempo on a bar line – a bar to breathe, "a
+   little faster", and on.
+5. At last the whole dance at its real tempo, on your own, ending on the band's last chord.
 
-You can say "slower", "again", "just the feet", "mirror it", "pause", "stop". At the end the steps are
-put together into a small routine.
+You can say "slower" (back a step; with the band, the band a bit slower), "again" (this part once more),
+"pause" and "continue", "just the feet", "mirror it", "stop". A waltz lesson takes a minute and a half
+or so. When a dance has more figures than its basic step, they will be put together into a small
+routine here.
 
 ## The dances
 
@@ -111,8 +117,9 @@ started and that the feet never land on each other.
   `ovos.dance_teacher.ended` `{dance}` at the end.
 - The music: `ovos.jamband.background.start` with the dance's style, its slow tempo, an intro of at
   least two bars and `steady` (not turned down while Emkay counts); the dance starts on the band's
-  `top_start`, counted in `beats_per_bar`. Needs ovos-skill-jamband 0.3.0a9 for the dance styles and
-  3/4.
+  `top_start`, counted in `beats_per_bar`; `ovos.jamband.background.tempo` makes it faster in a
+  lesson, and the next part starts on the bar the new tempo begins on. Needs ovos-skill-jamband
+  0.3.0a10.
 
 ## Settings
 
@@ -121,8 +128,8 @@ started and that the feet never land on each other.
 
 ## What the jam band needs
 
-Done in ovos-skill-jamband 0.3.0a9: time signatures (3/4, 2/4) with `beats_per_bar` in the beat grid,
-and the new styles. Still to come: tempo changes while it plays. As it was planned:
+Done in ovos-skill-jamband 0.3.0a10: time signatures (3/4, 2/4) with `beats_per_bar` in the beat
+grid, the new styles, and tempo changes while it plays. As it was planned:
 
 The jam band played in 4/4, and the coach asks for its background music
 with `ovos.jamband.background.start` (style, tempo, parts, tune, intro, steady) and gets the beat grid
@@ -152,13 +159,13 @@ python tools/draw.py            # docs/steps.svg
 ```
 
 `drawing.py` draws the pictures from the step data (pure Python, it runs in Emkay's browser too),
-`teacher.py` dances a dance on the clock (nothing in it knows about OVOS), `__init__.py` is the skill.
+`teacher.py` gives a lesson or dances a dance on the clock (nothing in it knows about OVOS), `__init__.py` is the skill.
 
 ## Plan
 
 1. ~~Footprints and the figure, drawn from step data in time with the count.~~
 2. ~~The first basic steps (waltz, cha-cha, swing, salsa, a simple line dance) – with 3/4 in the jam band.~~
-3. Lessons: slow without music, counted, with music, up to tempo.
+3. ~~Lessons: slow without music, counted, with music, up to tempo.~~
 4. More dances and styles; couples with the leader and the follower.
 5. Lanciers, contra and square dance, with formations from above and Emkay as the caller.
 

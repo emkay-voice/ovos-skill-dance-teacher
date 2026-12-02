@@ -15,11 +15,12 @@
 """Dance teacher: learn to dance at home, by voice, with the steps on the
 screen and the jam band playing along.
 
-"teach me the waltz", "let's dance the cha-cha", "what dances do you know?"
-- Emkay tells how the step goes, the band plays its intro, and you dance
-the basic step together: footprints that light up on the beat, a dancing
-figure, and Emkay counting the dance's own counts. "Mirror it", "just the
-feet", "again" and "stop" while it runs. Made for Emkay, works on any
+"teach me the waltz" is a lesson: the step slowly while Emkay tells how
+it goes, then counted, then with the band - a little faster each time - up
+to the dance's own tempo. "Let's dance the cha-cha" just dances it, with
+the band. Footprints that light up on the beat, a dancing figure, and Emkay
+counting the dance's own counts. "Slower", "again", "pause", "continue",
+"mirror it", "just the feet" and "stop" while it runs. Made for Emkay, works on any
 OpenVoiceOS. See README.md.
 """
 import base64
@@ -53,7 +54,14 @@ DEFAULTS = {
     "music_volume": 40,
     "voice_ahead": 0.15,
 }
-CONTROLS = ("mirror", "feet", "again")
+CONTROLS = ("mirror", "feet", "again", "slower", "pause", "resume")
+
+
+class _Band:
+    """The jam band, as the teacher sees it: begin, tempo, end."""
+
+    def __init__(self, skill):
+        self.begin, self.tempo, self.end = skill._band_begin, skill._band_tempo, skill._band_end
 
 
 class DanceTeacherSkill(ConversationalSkill):
@@ -180,7 +188,14 @@ class DanceTeacherSkill(ConversationalSkill):
 
     # -- music: the jam band plays the dance ----------------------------------
 
-    def _music_begin(self, dance, tempo, intro):
+    def _grid(self, data):
+        """The band's beat grid on the teacher's clock (the band's is the wall clock)."""
+        beat = 60.0 / float(data["tempo"])
+        bar = beat * int(data.get("beats_per_bar", 4))
+        base = float(data["bar_start"]) - time.time() + self._clock()
+        return {"base": base, "beat": beat, "bar": bar}
+
+    def _band_begin(self, dance, tempo, intro):
         """The jam band plays the dance's style at `tempo`, after `intro`
         bars; the dance starts on its top. None: no music (no jam band, no
         MIDI instrument, or not wanted) - the teacher counts on the clock."""
@@ -197,22 +212,34 @@ class DanceTeacherSkill(ConversationalSkill):
         data = answer.data if answer else {}
         if not data.get("ok"):
             return None
-        beat = 60.0 / float(data["tempo"])
-        bar = beat * int(data.get("beats_per_bar", 4))
-        # the band's clock is the wall clock; the teacher's is the monotonic one
-        base = float(data["bar_start"]) - time.time() + self._clock()
-        top = base + float(data.get("top_start", data["bar_start"])) - float(data["bar_start"])
+        grid = self._grid(data)
+        grid["start"] = grid["base"] + float(data.get("top_start", data["bar_start"])) - float(data["bar_start"])
         self._music = True
-        return {"top": top, "beat": beat, "bar": bar}
+        return grid
 
-    def _music_end(self, finish=True):
+    def _band_tempo(self, tempo):
+        """The band a little faster (or slower) from the next bar line: the
+        new grid, its start the bar the new tempo begins on. None if the
+        band didn't answer (it plays on as it was)."""
+        if not self._music:
+            return None
+        answer = self.bus.wait_for_response(Message("ovos.jamband.background.tempo", {"tempo": tempo}),
+                                            "ovos.jamband.background.tempo.response", timeout=3)
+        data = answer.data if answer else {}
+        if not data.get("ok"):
+            return None
+        grid = self._grid(data)
+        grid["start"] = float(data.get("change_start", data["bar_start"])) - time.time() + self._clock()
+        return grid
+
+    def _band_end(self, finish=True):
         if self._music:
             self.bus.emit(Message("ovos.jamband.background.stop", {"finish": finish, "source": self.skill_id}))
         self._music = False
 
     # -- a dance ---------------------------------------------------------------
 
-    def _start(self, dance_id):
+    def _start(self, dance_id, lesson=False):
         texts = self._texts()
         with self._lock:
             if self._running:
@@ -227,16 +254,16 @@ class DanceTeacherSkill(ConversationalSkill):
         except (TypeError, ValueError):
             voice_ahead = DEFAULTS["voice_ahead"]
         self._teacher = Teacher(texts, DANCES, say=self._say, show=self._show, controls=self._controls,
-                                clock=self._clock, music=(self._music_begin, self._music_end),
+                                clock=self._clock, music=_Band(self),
                                 count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead)
         completed = False
         try:
-            self._teacher.run(dance_id)
+            (self._teacher.lesson if lesson else self._teacher.run)(dance_id)
             completed = True
         except Stopped:
             pass
         finally:
-            self._music_end(finish=completed)
+            self._band_end(finish=completed)
             self._end_screen(dance_id)
             with self._lock:
                 self._running = None
@@ -245,8 +272,15 @@ class DanceTeacherSkill(ConversationalSkill):
     def _names(self, texts, ids):
         return [texts["dances"][i]["name"] for i in ids]
 
+    @intent_handler("lesson.intent")
+    def handle_lesson(self, message):
+        self._from(message, lesson=True)
+
     @intent_handler("dance.intent")
     def handle_dance(self, message):
+        self._from(message, lesson=False)
+
+    def _from(self, message, lesson):
         texts = self._texts()
         dance_id = find_dance(message.data.get("utterance", ""), texts)
         if dance_id is None:
@@ -257,7 +291,7 @@ class DanceTeacherSkill(ConversationalSkill):
         if dance_id is None:
             self.speak(texts["say"]["unknown"])
             return
-        self._start(dance_id)
+        self._start(dance_id, lesson)
 
     @intent_handler("list.intent")
     def handle_list(self, message):
@@ -299,6 +333,12 @@ class DanceTeacherSkill(ConversationalSkill):
             self._redraw()
         elif command == "again":
             self._controls.do_again()
+        elif command == "slower":
+            self._controls.go_slower()
+        elif command == "pause":
+            self._controls.pause()
+        elif command == "resume":
+            self._controls.resume()
 
     def can_stop(self, message):
         return self._running is not None

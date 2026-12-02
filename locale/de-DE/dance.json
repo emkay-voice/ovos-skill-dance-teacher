@@ -26,7 +26,22 @@
   "or": "oder",
   "and": "und",
   "mirror_on": "Wie im Spiegel: dein Links ist links.",
-  "mirror_off": "Nicht gespiegelt."
+  "mirror_off": "Nicht gespiegelt.",
+  "watch": "Erst zuschauen: langsam, ohne Musik.",
+  "count_slow": "Jetzt langsam, und ich zähle.",
+  "with_band": "Jetzt mit der Band, noch langsam.",
+  "faster": [
+   "Ein bisschen schneller.",
+   "Und etwas schneller.",
+   "Jetzt schneller."
+  ],
+  "full_tempo": "Und jetzt im richtigen Tempo des Tanzes!",
+  "slower": "Etwas langsamer.",
+  "paused": "Pause. Sag weiter, wenn du bereit bist.",
+  "continue": [
+   "Weiter geht's.",
+   "Und weiter."
+  ]
  },
  "dances": {
   "waltz": {

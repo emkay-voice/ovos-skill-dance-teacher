@@ -1,78 +1,144 @@
-"""The teacher on a fake clock: the counts come on their beats."""
+"""The teacher on a fake clock: the counts come on their beats, a lesson
+goes from slow to the dance's own tempo."""
+import math
+
+import pytest
+
 from ovos_skill_dance_teacher.drawing import DANCES
-from ovos_skill_dance_teacher.teacher import Controls, Stopped, Teacher
+from ovos_skill_dance_teacher.teacher import Controls, Stopped, Teacher, lesson_plan
 
 from conftest import FakeClock
 
 
+class Band:
+    """A jam band on the fake clock: a grid of bars, a tempo change on the next bar line."""
+
+    def __init__(self, clock, meter=4):
+        self.clock, self.meter = clock, meter
+        self.calls = []
+
+    def _grid(self, tempo, base):
+        beat = 60.0 / tempo
+        return {"base": base, "beat": beat, "bar": beat * self.meter}
+
+    def begin(self, dance, tempo, intro):
+        self.calls.append(("begin", dance["style"], tempo, intro))
+        g = self._grid(tempo, self.clock())
+        g["start"] = g["base"] + intro * g["bar"]
+        self.g = g
+        return dict(g)
+
+    def tempo(self, tempo):
+        self.calls.append(("tempo", tempo))
+        old = self.g
+        nxt = old["base"] + math.ceil((self.clock() - old["base"]) / old["bar"] + 1e-9) * old["bar"]
+        g = self._grid(tempo, nxt)
+        g["start"] = nxt
+        self.g = g
+        return dict(g)
+
+    def end(self, finish=True):
+        self.calls.append(("end", finish))
+
+
 class Run:
-    def __init__(self, texts, music=True, stop_at=None):
+    def __init__(self, texts, music=True, at=None):
         self.clock = FakeClock()
         self.said, self.shown = [], []
         self.controls = Controls()
-        self.stop_at = stop_at
+        self.at = dict(at or {})
         controls, clock = self.controls, self.clock
 
         def wait(seconds):
             clock.t += max(seconds, 0.01)
-            if self.stop_at is not None and clock.t >= self.stop_at:
-                controls.stopped = True
+            for when in sorted(self.at):
+                if clock.t >= when:
+                    getattr(controls, self.at.pop(when))()
             return False
         controls.wait = wait
-        self.music_calls = []
-
-        def begin(dance, tempo, intro):
-            self.music_calls.append((dance["style"], tempo, intro))
-            beat = 60.0 / tempo
-            return {"top": self.clock() + intro * 3 * beat, "beat": beat, "bar": 3 * beat} if music else None
-
-        self.ended = []
+        self.band = Band(clock, 3) if music else None
         self.teacher = Teacher(texts, DANCES, say=lambda text, wait=True: self.said.append((round(clock.t, 3), text, wait)),
                                show=self.shown.append, controls=controls, clock=clock,
-                               music=(begin, lambda: self.ended.append(clock.t)), pick=lambda o: o[0])
+                               music=self.band, pick=lambda o: o[0])
+
+    def counts(self):
+        return [(t, text) for t, text, wait in self.said if not wait]
+
+    def texts(self):
+        return [text for _t, text, _w in self.said]
 
 
-def test_a_waltz_counted_on_the_beat(texts):
+def test_a_dance_counted_on_the_beat(texts):
     r = Run(texts["en-US"])
     r.teacher.run("waltz")
-    style, tempo, intro = r.music_calls[0]
-    assert style == "waltz" and tempo == DANCES["waltz"]["slow"] and intro >= 2
+    _, style, tempo, intro = r.band.calls[0]
+    assert style == "waltz" and tempo == DANCES["waltz"]["tempo"] and intro >= 2
     beat = 60.0 / tempo
-    dance = [m for m in r.shown if m.get("beat") == beat][0]
-    top = dance["start"]
-    counts = [(t, text) for t, text, wait in r.said if not wait]
+    top = [m for m in r.shown if m.get("beat") == beat][0]["start"]
+    counts = r.counts()
     assert counts[0] == (round(top - 2 * beat, 3), "Ready, and")
     ones = [t for t, text in counts if text == "1, 2, 3"]
-    fours = [t for t, text in counts if text == "4, 5, 6"]
-    assert ones[0] == round(top, 3) and fours[0] == round(top + 3 * beat, 3)
-    assert ones[1] == round(top + 6 * beat, 3)
-    assert len(ones) == 2                               # two rounds counted, then on your own
-    assert any(text == "Now on your own!" for _, text in counts)
-    assert r.ended and r.said[-1][1] == "Well danced!"
+    assert ones[0] == round(top, 3) and ones[1] == round(top + 6 * beat, 3) and len(ones) == 2
+    assert (round(top + 3 * beat, 3), "4, 5, 6") in counts
+    assert "Now on your own!" in r.texts()
+    assert r.band.calls[-1] == ("end", True) and r.said[-1][1] == "Well danced!"
+
+
+def test_a_lesson_from_slow_to_the_real_tempo(texts):
+    r = Run(texts["en-US"])
+    r.teacher.lesson("waltz")
+    said = r.texts()
+    for key in ("watch", "count_slow", "with_band", "full_tempo"):
+        assert texts["en-US"]["say"][key] in said, key
+    assert "A little faster." in said
+    # the step was told while it moved slowly, before any music
+    assert said.index(texts["en-US"]["dances"]["waltz"]["how"][0]) < said.index("Now slowly, and I'll count.")
+    plan = lesson_plan(DANCES["waltz"])
+    tempos = [c[2] if c[0] == "begin" else c[1] for c in r.band.calls if c[0] in ("begin", "tempo")]
+    assert tempos == [t for kind, t, _, _ in plan if kind not in ("watch", "count")]
+    assert tempos == sorted(tempos) and tempos[0] == DANCES["waltz"]["slow"] and tempos[-1] == DANCES["waltz"]["tempo"]
+    assert r.band.calls[-1] == ("end", True)
+    # each faster part starts a bar after the band changed its tempo, its counts on the new beat
+    dances = [m for m in r.shown if not m.get("frozen")]
+    assert [round(60 / m["beat"]) for m in dances][-4:] == tempos[-4:]
+
+
+def test_slower_goes_back_a_step(texts):
+    r = Run(texts["en-US"], at={160.0: "go_slower"})
+    r.teacher.lesson("chacha")
+    assert "A bit slower." in r.texts()
+    tempos = [c[2] if c[0] == "begin" else c[1] for c in r.band.calls if c[0] in ("begin", "tempo")]
+    assert any(b < a for a, b in zip(tempos, tempos[1:]))       # it went down once
+    assert tempos[-1] == DANCES["chacha"]["tempo"]
+
+
+def test_pause_and_continue(texts):
+    r = Run(texts["en-US"], at={105.0: "pause", 112.0: "resume"})
+    r.teacher.run("salsa")
+    said = r.texts()
+    assert "Paused. Say continue when you're ready." in said and "Let's go on." in said
+    begins = [c for c in r.band.calls if c[0] == "begin"]
+    assert len(begins) == 2 and ("end", False) in r.band.calls      # the band stopped, and began again
 
 
 def test_a_line_dance_is_counted_in(texts):
     r = Run(texts["da-DK"])
     r.teacher.run("line_dance")
-    beat = 60.0 / DANCES["line_dance"]["slow"]
+    beat = 60.0 / DANCES["line_dance"]["tempo"]
     top = [m for m in r.shown if m.get("count_in")][0]["start"]
-    counts = [(t, text) for t, text, wait in r.said if not wait]
+    counts = r.counts()
     assert counts[0] == (round(top - 4 * beat, 3), "5, 6, 7, 8")
     assert (round(top, 3), "vine til højre") in counts
 
 
 def test_without_music_on_the_clock(texts):
     r = Run(texts["en-US"], music=False)
-    r.teacher.run("salsa")
-    assert not r.ended
-    assert any(text == "5, 6, 7" for _, text, _ in r.said)
+    r.teacher.lesson("salsa")
+    assert any(text == "5, 6, 7" for _, text, _ in r.said) and r.said[-1][1] == "Well danced!"
 
 
 def test_stop(texts):
-    r = Run(texts["en-US"], stop_at=110.0)
-    try:
+    r = Run(texts["en-US"], at={110.0: "stop"})
+    with pytest.raises(Stopped):
         r.teacher.run("chacha")
-        assert False, "it should stop"
-    except Stopped:
-        pass
-    assert r.ended                                      # the music stops too
+    assert ("end", False) in r.band.calls                 # the music stops too, at once
