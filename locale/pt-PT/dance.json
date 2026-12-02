@@ -529,6 +529,28 @@
     "Filas para a frente e para trás, do-si-do, swing, rodas de quatro e pelo salão. As marcações são em inglês, como na contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "os giros da valsa vienense",
+   "names": [
+    "giros da valsa vienense",
+    "giro natural",
+    "giros naturais"
+   ],
+   "how": [
+    "O giro natural: à frente com o direito girando, para o lado com o esquerdo, junta; depois atrás com o esquerdo girando, para o lado com o direito, junta.",
+    "Uma volta inteira para a direita a cada dois compassos – a bússola dá a volta toda. Aprende primeiro a caixa que gira."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

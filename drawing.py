@@ -636,7 +636,8 @@ SET_MOVES = ("honour_partner", "honour_corner", "circle_left", "circle_right", "
              "swing", "promenade", "heads_forward_back", "sides_forward_back", "heads_cross", "sides_cross",
              "ladies_center", "wait", "lines_forward_back", "down_hall", "circle4_left", "circle4_right",
              "heads_turn_opposite", "sides_turn_opposite", "all_forward_back", "ladies_star", "gents_star",
-             "heads_visit_right", "heads_visit_left", "sides_visit_right", "sides_visit_left", "grand_chain")
+             "heads_visit_right", "heads_visit_left", "sides_visit_right", "sides_visit_left", "grand_chain",
+             "progress")
 
 
 def _home(formation="square"):
@@ -657,13 +658,28 @@ def _home(formation="square"):
 
 def load_set(d):
     d.setdefault("_raw", [dict(m) for m in d["moves"]])
+    if any(m["move"] == "progress" for m in d["moves"]) and int(d.get("rounds", 1)) > 1:
+        # a contra dance moves on: the whole dance, round after round, each
+        # round's progression pairing the couples the other way
+        rounds = int(d["rounds"])
+        unrolled = []
+        for r in range(rounds):
+            for m in d["_raw"]:
+                m = dict(m)
+                if m["move"] == "progress":
+                    m["pairs"] = "ends" if r % 2 else "all"
+                if r and m.get("first_round_only"):
+                    continue
+                unrolled.append(m)
+        d["moves"], d["rounds"] = unrolled, 1
     moves = []
     at = 0.0
     tour = 0
     for m in d["moves"]:
         tour = int(m.get("tour") or tour)
         moves.append({"move": m["move"], "beats": float(m["beats"]), "call": m.get("call", ""), "at": at,
-                      "again": bool(m.get("again")), "tour": tour, "starts_tour": bool(m.get("tour"))})
+                      "again": bool(m.get("again")), "tour": tour, "starts_tour": bool(m.get("tour")),
+                      "pairs": m.get("pairs", "all")})
         at += float(m["beats"])
     d["moves"], d["beats"] = moves, at
     d["steps"], d["start"], d["travel"] = [], {}, (0.0, 0.0)
@@ -671,7 +687,7 @@ def load_set(d):
     starts = []
     for m in moves:
         starts.append(list(pos))
-        pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
+        pos = [_move_at(m["move"], pos, i, 1.0, m["pairs"]) for i in range(8)]
     d["_starts"] = starts
     return d
 
@@ -696,11 +712,23 @@ def _opposite(i):
     return 2 * ((i // 2 + 2) % 4) + (1 - i % 2)
 
 
-def _move_at(move, pos, i, t):
+def _move_at(move, pos, i, t, pairs="all"):
     """Where dancer i is a part t (0-1) into `move`, from `pos` (everyone at the start)."""
     p = pos[i]
     e = t * t * (3 - 2 * t)
     couple = i // 2
+    if move == "progress":                         # contra: neighbouring couples pass and change places
+        rows = sorted({round(q[1], 3) for q in pos})
+        row = rows.index(round(p[1], 3))
+        if pairs == "all":                         # 1-2 and 3-4 change places
+            other = row + 1 if row % 2 == 0 else row - 1
+        else:                                      # the middle couples; the ends wait out
+            other = {1: 2, 2: 1}.get(row, row)
+        if other == row or other >= len(rows):
+            return p
+        dy = rows[other] - p[1]
+        bow = 0.3 * math.sin(math.pi * e) * (1 if dy > 0 else -1) * (1 if p[0] < 0 else -1)
+        return p[0] + bow, p[1] + dy * e
     if move in ("heads_turn_opposite", "sides_turn_opposite"):   # forward, turn the one opposite, back
         if (couple in (0, 2)) != (move == "heads_turn_opposite"):
             return p
@@ -764,7 +792,9 @@ def _move_at(move, pos, i, t):
     if move == "down_hall":                        # all in a line of four down the hall and back
         return p[0], p[1] + 0.9 * math.sin(math.pi * e)
     if move in ("circle4_left", "circle4_right"):  # two couples in a ring of four, half round
-        group = [j for j in range(8) if j // 4 == i // 4]
+        rows = sorted({round(q[1], 3) for q in pos})           # with the neighbours where you stand now
+        mine = rows.index(round(p[1], 3)) // 2
+        group = [j for j in range(8) if rows.index(round(pos[j][1], 3)) // 2 == mine]
         mid = (sum(pos[j][0] for j in group) / 4, sum(pos[j][1] for j in group) / 4)
         return _rot(p, mid, (-180 if move == "circle4_left" else 180) * e)
     if move == "ladies_center":                    # the followers in to the middle and back
@@ -786,7 +816,7 @@ def set_state(dance, beat):
         if m["at"] <= b < m["at"] + m["beats"]:
             t = (b - m["at"]) / m["beats"]
             start = dance["_starts"][k]
-            pos = [_move_at(m["move"], start, i, t) for i in range(8)]
+            pos = [_move_at(m["move"], start, i, t, m["pairs"]) for i in range(8)]
             return {"pos": pos, "move": m, "t": t, "index": k, "beat_in": b - m["at"], "start": start}
     return {"pos": home, "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
 
@@ -826,7 +856,7 @@ def set_body(dance, beat, mirror=True, part="leader", count_in=None):
         out.append(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
         out.append(_arrow(at((SET_SIDE * 0.92, -0.6)), at((SET_SIDE * 0.92, 0.4)), GREY))
     elif m is not None:
-        end = [_move_at(m["move"], st["start"], i, 1.0) for i in range(8)]
+        end = [_move_at(m["move"], st["start"], i, 1.0, m["pairs"]) for i in range(8)]
         for i in range(8):
             a, b = st["start"][i], end[i]
             if math.hypot(a[0] - b[0], a[1] - b[1]) > 0.3:

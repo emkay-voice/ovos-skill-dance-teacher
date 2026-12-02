@@ -1,0 +1,23 @@
+{
+ "_about": "The Viennese waltz's natural turns, the leader's part: forward with the right turning, side with the left, close the right; back with the left turning, side with the right, close the left - a whole turn to the right every two bars, round and round down the floor. Learn the turning box first.",
+ "title": "Viennese waltz – natural turns",
+ "style": "viennese_waltz",
+ "tempo": 174,
+ "slow": 120,
+ "beats": 6,
+ "arms": "frame",
+ "rounds": 8,
+ "wall_turn": 360,
+ "turning": "continuous",
+ "rise": [0, 0.6, 1, 0, 0.6, 1],
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "L",
+ "steps": [
+  {"at": 0, "foot": "R", "to": [0.4, 1.1], "count": "1"},
+  {"at": 1, "foot": "L", "to": [-1.2, 1.1], "count": "2"},
+  {"at": 2, "foot": "R", "to": [-0.4, 1.1], "count": "3"},
+  {"at": 3, "foot": "L", "to": [-1.2, 0], "count": "4"},
+  {"at": 4, "foot": "R", "to": [0.4, 0], "count": "5"},
+  {"at": 5, "foot": "L", "to": [-0.4, 0], "count": "6"}
+ ]
+}

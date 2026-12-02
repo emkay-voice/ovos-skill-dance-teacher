@@ -1,14 +1,14 @@
 {
- "_about": "A first contra dance: four couples in two long lines, facing your partner across - leaders on the left, couple 1 at the bottom, nearest you. Called in English, as contra dance is, two beats before each figure. A simple one that comes home at the end; the progression down the line comes later.",
+ "_about": "A first contra dance: four couples in two long lines, facing your partner across - leaders on the left, couple 1 at the bottom, nearest you. Called in English, as contra dance is, two beats before each figure. At the end of each round the couples pass and move on a place along the line, as in a real contra - the ends wait out every other round - so you dance with new neighbours.",
  "title": "Contra dance – a first one",
  "kind": "set",
  "formation": "longways",
  "style": "country",
  "tempo": 116,
  "slow": 92,
- "rounds": 2,
+ "rounds": 4,
  "moves": [
-  {"move": "honour_partner", "beats": 4, "call": "Bow to your partner"},
+  {"move": "honour_partner", "beats": 4, "call": "Bow to your partner", "first_round_only": true},
   {"move": "lines_forward_back", "beats": 8, "call": "Long lines forward and back"},
   {"move": "dosido", "beats": 8, "call": "Do-si-do your partner"},
   {"move": "swing", "beats": 8, "call": "Partner swing"},
@@ -17,6 +17,6 @@
   {"move": "down_hall", "beats": 8, "call": "Everybody down the hall and back"},
   {"move": "lines_forward_back", "beats": 8, "call": "Long lines forward and back"},
   {"move": "swing", "beats": 8, "call": "And swing your partner"},
-  {"move": "wait", "beats": 4, "call": ""}
+  {"move": "progress", "beats": 8, "call": "Pass through, and on to the next"}
  ]
 }

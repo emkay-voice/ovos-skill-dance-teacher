@@ -529,6 +529,28 @@
     "Ilarak aurrera eta atzera, do-si-do, swing, laukoen biribilak eta aretoan behera. Ingelesez deitzen da, contra dance-n bezala."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "Vienako baltsaren birak",
+   "names": [
+    "vienako baltsaren birak",
+    "bira naturala",
+    "bira naturalak"
+   ],
+   "how": [
+    "Bira naturala: aurrera eskuinarekin biratuz, albora ezkerrarekin, elkartu; gero atzera ezkerrarekin biratuz, albora eskuinarekin, elkartu.",
+    "Bira oso bat eskuinera bi konpasero: iparrorratzak itzuli osoa ematen du. Ikasi lehenik biraka doan kaxa."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

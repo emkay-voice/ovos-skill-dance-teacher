@@ -531,6 +531,29 @@
     "Files endavant i enrere, do-si-do, swing, rotllanes de quatre i per la sala. Es canta en anglès, com la contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "els girs del vals vienès",
+   "names": [
+    "girs del vals vienès",
+    "girs del vals vienes",
+    "gir natural",
+    "girs naturals"
+   ],
+   "how": [
+    "El gir natural: endavant amb el dret girant, al costat amb l'esquerre, ajunta; després enrere amb l'esquerre girant, al costat amb el dret, ajunta.",
+    "Una volta sencera a la dreta cada dos compassos: la brúixola fa tota la volta. Aprèn primer la caixa que gira."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

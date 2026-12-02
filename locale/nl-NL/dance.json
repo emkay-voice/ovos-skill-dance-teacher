@@ -530,6 +530,28 @@
     "Rijen naar voren en terug, do-si-do, swing, kringen van vier en de zaal door. De calls zijn in het Engels, zoals bij contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "de draaien van de Weense wals",
+   "names": [
+    "weense wals draaien",
+    "rechtsom draaien",
+    "natural turn"
+   ],
+   "how": [
+    "De draai naar rechts: vooruit met rechts en draaien, opzij met links, sluiten; dan achteruit met links en draaien, opzij met rechts, sluiten.",
+    "Een hele draai naar rechts elke twee maten – het kompas gaat helemaal rond. Leer eerst de draaiende box."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

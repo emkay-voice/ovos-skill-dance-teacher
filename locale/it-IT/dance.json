@@ -528,6 +528,28 @@
     "File avanti e indietro, do-si-do, swing, cerchi da quattro e giù per la sala. Si chiama in inglese, come nella contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "le rotazioni del valzer viennese",
+   "names": [
+    "rotazioni del valzer viennese",
+    "giro naturale",
+    "giri naturali"
+   ],
+   "how": [
+    "Il giro naturale: avanti col destro girando, di lato col sinistro, chiudi; poi indietro col sinistro girando, di lato col destro, chiudi.",
+    "Un giro intero a destra ogni due battute: la bussola fa tutto il giro. Impara prima il box che gira."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

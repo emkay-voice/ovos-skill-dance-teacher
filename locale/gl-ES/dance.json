@@ -529,6 +529,28 @@
     "Filas adiante e atrás, do-si-do, swing, rodas de catro e polo salón. Cántase en inglés, coma a contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "os xiros da valsa vienesa",
+   "names": [
+    "xiros da valsa vienesa",
+    "xiro natural",
+    "xiros naturais"
+   ],
+   "how": [
+    "O xiro natural: adiante co dereito xirando, ao lado co esquerdo, xunta; despois atrás co esquerdo xirando, ao lado co dereito, xunta.",
+    "Unha volta enteira á dereita cada dous compases: o compás dá toda a volta. Aprende primeiro a caixa que xira."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

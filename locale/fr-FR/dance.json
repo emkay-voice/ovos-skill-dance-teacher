@@ -529,6 +529,29 @@
     "Lignes en avant et en arrière, do-si-do, swing, rondes à quatre et le long de la salle. Les annonces sont en anglais, comme en contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "les tours de la valse viennoise",
+   "names": [
+    "tours de la valse viennoise",
+    "tour à droite",
+    "tours à droite",
+    "natural turn"
+   ],
+   "how": [
+    "Le tour à droite : en avant du droit en tournant, côté du gauche, on ramène ; puis en arrière du gauche en tournant, côté du droit, on ramène.",
+    "Un tour complet à droite toutes les deux mesures – la boussole fait tout le tour. Apprends d'abord la boîte tournante."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

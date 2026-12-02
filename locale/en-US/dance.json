@@ -547,6 +547,29 @@
     "Lines forward and back, do-si-do, swing, circles of four and down the hall. The calls are in English, as contra dance is called."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "the Viennese waltz turns",
+   "names": [
+    "viennese waltz turns",
+    "viennese turns",
+    "natural turns",
+    "the natural turn"
+   ],
+   "how": [
+    "The natural turn: forward with your right, turning, side with your left, close; then back with your left, turning, side with your right, close.",
+    "A whole turn to the right every two bars – the compass goes all the way round. Learn the turning box first."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

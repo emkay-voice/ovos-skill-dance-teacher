@@ -531,6 +531,29 @@
     "Filas adelante y atrás, do-si-do, swing, corros de cuatro y por el salón. Se canta en inglés, como la contra dance."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "los giros del vals vienés",
+   "names": [
+    "giros del vals vienés",
+    "giros del vals vienes",
+    "giro natural",
+    "giros naturales"
+   ],
+   "how": [
+    "El giro natural: adelante con el derecho girando, al lado con el izquierdo, junta; luego atrás con el izquierdo girando, al lado con el derecho, junta.",
+    "Una vuelta entera a la derecha cada dos compases: la brújula da toda la vuelta. Aprende primero la caja giratoria."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

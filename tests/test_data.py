@@ -31,10 +31,11 @@ def test_every_dance_adds_up(did):
     for foot in ("L", "R"):
         assert abs(end[foot][0] - d["start"][foot][0] - tx) <= slack, foot
         assert abs(end[foot][1] - d["start"][foot][1] - ty) <= slack, foot
-    # the two feet never land on top of each other
+    # the two feet never land on top of each other (as the dancer feels them, turning or not)
+    own = dict(d, wall_turn=0)
     for rnd in range(2):
         for s in d["steps"]:
-            st = state_at(d, rnd * d["beats"] + s["at"] + 1e-6)
+            st = state_at(own, rnd * d["beats"] + s["at"] + 1e-6)
             (lx, ly, _), (rx, ry, _) = st["feet"]["L"], st["feet"]["R"]
             assert abs(lx - rx) > 0.15 or abs(ly - ry) > 0.3, (did, s)
 
@@ -109,6 +110,8 @@ def test_a_name_finds_its_dance(texts):
     assert find_dance("lær mig wienervals", texts["da-DK"]) == "viennese_waltz"
     assert find_dance("lær mig firevægs linedance", texts["da-DK"]) == "four_wall"
     assert find_dance("lær mig kontradans", texts["da-DK"]) == "contra"
+    assert find_dance("lær mig wienervalsens drejninger", texts["da-DK"]) == "viennese_turns"
+    assert find_dance("teach me the viennese waltz turns", texts["en-US"]) == "viennese_turns"
     assert find_dance("the weather", texts["en-US"]) is None
 
 
@@ -171,9 +174,13 @@ def test_a_set_dance_comes_home(did):
     pos = list(home)
     for m in d["moves"]:
         assert m["move"] in SET_MOVES and m["beats"] % 2 == 0
-        pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
-    for (x, y), (hx, hy) in zip(pos, home):
-        assert abs(x - hx) < 1e-6 and abs(y - hy) < 1e-6          # everyone home at the end
+        pos = [_move_at(m["move"], pos, i, 1.0, m["pairs"]) for i in range(8)]
+    if any(m["move"] == "progress" for m in d["moves"]):       # a contra moves on: everyone at a place in the lines
+        assert sorted(round(y, 3) for _x, y in pos) == sorted(round(y, 3) for _x, y in home)
+        assert pos != home                                     # you have moved along the line
+    else:
+        for (x, y), (hx, hy) in zip(pos, home):
+            assert abs(x - hx) < 1e-6 and abs(y - hy) < 1e-6      # everyone home at the end
     for b in range(0, int(d["beats"]), 3):
         xml.dom.minidom.parseString(frame(did, b + 0.5))
         assert all(math.hypot(x, y) < 3 for x, y in set_state(d, b + 0.5)["pos"])    # inside the square

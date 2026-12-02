@@ -550,6 +550,30 @@
     "Rækkerne frem og tilbage, do-si-do, swing, ringe på fire og ned ad salen. Kaldene er på engelsk, som de er i kontradans."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "wienervalsens drejninger",
+   "names": [
+    "wienervalsens drejninger",
+    "wienervals drejninger",
+    "wienervals med drejninger",
+    "højredrejning",
+    "naturlig drejning"
+   ],
+   "how": [
+    "Højredrejningen: frem med højre og drej, til siden med venstre, saml; så tilbage med venstre og drej, til siden med højre, saml.",
+    "En hel omgang til højre for hver to takter – kompasset går hele vejen rundt. Lær den drejende boks først."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }

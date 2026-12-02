@@ -535,6 +535,29 @@
     "Reihen vor und zurück, Do-si-do, Swing, Viererkreise und den Saal hinunter. Gerufen wird auf Englisch, wie beim Contra Dance üblich."
    ],
    "calls": []
+  },
+  "viennese_turns": {
+   "name": "die Drehungen im Wiener Walzer",
+   "names": [
+    "wiener walzer drehungen",
+    "rechtsdrehung",
+    "rechtsdrehungen",
+    "natural turn"
+   ],
+   "how": [
+    "Die Rechtsdrehung: vor mit rechts und drehen, zur Seite mit links, schließen; dann zurück mit links und drehen, zur Seite mit rechts, schließen.",
+    "Eine ganze Drehung nach rechts alle zwei Takte – der Kompass geht ganz herum. Lerne zuerst die drehende Box."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
   }
  }
 }
