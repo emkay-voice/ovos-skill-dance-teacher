@@ -339,6 +339,67 @@
      "lent"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "el foxtrot",
+   "names": [
+    "foxtrot",
+    "fox trot"
+   ],
+   "how": [
+    "Lent, lent, ràpid, ràpid: dues passes endavant, esquerra i dreta, després al costat amb l'esquerre i ajunta el dret.",
+    "Suau i lliscat: va donant la volta a la sala."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "ràpid, ràpid"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "el quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Lent, lent, ràpid-ràpid-lent: dues passes i un chassé a l'esquerra, després el mateix començant amb el dret, a la dreta.",
+    "Lleuger i ràpid, a la punta dels peus."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "ràpid, ràpid, lent"
+    ],
+    [
+     8,
+     "lent"
+    ],
+    [
+     10,
+     "lent"
+    ],
+    [
+     12,
+     "ràpid, ràpid, lent"
+    ]
+   ]
   }
  }
 }

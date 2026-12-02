@@ -338,6 +338,67 @@
      "devagar"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "o foxtrote",
+   "names": [
+    "foxtrote",
+    "foxtrot"
+   ],
+   "how": [
+    "Devagar, devagar, rápido, rápido: dois passos à frente, esquerdo e direito, depois para o lado com o esquerdo e junta o direito.",
+    "Suave e deslizado – ele roda pela sala."
+   ],
+   "calls": [
+    [
+     0,
+     "devagar"
+    ],
+    [
+     2,
+     "devagar"
+    ],
+    [
+     4,
+     "rápido, rápido"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "o quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Devagar, devagar, rápido-rápido-devagar: dois passos e um chassé para a esquerda, depois o mesmo a começar com o direito, para a direita.",
+    "Leve e rápido, na ponta dos pés."
+   ],
+   "calls": [
+    [
+     0,
+     "devagar"
+    ],
+    [
+     2,
+     "devagar"
+    ],
+    [
+     4,
+     "rápido, rápido, devagar"
+    ],
+    [
+     8,
+     "devagar"
+    ],
+    [
+     10,
+     "devagar"
+    ],
+    [
+     12,
+     "rápido, rápido, devagar"
+    ]
+   ]
   }
  }
 }

@@ -1,0 +1,19 @@
+{
+ "_about": "The social foxtrot basic, the leader's part: slow, slow, quick, quick - two walks forward, left and right, then side with the left and close the right to it. It travels on, a little to the left each round, as on a ballroom floor.",
+ "title": "Foxtrot – the basic",
+ "style": "swing",
+ "tempo": 120,
+ "slow": 100,
+ "beats": 6,
+ "arms": "frame",
+ "rounds": 4,
+ "travel": [-0.6, 2.6],
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 1.1], "count": "1"},
+  {"at": 2, "foot": "R", "to": [0.4, 2.2], "count": "3"},
+  {"at": 4, "foot": "L", "to": [-1.0, 2.6], "count": "5"},
+  {"at": 5, "foot": "R", "to": [-0.2, 2.6], "count": "6"}
+ ]
+}

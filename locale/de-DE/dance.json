@@ -340,6 +340,68 @@
      "lang"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "Foxtrott",
+   "names": [
+    "foxtrott",
+    "foxtrot",
+    "slowfox"
+   ],
+   "how": [
+    "Lang, lang, kurz, kurz: zwei Schritte vor, links und rechts, dann zur Seite mit links und den rechten heranschließen.",
+    "Weich und gleitend – er wandert durch den Raum."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kurz, kurz"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "Quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Lang, lang, kurz-kurz-lang: zwei Schritte und ein Chassé nach links, dann dasselbe mit rechts zuerst, nach rechts.",
+    "Leicht und schnell, auf den Fußballen."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kurz, kurz, lang"
+    ],
+    [
+     8,
+     "lang"
+    ],
+    [
+     10,
+     "lang"
+    ],
+    [
+     12,
+     "kurz, kurz, lang"
+    ]
+   ]
   }
  }
 }

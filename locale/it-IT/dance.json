@@ -336,6 +336,68 @@
      "lento"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "il foxtrot",
+   "names": [
+    "foxtrot",
+    "fox trot",
+    "slow fox"
+   ],
+   "how": [
+    "Lento, lento, veloce, veloce: due passi avanti, sinistro e destro, poi di lato col sinistro e chiudi il destro.",
+    "Morbido e scivolato: gira per la stanza."
+   ],
+   "calls": [
+    [
+     0,
+     "lento"
+    ],
+    [
+     2,
+     "lento"
+    ],
+    [
+     4,
+     "veloce, veloce"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "il quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Lento, lento, veloce-veloce-lento: due passi e uno chassé a sinistra, poi lo stesso iniziando col destro, a destra.",
+    "Leggero e veloce, sull'avampiede."
+   ],
+   "calls": [
+    [
+     0,
+     "lento"
+    ],
+    [
+     2,
+     "lento"
+    ],
+    [
+     4,
+     "veloce, veloce, lento"
+    ],
+    [
+     8,
+     "lento"
+    ],
+    [
+     10,
+     "lento"
+    ],
+    [
+     12,
+     "veloce, veloce, lento"
+    ]
+   ]
   }
  }
 }

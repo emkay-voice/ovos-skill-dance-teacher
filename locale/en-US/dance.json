@@ -346,6 +346,69 @@
      "slow"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "the foxtrot",
+   "names": [
+    "foxtrot",
+    "the foxtrot",
+    "social foxtrot"
+   ],
+   "how": [
+    "Slow, slow, quick, quick: two walks forward, left and right, then to the side with the left and close the right to it.",
+    "Smooth and gliding – it travels on round the room."
+   ],
+   "calls": [
+    [
+     0,
+     "slow"
+    ],
+    [
+     2,
+     "slow"
+    ],
+    [
+     4,
+     "quick, quick"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "the quickstep",
+   "names": [
+    "quickstep",
+    "the quickstep"
+   ],
+   "how": [
+    "Slow, slow, quick-quick-slow: two walks and a chassé to the left, then the same starting with the right, to the right.",
+    "Light and fast, on the balls of your feet."
+   ],
+   "calls": [
+    [
+     0,
+     "slow"
+    ],
+    [
+     2,
+     "slow"
+    ],
+    [
+     4,
+     "quick, quick, slow"
+    ],
+    [
+     8,
+     "slow"
+    ],
+    [
+     10,
+     "slow"
+    ],
+    [
+     12,
+     "quick, quick, slow"
+    ]
+   ]
   }
  }
 }

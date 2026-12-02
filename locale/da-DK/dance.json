@@ -348,6 +348,68 @@
      "langsom"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "foxtrot",
+   "names": [
+    "foxtrot",
+    "foxtrotten"
+   ],
+   "how": [
+    "Langsom, langsom, hurtig, hurtig: to gåskridt frem, venstre og højre, så til siden med venstre og saml højre til den.",
+    "Blød og glidende – den bevæger sig rundt i rummet."
+   ],
+   "calls": [
+    [
+     0,
+     "langsom"
+    ],
+    [
+     2,
+     "langsom"
+    ],
+    [
+     4,
+     "hurtig, hurtig"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "quickstep",
+   "names": [
+    "quickstep",
+    "quickstepen"
+   ],
+   "how": [
+    "Langsom, langsom, hurtig-hurtig-langsom: to gåskridt og en chassé til venstre, så det samme med højre først, til højre.",
+    "Let og hurtig, på forfoden."
+   ],
+   "calls": [
+    [
+     0,
+     "langsom"
+    ],
+    [
+     2,
+     "langsom"
+    ],
+    [
+     4,
+     "hurtig, hurtig, langsom"
+    ],
+    [
+     8,
+     "langsom"
+    ],
+    [
+     10,
+     "langsom"
+    ],
+    [
+     12,
+     "hurtig, hurtig, langsom"
+    ]
+   ]
   }
  }
 }

@@ -337,6 +337,68 @@
      "motel"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "foxtrota",
+   "names": [
+    "foxtrot",
+    "foxtrota"
+   ],
+   "how": [
+    "Motel, motel, azkar, azkar: bi pauso aurrera, ezkerra eta eskuina, gero albora ezkerrarekin eta elkartu eskuina.",
+    "Leun eta irristakor: gelan zehar biraka doa."
+   ],
+   "calls": [
+    [
+     0,
+     "motel"
+    ],
+    [
+     2,
+     "motel"
+    ],
+    [
+     4,
+     "azkar, azkar"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "quickstepa",
+   "names": [
+    "quickstep",
+    "quickstepa"
+   ],
+   "how": [
+    "Motel, motel, azkar-azkar-motel: bi pauso eta chassé bat ezkerrera, gero gauza bera eskuinarekin hasita, eskuinera.",
+    "Arin eta azkar, oin-puntetan."
+   ],
+   "calls": [
+    [
+     0,
+     "motel"
+    ],
+    [
+     2,
+     "motel"
+    ],
+    [
+     4,
+     "azkar, azkar, motel"
+    ],
+    [
+     8,
+     "motel"
+    ],
+    [
+     10,
+     "motel"
+    ],
+    [
+     12,
+     "azkar, azkar, motel"
+    ]
+   ]
   }
  }
 }

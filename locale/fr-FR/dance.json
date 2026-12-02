@@ -337,6 +337,68 @@
      "lent"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "le fox-trot",
+   "names": [
+    "fox-trot",
+    "foxtrot",
+    "fox trot"
+   ],
+   "how": [
+    "Lent, lent, vite, vite : deux pas en avant, gauche et droit, puis sur le côté du gauche et on ramène le droit.",
+    "Souple et glissé – il fait le tour de la pièce."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "vite, vite"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "le quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Lent, lent, vite-vite-lent : deux pas et un chassé à gauche, puis pareil en commençant du droit, à droite.",
+    "Léger et rapide, sur l'avant du pied."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "vite, vite, lent"
+    ],
+    [
+     8,
+     "lent"
+    ],
+    [
+     10,
+     "lent"
+    ],
+    [
+     12,
+     "vite, vite, lent"
+    ]
+   ]
   }
  }
 }

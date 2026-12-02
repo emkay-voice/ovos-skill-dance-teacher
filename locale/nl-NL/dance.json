@@ -339,6 +339,67 @@
      "lang"
     ]
    ]
+  },
+  "foxtrot": {
+   "name": "de foxtrot",
+   "names": [
+    "foxtrot",
+    "slowfox"
+   ],
+   "how": [
+    "Lang, lang, kort, kort: twee passen vooruit, links en rechts, dan opzij met links en rechts aansluiten.",
+    "Zacht en glijdend – hij gaat rond door de kamer."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kort, kort"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "de quickstep",
+   "names": [
+    "quickstep"
+   ],
+   "how": [
+    "Lang, lang, kort-kort-lang: twee passen en een chassé naar links, dan hetzelfde met rechts eerst, naar rechts.",
+    "Licht en snel, op de bal van je voet."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kort, kort, lang"
+    ],
+    [
+     8,
+     "lang"
+    ],
+    [
+     10,
+     "lang"
+    ],
+    [
+     12,
+     "kort, kort, lang"
+    ]
+   ]
   }
  }
 }
