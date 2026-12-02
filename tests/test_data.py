@@ -182,7 +182,7 @@ def test_a_set_dance_comes_home(did):
 def test_the_lanciers_is_called_in_every_language(texts):
     from ovos_skill_dance_teacher.drawing import set_calls
     d = DANCES["lanciers"]
-    keys = {m["move"] for m in d["moves"]} | {"again"}
+    keys = {m["move"] for m in d["moves"] if not m["starts_tour"]} | {"again"} | {f"tour{n}" for n in range(1, 6)}
     for lang in LANGS:
         words = texts[lang]["dances"]["lanciers"]
         assert keys <= set(words["moves"]), lang
@@ -200,3 +200,22 @@ def test_a_dance_that_turns_shows_where_the_screen_is():
     a, b = frame("four_wall", 2.0), frame("four_wall", 18.0)
     assert "<rect" in a and a != b                                         # the compass, turned
     xml.dom.minidom.parseString(frame("viennese_waltz", 7.3, mirror=False))
+
+
+def test_the_lanciers_has_five_tours_each_coming_home(texts):
+    from ovos_skill_dance_teacher.drawing import TOURS, _home, _move_at, set_calls
+    from ovos_skill_dance_teacher.teacher import find_tour
+    assert sorted(TOURS) == [f"lanciers_{n}" for n in range(1, 6)]
+    for tid, t in TOURS.items():
+        pos = _home()
+        for m in t["moves"]:
+            pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
+        assert all(abs(x - hx) < 1e-6 and abs(y - hy) < 1e-6 for (x, y), (hx, hy) in zip(pos, _home())), tid
+    assert sum(t["beats"] for t in TOURS.values()) == DANCES["lanciers"]["beats"]
+    words = texts["da-DK"]["dances"]["lanciers"]
+    assert set_calls(TOURS["lanciers_3"], words)[0] == (0.0, "Tredje tur – Les Moulinets")
+    assert find_tour("lær mig lanciers første tur", words) == 1
+    assert find_tour("lanciers tur 4", words) == 4
+    assert find_tour("lær mig lanciers", words) is None
+    for lang in LANGS:
+        assert len(texts[lang]["dances"]["lanciers"]["tours"]) == 5

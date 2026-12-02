@@ -423,7 +423,8 @@
    ],
    "how": [
     "Os lanceiros são a velha quadrilha de salão, para quatro casais num quadrado – tu és o casal um.",
-    "Primeiro os cumprimentos, depois os casais da frente e os do lado para a frente e para trás e cruzando, as damas ao centro e fora, e uma roda. Eu marco."
+    "Primeiro os cumprimentos, depois os casais da frente e os do lado para a frente e para trás e cruzando, as damas ao centro e fora, e uma roda. Eu marco.",
+    "As cinco figuras seguidas, ou diga qual: \"ensina os lanceiros, primeira figura\"."
    ],
    "calls": [],
    "moves": {
@@ -436,8 +437,33 @@
     "again": "E voltem aos seus lugares",
     "ladies_center": "Damas ao centro e voltem",
     "circle_left": "Todos na roda para a esquerda",
-    "circle_right": "E voltem para a direita"
-   }
+    "circle_right": "E voltem para a direita",
+    "heads_turn_opposite": "Casais da frente avançam e giram com quem está em frente",
+    "sides_turn_opposite": "Casais do lado avançam e giram com quem está em frente",
+    "all_forward_back": "Todos à frente e atrás",
+    "ladies_star": "Damas, mãos ao centro, uma volta e para casa",
+    "gents_star": "Cavalheiros, mãos ao centro, uma volta e para casa",
+    "heads_visit_right": "Casais da frente visitam o casal da direita",
+    "heads_visit_left": "E o casal da esquerda",
+    "sides_visit_right": "Casais do lado visitam o casal da direita",
+    "sides_visit_left": "E o casal da esquerda",
+    "grand_chain": "Grande cadeia, a volta toda",
+    "swing": "Girem com o par",
+    "promenade": "Marcha pela sala",
+    "allemande_left": "Girem com o canto",
+    "tour1": "Primeira figura – Les Tiroirs",
+    "tour2": "Segunda figura – Les Lignes",
+    "tour3": "Terceira figura – Les Moulinets",
+    "tour4": "Quarta figura – Les Visites",
+    "tour5": "Quinta figura – Les Lanciers"
+   },
+   "tours": [
+    "primeira",
+    "segunda",
+    "terceira",
+    "quarta",
+    "quinta"
+   ]
   },
   "viennese_waltz": {
    "name": "a valsa vienense",

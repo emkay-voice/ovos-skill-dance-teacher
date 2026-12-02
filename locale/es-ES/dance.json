@@ -424,7 +424,8 @@
    ],
    "how": [
     "Los lanceros son la vieja cuadrilla de salón, para cuatro parejas en un cuadrado: tú eres la pareja uno.",
-    "Primero los saludos, luego las parejas de cabecera y las laterales adelante y atrás y cruzando, las damas al centro y fuera, y un corro. Yo lo canto."
+    "Primero los saludos, luego las parejas de cabecera y las laterales adelante y atrás y cruzando, las damas al centro y fuera, y un corro. Yo lo canto.",
+    "Las cinco figuras seguidas, o di cuál: «enséñame los lanceros, primera figura»."
    ],
    "calls": [],
    "moves": {
@@ -437,8 +438,33 @@
     "again": "Y de vuelta a vuestro sitio",
     "ladies_center": "Damas al centro y atrás",
     "circle_left": "Todos en corro a la izquierda",
-    "circle_right": "Y de vuelta a la derecha"
-   }
+    "circle_right": "Y de vuelta a la derecha",
+    "heads_turn_opposite": "Parejas de cabecera adelante y girad con el de enfrente",
+    "sides_turn_opposite": "Parejas laterales adelante y girad con el de enfrente",
+    "all_forward_back": "Todos adelante y atrás",
+    "ladies_star": "Damas, manos en el centro, vuelta y a casa",
+    "gents_star": "Caballeros, manos en el centro, vuelta y a casa",
+    "heads_visit_right": "Parejas de cabecera visitan a la pareja de la derecha",
+    "heads_visit_left": "Y a la pareja de la izquierda",
+    "sides_visit_right": "Parejas laterales visitan a la pareja de la derecha",
+    "sides_visit_left": "Y a la pareja de la izquierda",
+    "grand_chain": "Gran cadena, toda la vuelta",
+    "swing": "Girad con vuestra pareja",
+    "promenade": "Marcha por el salón",
+    "allemande_left": "Girad con la esquina",
+    "tour1": "Primera figura – Les Tiroirs",
+    "tour2": "Segunda figura – Les Lignes",
+    "tour3": "Tercera figura – Les Moulinets",
+    "tour4": "Cuarta figura – Les Visites",
+    "tour5": "Quinta figura – Les Lanciers"
+   },
+   "tours": [
+    "primera",
+    "segunda",
+    "tercera",
+    "cuarta",
+    "quinta"
+   ]
   },
   "viennese_waltz": {
    "name": "el vals vienés",

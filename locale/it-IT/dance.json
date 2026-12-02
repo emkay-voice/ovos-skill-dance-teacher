@@ -422,7 +422,8 @@
    ],
    "how": [
     "I lancieri sono la vecchia quadriglia da sala, per quattro coppie in un quadrato: tu sei la coppia uno.",
-    "Prima gli inchini, poi le coppie di testa e quelle di lato avanti e indietro e attraverso, le dame al centro e fuori, e un cerchio. Chiamo io."
+    "Prima gli inchini, poi le coppie di testa e quelle di lato avanti e indietro e attraverso, le dame al centro e fuori, e un cerchio. Chiamo io.",
+    "Tutte e cinque le figure di seguito, o di' quale: «insegnami i lancieri, prima figura»."
    ],
    "calls": [],
    "moves": {
@@ -435,8 +436,33 @@
     "again": "E tornate ai vostri posti",
     "ladies_center": "Dame al centro e indietro",
     "circle_left": "Tutti in cerchio a sinistra",
-    "circle_right": "E indietro a destra"
-   }
+    "circle_right": "E indietro a destra",
+    "heads_turn_opposite": "Coppie di testa avanti e girate con chi è di fronte",
+    "sides_turn_opposite": "Coppie di lato avanti e girate con chi è di fronte",
+    "all_forward_back": "Tutti avanti e indietro",
+    "ladies_star": "Dame, mani al centro, un giro e a casa",
+    "gents_star": "Cavalieri, mani al centro, un giro e a casa",
+    "heads_visit_right": "Coppie di testa in visita alla coppia a destra",
+    "heads_visit_left": "E alla coppia a sinistra",
+    "sides_visit_right": "Coppie di lato in visita alla coppia a destra",
+    "sides_visit_left": "E alla coppia a sinistra",
+    "grand_chain": "Grande catena, tutto il giro",
+    "swing": "Girate col partner",
+    "promenade": "Marcia per la sala",
+    "allemande_left": "Girate con l'angolo",
+    "tour1": "Prima figura – Les Tiroirs",
+    "tour2": "Seconda figura – Les Lignes",
+    "tour3": "Terza figura – Les Moulinets",
+    "tour4": "Quarta figura – Les Visites",
+    "tour5": "Quinta figura – Les Lanciers"
+   },
+   "tours": [
+    "prima",
+    "seconda",
+    "terza",
+    "quarta",
+    "quinta"
+   ]
   },
   "viennese_waltz": {
    "name": "il valzer viennese",

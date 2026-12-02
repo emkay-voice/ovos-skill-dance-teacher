@@ -423,7 +423,8 @@
    ],
    "how": [
     "Os lanceiros son a vella cuadrilla de salón, para catro parellas nun cadrado: ti es a parella un.",
-    "Primeiro os saúdos, despois as parellas de cabeceira e as laterais adiante e atrás e cruzando, as damas ao centro e fóra, e unha roda. Eu cántoo."
+    "Primeiro os saúdos, despois as parellas de cabeceira e as laterais adiante e atrás e cruzando, as damas ao centro e fóra, e unha roda. Eu cántoo.",
+    "As cinco figuras seguidas, ou di cal: «ensíname os lanceiros, primeira figura»."
    ],
    "calls": [],
    "moves": {
@@ -436,8 +437,33 @@
     "again": "E volvede aos vosos sitios",
     "ladies_center": "Damas ao centro e atrás",
     "circle_left": "Todos en roda á esquerda",
-    "circle_right": "E volta á dereita"
-   }
+    "circle_right": "E volta á dereita",
+    "heads_turn_opposite": "Parellas de cabeceira adiante e xirade co de enfronte",
+    "sides_turn_opposite": "Parellas laterais adiante e xirade co de enfronte",
+    "all_forward_back": "Todos adiante e atrás",
+    "ladies_star": "Damas, mans no centro, unha volta e á casa",
+    "gents_star": "Cabaleiros, mans no centro, unha volta e á casa",
+    "heads_visit_right": "Parellas de cabeceira visitan a parella da dereita",
+    "heads_visit_left": "E a parella da esquerda",
+    "sides_visit_right": "Parellas laterais visitan a parella da dereita",
+    "sides_visit_left": "E a parella da esquerda",
+    "grand_chain": "Gran cadea, toda a volta",
+    "swing": "Xirade coa parella",
+    "promenade": "Marcha polo salón",
+    "allemande_left": "Xirade co recanto",
+    "tour1": "Primeira figura – Les Tiroirs",
+    "tour2": "Segunda figura – Les Lignes",
+    "tour3": "Terceira figura – Les Moulinets",
+    "tour4": "Cuarta figura – Les Visites",
+    "tour5": "Quinta figura – Les Lanciers"
+   },
+   "tours": [
+    "primeira",
+    "segunda",
+    "terceira",
+    "cuarta",
+    "quinta"
+   ]
   },
   "viennese_waltz": {
    "name": "a valsa vienesa",

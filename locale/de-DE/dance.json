@@ -426,7 +426,8 @@
    ],
    "how": [
     "Lanciers ist die alte Ballsaal-Quadrille für vier Paare im Quadrat – du bist Paar eins.",
-    "Zuerst die Verbeugungen, dann gehen Kopf- und Seitenpaare vor und zurück und hinüber, die Damen hinein und hinaus, und ein Kreis. Ich sage an."
+    "Zuerst die Verbeugungen, dann gehen Kopf- und Seitenpaare vor und zurück und hinüber, die Damen hinein und hinaus, und ein Kreis. Ich sage an.",
+    "Alle fünf Touren nacheinander – oder sag welche: »bring mir die erste Tour Lanciers bei«."
    ],
    "calls": [],
    "moves": {
@@ -439,8 +440,33 @@
     "again": "Und zurück auf die Plätze",
     "ladies_center": "Damen in die Mitte und zurück",
     "circle_left": "Alle im Kreis nach links",
-    "circle_right": "Und zurück nach rechts"
-   }
+    "circle_right": "Und zurück nach rechts",
+    "heads_turn_opposite": "Kopfpaare vor und das Gegenüber drehen",
+    "sides_turn_opposite": "Seitenpaare vor und das Gegenüber drehen",
+    "all_forward_back": "Alle vor und zurück",
+    "ladies_star": "Damen, Hände in der Mitte, rundherum und heim",
+    "gents_star": "Herren, Hände in der Mitte, rundherum und heim",
+    "heads_visit_right": "Kopfpaare besuchen das Paar rechts",
+    "heads_visit_left": "Und das Paar links",
+    "sides_visit_right": "Seitenpaare besuchen das Paar rechts",
+    "sides_visit_left": "Und das Paar links",
+    "grand_chain": "Große Kette, ganz herum",
+    "swing": "Partnerin drehen",
+    "promenade": "Marsch durch den Saal",
+    "allemande_left": "Die Ecke drehen",
+    "tour1": "Erste tour – Les Tiroirs",
+    "tour2": "Zweite tour – Les Lignes",
+    "tour3": "Dritte tour – Les Moulinets",
+    "tour4": "Vierte tour – Les Visites",
+    "tour5": "Fünfte tour – Les Lanciers"
+   },
+   "tours": [
+    "erste",
+    "zweite",
+    "dritte",
+    "vierte",
+    "fünfte"
+   ]
   },
   "viennese_waltz": {
    "name": "Wiener Walzer",

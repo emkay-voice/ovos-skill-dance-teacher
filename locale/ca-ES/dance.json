@@ -424,7 +424,8 @@
    ],
    "how": [
     "Els llancers són la vella quadrilla de saló, per a quatre parelles en un quadrat: tu ets la parella u.",
-    "Primer les salutacions, després les parelles de capçalera i les laterals endavant i enrere i creuant, les dames al centre i fora, i una rotllana. Jo ho canto."
+    "Primer les salutacions, després les parelles de capçalera i les laterals endavant i enrere i creuant, les dames al centre i fora, i una rotllana. Jo ho canto.",
+    "Les cinc figures seguides, o digues quina: «ensenya'm els llancers, primera figura»."
    ],
    "calls": [],
    "moves": {
@@ -437,8 +438,33 @@
     "again": "I torneu als vostres llocs",
     "ladies_center": "Dames al centre i enrere",
     "circle_left": "Tothom en rotllana a l'esquerra",
-    "circle_right": "I tornem a la dreta"
-   }
+    "circle_right": "I tornem a la dreta",
+    "heads_turn_opposite": "Parelles de capçalera endavant i gireu amb el del davant",
+    "sides_turn_opposite": "Parelles laterals endavant i gireu amb el del davant",
+    "all_forward_back": "Tothom endavant i enrere",
+    "ladies_star": "Dames, mans al centre, una volta i a casa",
+    "gents_star": "Cavallers, mans al centre, una volta i a casa",
+    "heads_visit_right": "Parelles de capçalera visiteu la parella de la dreta",
+    "heads_visit_left": "I la parella de l'esquerra",
+    "sides_visit_right": "Parelles laterals visiteu la parella de la dreta",
+    "sides_visit_left": "I la parella de l'esquerra",
+    "grand_chain": "Gran cadena, tota la volta",
+    "swing": "Gireu amb la parella",
+    "promenade": "Marxa per la sala",
+    "allemande_left": "Gireu amb el racó",
+    "tour1": "Primera figura – Les Tiroirs",
+    "tour2": "Segona figura – Les Lignes",
+    "tour3": "Tercera figura – Les Moulinets",
+    "tour4": "Quarta figura – Les Visites",
+    "tour5": "Cinquena figura – Les Lanciers"
+   },
+   "tours": [
+    "primera",
+    "segona",
+    "tercera",
+    "quarta",
+    "cinquena"
+   ]
   },
   "viennese_waltz": {
    "name": "el vals vienès",

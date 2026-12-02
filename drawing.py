@@ -634,7 +634,9 @@ COUPLES = ("#ffcc33", "#ff5c9a", "#5ec8ff", "#8be07a")      # couple 1-4
 SET_SIDE = 2.0                                                # from the middle to a couple
 SET_MOVES = ("honour_partner", "honour_corner", "circle_left", "circle_right", "allemande_left", "dosido",
              "swing", "promenade", "heads_forward_back", "sides_forward_back", "heads_cross", "sides_cross",
-             "ladies_center", "wait", "lines_forward_back", "down_hall", "circle4_left", "circle4_right")
+             "ladies_center", "wait", "lines_forward_back", "down_hall", "circle4_left", "circle4_right",
+             "heads_turn_opposite", "sides_turn_opposite", "all_forward_back", "ladies_star", "gents_star",
+             "heads_visit_right", "heads_visit_left", "sides_visit_right", "sides_visit_left", "grand_chain")
 
 
 def _home(formation="square"):
@@ -654,11 +656,14 @@ def _home(formation="square"):
 
 
 def load_set(d):
+    d.setdefault("_raw", [dict(m) for m in d["moves"]])
     moves = []
     at = 0.0
+    tour = 0
     for m in d["moves"]:
+        tour = int(m.get("tour") or tour)
         moves.append({"move": m["move"], "beats": float(m["beats"]), "call": m.get("call", ""), "at": at,
-                      "again": bool(m.get("again"))})
+                      "again": bool(m.get("again")), "tour": tour, "starts_tour": bool(m.get("tour"))})
         at += float(m["beats"])
     d["moves"], d["beats"] = moves, at
     d["steps"], d["start"], d["travel"] = [], {}, (0.0, 0.0)
@@ -686,11 +691,45 @@ def _corner(i):
     return (2 * ((i // 2 - 1) % 4) + 1) if i % 2 == 0 else (2 * ((i // 2 + 1) % 4))
 
 
+def _opposite(i):
+    """The dancer across the square of the other kind: a leader's opposite is the follower facing them."""
+    return 2 * ((i // 2 + 2) % 4) + (1 - i % 2)
+
+
 def _move_at(move, pos, i, t):
     """Where dancer i is a part t (0-1) into `move`, from `pos` (everyone at the start)."""
     p = pos[i]
     e = t * t * (3 - 2 * t)
     couple = i // 2
+    if move in ("heads_turn_opposite", "sides_turn_opposite"):   # forward, turn the one opposite, back
+        if (couple in (0, 2)) != (move == "heads_turn_opposite"):
+            return p
+        o = pos[_opposite(i)]
+        k = 0.6 * math.sin(math.pi * e)
+        q, qo = (p[0] * (1 - k), p[1] * (1 - k)), (o[0] * (1 - k), o[1] * (1 - k))
+        return _rot(q, ((q[0] + qo[0]) / 2, (q[1] + qo[1]) / 2), 360 * e)
+    if move == "all_forward_back":                 # everyone in towards the middle and back
+        k = 0.35 * math.sin(math.pi * e)
+        return p[0] * (1 - k), p[1] * (1 - k)
+    if move in ("ladies_star", "gents_star"):      # hands across in the middle, round, and home
+        if (i % 2 == 1) != (move == "ladies_star"):
+            return p
+        k = 0.65 * math.sin(math.pi * e)
+        return _rot((p[0] * (1 - k), p[1] * (1 - k)), (0, 0), 360 * e)
+    if move in ("heads_visit_right", "heads_visit_left", "sides_visit_right", "sides_visit_left"):
+        if (couple in (0, 2)) != move.startswith("heads"):
+            return p
+        home = _home()
+        step = 1 if move.endswith("right") else 3              # the couple on the right is the next one round
+        other = (couple + step) % 4
+        mine = ((home[2 * couple][0] + home[2 * couple + 1][0]) / 2, (home[2 * couple][1] + home[2 * couple + 1][1]) / 2)
+        theirs = ((home[2 * other][0] + home[2 * other + 1][0]) / 2, (home[2 * other][1] + home[2 * other + 1][1]) / 2)
+        k = 0.55 * math.sin(math.pi * e)
+        return p[0] + (theirs[0] - mine[0]) * k, p[1] + (theirs[1] - mine[1]) * k
+    if move == "grand_chain":                      # leaders round one way, followers the other, weaving
+        q = _rot(p, (0, 0), (360 if i % 2 == 0 else -360) * e)
+        w = 1 + 0.12 * math.sin(8 * math.pi * e) * (1 if i % 2 == 0 else -1)
+        return q[0] * w, q[1] * w
     if move in ("circle_left", "circle_right"):
         return _rot(p, (0, 0), (-180 if move == "circle_left" else 180) * e)
     if move == "promenade":                        # couples walk round to the right, back home
@@ -795,7 +834,7 @@ def set_body(dance, beat, mirror=True, part="leader", count_in=None):
             elif m["move"] not in ("honour_partner", "honour_corner", "wait"):
                 mid = _move_at(m["move"], st["start"], i, 0.5)
                 if m["move"] in ("heads_forward_back", "sides_forward_back", "lines_forward_back", "down_hall",
-                                 "ladies_center"):
+                                 "ladies_center", "all_forward_back") or "visit" in m["move"] or "opposite" in m["move"]:
                     if math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.2:    # there and back: an arrow there
                         out.append(_arrow(at(a), at(mid), COUPLES[i // 2]))
                 elif math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.3:      # round and back: a ring
@@ -841,10 +880,39 @@ def set_calls(dance, words):
     texts = words.get("moves") or {}
     out = []
     for m in dance["moves"]:
-        text = (texts.get("again") if m["again"] else None) or texts.get(m["move"]) or m["call"]
+        if m["starts_tour"]:
+            text = texts.get(f"tour{m['tour']}") or m["call"]
+        else:
+            text = (texts.get("again") if m["again"] else None) or texts.get(m["move"]) or m["call"]
         if text:
             out.append((max(0.0, m["at"] - 2), text))
     return out
 
 
 DANCES = load_dances()
+
+
+def tours_of(dance):
+    """A dance in tours (the lanciers' five): {n: the dance with only tour n}."""
+    if dance.get("kind") != "set":
+        return {}
+    numbers = sorted({int(m.get("tour") or 0) for m in dance["_raw"]} - {0})
+    out = {}
+    for n in numbers:
+        raw, tour = [], 0
+        for m in dance["_raw"]:
+            tour = int(m.get("tour") or tour)
+            if tour == n:
+                raw.append(dict(m))
+        sub = {k: v for k, v in dance.items() if not k.startswith("_") and k not in ("moves", "beats", "steps")}
+        sub.update({"moves": raw, "tour_of": dance["id"], "id": f"{dance['id']}_{n}", "tour": n})
+        out[n] = load_set(sub)
+    return out
+
+
+#: the tours of the dances in tours, by id ("lanciers_1" ... "lanciers_5")
+TOURS = {t["id"]: t for d in DANCES.values() for t in tours_of(d).values()}
+
+
+def dance_by_id(dance_id):
+    return DANCES.get(dance_id) or TOURS[dance_id]

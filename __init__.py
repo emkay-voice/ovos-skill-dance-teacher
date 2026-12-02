@@ -37,8 +37,8 @@ try:
 except ImportError:                                  # older ovos-workshop
     from ovos_workshop.skills import OVOSSkill as ConversationalSkill
 
-from .drawing import DANCES, frame, set_calls
-from .teacher import Controls, Stopped, Teacher, find_dance, join_list
+from .drawing import DANCES, TOURS, dance_by_id, frame, set_calls
+from .teacher import Controls, Stopped, Teacher, find_dance, find_tour, join_list
 
 BUS = "ovos.dance_teacher."
 STEP_MSG = BUS + "step"
@@ -143,7 +143,7 @@ class DanceTeacherSkill(ConversationalSkill):
             if not film or film["id"] != film_id:
                 return
             beat = self._beat_now(film)
-            dance = DANCES[film["dance"]]
+            dance = dance_by_id(film["dance"])
             count_in = None
             counts = film.get("count_in") or []
             if counts and -len(counts) <= beat < 0:
@@ -265,7 +265,7 @@ class DanceTeacherSkill(ConversationalSkill):
             voice_ahead = max(0.0, min(1.5, float(self._setting("voice_ahead"))))
         except (TypeError, ValueError):
             voice_ahead = DEFAULTS["voice_ahead"]
-        self._teacher = Teacher(texts, DANCES, say=self._say, show=self._show, controls=self._controls,
+        self._teacher = Teacher(texts, {**DANCES, **TOURS}, say=self._say, show=self._show, controls=self._controls,
                                 clock=self._clock, music=_Band(self),
                                 count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead)
         self._teacher.part = self._part
@@ -305,6 +305,9 @@ class DanceTeacherSkill(ConversationalSkill):
         if dance_id is None:
             self.speak(texts["say"]["unknown"])
             return
+        tour = find_tour(message.data.get("utterance", ""), texts["dances"][dance_id])
+        if tour and f"{dance_id}_{tour}" in TOURS:          # "the lanciers, first tour"
+            dance_id = f"{dance_id}_{tour}"
         self._start(dance_id, lesson)
 
     @intent_handler("list.intent")

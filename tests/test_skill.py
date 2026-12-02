@@ -127,3 +127,10 @@ def test_i_am_the_follower(skill):
     skill.converse(Message("", {"utterances": ["show both"]}))
     assert skill._part == "both" and _picture(skill).count("#ff5c9a") > 3
     skill._running = None
+
+
+def test_one_tour_of_the_lanciers(skill):
+    ended = []
+    skill.bus.on("ovos.dance_teacher.ended", lambda m: ended.append(m.data["dance"]))
+    skill.handle_dance(utterance("let's dance the lanciers, second tour"))
+    assert ended == ["lanciers_2"] and "Second tour – Les Lignes" in skill.said

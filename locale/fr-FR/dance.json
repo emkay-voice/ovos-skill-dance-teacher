@@ -423,7 +423,8 @@
    ],
    "how": [
     "Les lanciers, c'est le vieux quadrille de salon, pour quatre couples en carré – tu es le couple un.",
-    "D'abord les saluts, puis les couples de tête et de côté en avant et en arrière et en traversée, les dames au centre et dehors, et un rond. J'annonce."
+    "D'abord les saluts, puis les couples de tête et de côté en avant et en arrière et en traversée, les dames au centre et dehors, et un rond. J'annonce.",
+    "Les cinq figures à la suite – ou dis laquelle : « apprends-moi les lanciers, première figure »."
    ],
    "calls": [],
    "moves": {
@@ -436,8 +437,33 @@
     "again": "Et retour à vos places",
     "ladies_center": "Les dames au centre et retour",
     "circle_left": "Tous en rond vers la gauche",
-    "circle_right": "Et retour vers la droite"
-   }
+    "circle_right": "Et retour vers la droite",
+    "heads_turn_opposite": "Couples de tête en avant et tournez avec le vis-à-vis",
+    "sides_turn_opposite": "Couples de côté en avant et tournez avec le vis-à-vis",
+    "all_forward_back": "Tous en avant et en arrière",
+    "ladies_star": "Mesdames, mains au centre, un tour et retour",
+    "gents_star": "Messieurs, mains au centre, un tour et retour",
+    "heads_visit_right": "Couples de tête, visite au couple de droite",
+    "heads_visit_left": "Et au couple de gauche",
+    "sides_visit_right": "Couples de côté, visite au couple de droite",
+    "sides_visit_left": "Et au couple de gauche",
+    "grand_chain": "Grande chaîne, tout autour",
+    "swing": "Tournez avec votre partenaire",
+    "promenade": "Marche autour de la salle",
+    "allemande_left": "Tournez avec votre coin",
+    "tour1": "Première figure – Les Tiroirs",
+    "tour2": "Deuxième figure – Les Lignes",
+    "tour3": "Troisième figure – Les Moulinets",
+    "tour4": "Quatrième figure – Les Visites",
+    "tour5": "Cinquième figure – Les Lanciers"
+   },
+   "tours": [
+    "première",
+    "deuxième",
+    "troisième",
+    "quatrième",
+    "cinquième"
+   ]
   },
   "viennese_waltz": {
    "name": "la valse viennoise",

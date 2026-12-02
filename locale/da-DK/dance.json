@@ -438,7 +438,8 @@
    ],
    "how": [
     "Lanciers er den gamle balsalskvadrille, som stadig danses til skolebal og bryllupper – fire par i en firkant, og du er par et.",
-    "Først hilsner, så går førsteparrene og sideparrene frem og tilbage og over, damerne ind og ud, og en kæde. Jeg kalder."
+    "Først hilsner, så går førsteparrene og sideparrene frem og tilbage og over, damerne ind og ud, og en kæde. Jeg kalder.",
+    "Alle fem ture efter hinanden – eller sig hvilken: »lær mig lanciers første tur«."
    ],
    "calls": [],
    "moves": {
@@ -451,8 +452,33 @@
     "again": "Og tilbage på plads",
     "ladies_center": "Damerne ind i midten og ud igen",
     "circle_left": "Alle i ring til venstre",
-    "circle_right": "Og ringen tilbage til højre"
-   }
+    "circle_right": "Og ringen tilbage til højre",
+    "heads_turn_opposite": "Førsteparrene frem og sving med genboen",
+    "sides_turn_opposite": "Sideparrene frem og sving med genboen",
+    "all_forward_back": "Alle frem og tilbage",
+    "ladies_star": "Damerne hånd i hånd i midten, rundt og hjem",
+    "gents_star": "Herrerne hånd i hånd i midten, rundt og hjem",
+    "heads_visit_right": "Førsteparrene besøger parret til højre",
+    "heads_visit_left": "Og parret til venstre",
+    "sides_visit_right": "Sideparrene besøger parret til højre",
+    "sides_visit_left": "Og parret til venstre",
+    "grand_chain": "Stor kæde, hele vejen rundt",
+    "swing": "Sving din partner",
+    "promenade": "Marchér rundt i salen",
+    "allemande_left": "Sving med hjørnet",
+    "tour1": "Første tur – Les Tiroirs",
+    "tour2": "Anden tur – Les Lignes",
+    "tour3": "Tredje tur – Les Moulinets",
+    "tour4": "Fjerde tur – Les Visites",
+    "tour5": "Femte tur – Les Lanciers"
+   },
+   "tours": [
+    "første",
+    "anden",
+    "tredje",
+    "fjerde",
+    "femte"
+   ]
   },
   "viennese_waltz": {
    "name": "wienervals",

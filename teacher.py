@@ -110,6 +110,20 @@ def find_dance(utterance, texts):
     return best
 
 
+def find_tour(utterance, words):
+    """Which tour of a dance in tours the utterance names ("first tour",
+    "tour 3"), from the language's ordinals; None if it names none."""
+    tours = words.get("tours") or []
+    utt = f" {normalize(utterance)} "
+    for n, word in enumerate(tours, 1):
+        if f" {normalize(word)} " in utt:
+            return n
+    for n in range(1, len(tours) + 1):
+        if f" {n} " in utt:
+            return n
+    return None
+
+
 def join_list(items, word):
     items = list(items)
     if len(items) < 2:
@@ -264,7 +278,7 @@ class Teacher:
 
     def _run(self, dance_id, plan, lesson):
         dance = self.dances[dance_id]
-        words = self.texts["dances"][dance_id]
+        words = self.texts["dances"].get(dance_id) or self.texts["dances"][dance["tour_of"]]
         if dance.get("kind") == "set":            # the caller's calls
             if self.set_calls:
                 words = dict(words, calls=self.set_calls(dance, words))

@@ -436,7 +436,8 @@
    ],
    "how": [
     "The lanciers is the old ballroom quadrille, for four couples in a square – you're couple one.",
-    "First honours, then the head couples and the side couples forward and back and across, the ladies in and out, and a circle. I'll call it."
+    "First honours, then the head couples and the side couples forward and back and across, the ladies in and out, and a circle. I'll call it.",
+    "All five tours, one after the other – or say which one: \"teach me the lanciers, first tour\"."
    ],
    "calls": [],
    "moves": {
@@ -449,8 +450,33 @@
     "again": "And back to your places",
     "ladies_center": "Ladies to the middle and back",
     "circle_left": "All circle to the left",
-    "circle_right": "And circle back to the right"
-   }
+    "circle_right": "And circle back to the right",
+    "heads_turn_opposite": "Head couples forward and turn your opposite",
+    "sides_turn_opposite": "Side couples forward and turn your opposite",
+    "all_forward_back": "All forward and back",
+    "ladies_star": "Ladies, hands across in the middle, and home",
+    "gents_star": "Gentlemen, hands across in the middle, and home",
+    "heads_visit_right": "Head couples visit the couple on your right",
+    "heads_visit_left": "And the couple on your left",
+    "sides_visit_right": "Side couples visit the couple on your right",
+    "sides_visit_left": "And the couple on your left",
+    "grand_chain": "Grand chain, all the way round",
+    "swing": "Turn your partner",
+    "promenade": "March round the room",
+    "allemande_left": "Turn your corner",
+    "tour1": "First tour – Les Tiroirs",
+    "tour2": "Second tour – Les Lignes",
+    "tour3": "Third tour – Les Moulinets",
+    "tour4": "Fourth tour – Les Visites",
+    "tour5": "Fifth tour – Les Lanciers"
+   },
+   "tours": [
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth"
+   ]
   },
   "viennese_waltz": {
    "name": "the Viennese waltz",

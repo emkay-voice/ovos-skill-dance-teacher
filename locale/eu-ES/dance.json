@@ -423,7 +423,8 @@
    ],
    "how": [
     "Lanzeroak areto-dantzako kuadrilla zaharra dira, lau bikoterentzat karratu batean: zu zara lehen bikotea.",
-    "Lehenik agurrak, gero buruko eta alboko bikoteak aurrera eta atzera eta gurutzatuz, damak erdira eta kanpora, eta biribil bat. Nik deituko dut."
+    "Lehenik agurrak, gero buruko eta alboko bikoteak aurrera eta atzera eta gurutzatuz, damak erdira eta kanpora, eta biribil bat. Nik deituko dut.",
+    "Bost itzuliak bata bestearen atzetik, edo esan zein: «irakatsi lanzeroak, lehen itzulia»."
    ],
    "calls": [],
    "moves": {
@@ -436,8 +437,33 @@
     "again": "Eta itzuli zuen tokietara",
     "ladies_center": "Damak erdira eta atzera",
     "circle_left": "Denok biribilean ezkerrera",
-    "circle_right": "Eta itzuli eskuinera"
-   }
+    "circle_right": "Eta itzuli eskuinera",
+    "heads_turn_opposite": "Buruko bikoteak aurrera eta biratu aurrez aurrekoarekin",
+    "sides_turn_opposite": "Alboko bikoteak aurrera eta biratu aurrez aurrekoarekin",
+    "all_forward_back": "Denok aurrera eta atzera",
+    "ladies_star": "Damak, eskuak erdian, itzulia eta etxera",
+    "gents_star": "Gizonak, eskuak erdian, itzulia eta etxera",
+    "heads_visit_right": "Buruko bikoteek eskuineko bikotea bisitatu",
+    "heads_visit_left": "Eta ezkerreko bikotea",
+    "sides_visit_right": "Alboko bikoteek eskuineko bikotea bisitatu",
+    "sides_visit_left": "Eta ezkerreko bikotea",
+    "grand_chain": "Kate handia, itzuli osoa",
+    "swing": "Biratu bikotekidearekin",
+    "promenade": "Martxa aretoan zehar",
+    "allemande_left": "Biratu izkinarekin",
+    "tour1": "Lehen itzulia – Les Tiroirs",
+    "tour2": "Bigarren itzulia – Les Lignes",
+    "tour3": "Hirugarren itzulia – Les Moulinets",
+    "tour4": "Laugarren itzulia – Les Visites",
+    "tour5": "Bosgarren itzulia – Les Lanciers"
+   },
+   "tours": [
+    "lehen",
+    "bigarren",
+    "hirugarren",
+    "laugarren",
+    "bosgarren"
+   ]
   },
   "viennese_waltz": {
    "name": "Vienako baltsa",

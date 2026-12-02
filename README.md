@@ -23,7 +23,8 @@ play the music, in the right style and tempo, on
 "teach me the line dance"       counted in: "5, 6, 7, 8"
 "teach me square dance"         Emkay is the caller: "Bow to your partner ... allemande left your
                                 corner ... promenade!" - a walk-through first, then with the band
-"let's dance the lanciers"      the old ballroom quadrille, called in your own language
+"let's dance the lanciers"      the old ballroom quadrille, all five tours, called in your own
+                                language - "the lanciers, first tour" for just one
 "teach me contra dance"         two long lines, partners facing - called in English
 "what dances do you know?"
 "slower" / "again"              back a step / this part once more
@@ -34,6 +35,7 @@ play the music, in the right style and tempo, on
 "stop"
 
 "lær mig vals", "lad os danse cha-cha-cha", "lær mig squaredance", "lad os danse lanciers",
+"lær mig lanciers første tur",
 "langsommere", "spejlvend", "kun fødderne"   (Danish)
 ```
 
@@ -111,8 +113,14 @@ one, at the bottom – with a ring round you), arrows where they go, and a row o
 Their files (`"kind": "set"`) are a list of moves – `honour_partner`, `circle_left`, `allemande_left`,
 `dosido`, `swing`, `promenade`, `heads_cross`, `ladies_center` and more, worked out in `drawing.py` –
 each with its beats. Emkay calls each figure two beats before it. Square and contra dance are called in
-English, as they are everywhere (also in the Danish squaredance clubs); the lanciers in your own language. The lanciers
-here is a simple first tour of its figures, not yet the five tours from the old dance books. A lesson is
+English, as they are everywhere (also in the Danish squaredance clubs); the lanciers in your own language. The lanciers comes in its five tours, after the old dance books and
+simplified so they can be shown and called: 1 Les Tiroirs (the head couples forward, turning their
+opposites, crossing over and back, turning corners; then the sides), 2 Les Lignes (crossing, turning
+partners, all forward and back), 3 Les Moulinets (the ladies' star and the gentlemen's star), 4 Les
+Visites (visiting the couple to the right and to the left, crossing over and back), 5 Les Lanciers (the
+grand chain, the march round the room, all forward and back, a circle, the grand chain home). A tour
+starts with its name being called; a dance file marks it with `"tour": n` on its first move, and "first
+tour" (in each language's words) dances just that one. A lesson is
 a walk-through, slowly without music, then the dance with the band. Planned:
 
 1. **Basic steps, couples and alone:** waltz (box step), foxtrot, cha-cha, salsa, swing / lindy, tango,

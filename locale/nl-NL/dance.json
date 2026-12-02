@@ -424,7 +424,8 @@
    ],
    "how": [
     "De lanciers is de oude balzaalquadrille, voor vier paren in een vierkant – jij bent paar een.",
-    "Eerst de buigingen, dan gaan de kop- en zijparen naar voren en terug en over, de dames naar binnen en naar buiten, en een kring. Ik roep."
+    "Eerst de buigingen, dan gaan de kop- en zijparen naar voren en terug en over, de dames naar binnen en naar buiten, en een kring. Ik roep.",
+    "Alle vijf de tours na elkaar – of zeg welke: \"leer me de lanciers, eerste tour\"."
    ],
    "calls": [],
    "moves": {
@@ -437,8 +438,33 @@
     "again": "En terug naar je plaats",
     "ladies_center": "Dames naar het midden en terug",
     "circle_left": "Iedereen in een kring naar links",
-    "circle_right": "En terug naar rechts"
-   }
+    "circle_right": "En terug naar rechts",
+    "heads_turn_opposite": "Kopparen naar voren en draai met je overbuur",
+    "sides_turn_opposite": "Zijparen naar voren en draai met je overbuur",
+    "all_forward_back": "Allemaal naar voren en terug",
+    "ladies_star": "Dames, handen in het midden, rond en naar huis",
+    "gents_star": "Heren, handen in het midden, rond en naar huis",
+    "heads_visit_right": "Kopparen bezoeken het paar rechts",
+    "heads_visit_left": "En het paar links",
+    "sides_visit_right": "Zijparen bezoeken het paar rechts",
+    "sides_visit_left": "En het paar links",
+    "grand_chain": "Grote ketting, helemaal rond",
+    "swing": "Draai met je partner",
+    "promenade": "Marcheer door de zaal",
+    "allemande_left": "Draai met je hoek",
+    "tour1": "Eerste tour – Les Tiroirs",
+    "tour2": "Tweede tour – Les Lignes",
+    "tour3": "Derde tour – Les Moulinets",
+    "tour4": "Vierde tour – Les Visites",
+    "tour5": "Vijfde tour – Les Lanciers"
+   },
+   "tours": [
+    "eerste",
+    "tweede",
+    "derde",
+    "vierde",
+    "vijfde"
+   ]
   },
   "viennese_waltz": {
    "name": "de Weense wals",
