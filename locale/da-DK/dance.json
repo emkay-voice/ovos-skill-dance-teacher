@@ -41,7 +41,11 @@
   "continue": [
    "Så fortsætter vi.",
    "Og videre."
-  ]
+  ],
+  "follower_how": "Følgeren gør det samme med den anden fod, den anden vej: hvor føreren går frem med venstre, går følgeren tilbage med højre.",
+  "part_leader": "Førerens del.",
+  "part_follower": "Følgerens del, i lyserødt.",
+  "part_both": "Begge dele: føreren i gult, følgeren i lyserødt."
  },
  "dances": {
   "waltz": {

@@ -41,7 +41,11 @@
   "continue": [
    "Continuem.",
    "I endavant."
-  ]
+  ],
+  "follower_how": "Qui segueix fa el mateix amb l'altre peu, cap a l'altre costat: quan qui guia va endavant amb l'esquerre, qui segueix va enrere amb el dret.",
+  "part_leader": "La part de qui guia.",
+  "part_follower": "La part de qui segueix, en rosa.",
+  "part_both": "Les dues parts: qui guia en groc, qui segueix en rosa."
  },
  "dances": {
   "waltz": {

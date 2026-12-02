@@ -41,7 +41,11 @@
   "continue": [
    "Let's go on.",
    "And on we go."
-  ]
+  ],
+  "follower_how": "The follower does the same with the other foot, the other way: where the leader goes forward with the left, the follower goes back with the right.",
+  "part_leader": "The leader's part.",
+  "part_follower": "The follower's part, in pink.",
+  "part_both": "Both parts: the leader in yellow, the follower in pink."
  },
  "dances": {
   "waltz": {

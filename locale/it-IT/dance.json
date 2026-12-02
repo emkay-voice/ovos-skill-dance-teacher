@@ -41,7 +41,11 @@
   "continue": [
    "Andiamo avanti.",
    "E via."
-  ]
+  ],
+  "follower_how": "Chi segue fa lo stesso con l'altro piede, nell'altro senso: dove chi guida va avanti col sinistro, chi segue va indietro col destro.",
+  "part_leader": "La parte di chi guida.",
+  "part_follower": "La parte di chi segue, in rosa.",
+  "part_both": "Le due parti: chi guida in giallo, chi segue in rosa."
  },
  "dances": {
   "waltz": {

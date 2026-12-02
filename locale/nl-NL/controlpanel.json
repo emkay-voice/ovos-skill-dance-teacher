@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Je linkervoet links op het scherm.",
  "dance.voice_ahead": "Elke tel iets eerder zeggen (seconden)",
  "dance.voice_ahead.hint": "Voor een stem die even nodig heeft om te beginnen.",
- "dance.settings": "Instellingen"
+ "dance.settings": "Instellingen",
+ "dance.part": "Welk deel",
+ "dance.part.hint": "Bij paardansen: de passen van de leider, van de volger, of beide naast elkaar.",
+ "dance.part.leader": "De leider",
+ "dance.part.follower": "De volger",
+ "dance.part.both": "Beide"
 }

@@ -14,5 +14,10 @@
  "dance.mirror.hint": "El teu peu esquerre a l'esquerra de la pantalla.",
  "dance.voice_ahead": "Dir cada temps una mica abans (segons)",
  "dance.voice_ahead.hint": "Per a una veu que triga un moment a començar.",
- "dance.settings": "Configuració"
+ "dance.settings": "Configuració",
+ "dance.part": "Quina part",
+ "dance.part.hint": "Als balls de parella: els passos de qui guia, de qui segueix, o tots dos de costat.",
+ "dance.part.leader": "Qui guia",
+ "dance.part.follower": "Qui segueix",
+ "dance.part.both": "Totes dues"
 }

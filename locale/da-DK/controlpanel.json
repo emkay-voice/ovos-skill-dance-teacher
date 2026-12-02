@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Din venstre fod til venstre på skærmen.",
  "dance.voice_ahead": "Sig hvert tal lidt før (sekunder)",
  "dance.voice_ahead.hint": "Til en stemme, der er et øjeblik om at komme i gang.",
- "dance.settings": "Indstillinger"
+ "dance.settings": "Indstillinger",
+ "dance.part": "Hvilken del",
+ "dance.part.hint": "I pardanse: førerens trin, følgerens, eller begge side om side.",
+ "dance.part.leader": "Førerens",
+ "dance.part.follower": "Følgerens",
+ "dance.part.both": "Begge"
 }

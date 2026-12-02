@@ -41,7 +41,11 @@
   "continue": [
    "Seguimos.",
    "E adiante."
-  ]
+  ],
+  "follower_how": "Quen segue fai o mesmo co outro pé, cara ao outro lado: cando quen guía vai adiante co esquerdo, quen segue vai atrás co dereito.",
+  "part_leader": "A parte de quen guía.",
+  "part_follower": "A parte de quen segue, en rosa.",
+  "part_both": "As dúas partes: quen guía en amarelo, quen segue en rosa."
  },
  "dances": {
   "waltz": {

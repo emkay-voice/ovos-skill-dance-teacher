@@ -41,7 +41,11 @@
   "continue": [
    "Jarrai dezagun.",
    "Eta aurrera."
-  ]
+  ],
+  "follower_how": "Jarraitzaileak gauza bera egiten du beste oinarekin, beste aldera: gidaria ezkerrarekin aurrera doanean, jarraitzailea eskuinarekin atzera doa.",
+  "part_leader": "Gidariaren zatia.",
+  "part_follower": "Jarraitzailearen zatia, arrosaz.",
+  "part_both": "Bi zatiak: gidaria horiz, jarraitzailea arrosaz."
  },
  "dances": {
   "waltz": {

@@ -114,3 +114,15 @@ def test_the_control_panel(skill):
     assert _ask(skill, "ovos.dance_teacher.start", {"id": "waltz"})["error"] == "busy"
     assert _ask(skill, "ovos.dance_teacher.stop")["stopped"]
     skill._running = None
+
+
+def test_i_am_the_follower(skill):
+    skill._running = "waltz"
+    skill._clock.t = 10.0
+    skill._show({"dance": "waltz", "start": 10.0, "beat": 1.0})
+    assert "#ff5c9a" not in _picture(skill)
+    skill.converse(Message("", {"utterances": ["i'm the follower"]}))
+    assert "#ff5c9a" in _picture(skill) and skill.said[-1] == "The follower's part, in pink."
+    skill.converse(Message("", {"utterances": ["show both"]}))
+    assert skill._part == "both" and _picture(skill).count("#ff5c9a") > 3
+    skill._running = None

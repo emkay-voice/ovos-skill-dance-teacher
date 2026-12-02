@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Ton pied gauche à gauche de l'écran.",
  "dance.voice_ahead": "Dire chaque temps un peu plus tôt (secondes)",
  "dance.voice_ahead.hint": "Pour une voix qui met un instant à démarrer.",
- "dance.settings": "Réglages"
+ "dance.settings": "Réglages",
+ "dance.part": "Quelle partie",
+ "dance.part.hint": "Dans les danses de couple : les pas du guide, du suiveur, ou les deux côte à côte.",
+ "dance.part.leader": "Le guide",
+ "dance.part.follower": "Le suiveur",
+ "dance.part.both": "Les deux"
 }

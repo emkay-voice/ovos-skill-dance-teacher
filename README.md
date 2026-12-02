@@ -10,7 +10,7 @@ play the music, in the right style and tempo, on
 
 > **Status: alpha.** Five basic steps to learn and dance with Emkay – waltz, cha-cha, swing, salsa and a
 > line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
-> slow and get faster. Couples, and the lanciers and square dance are next; the work is tracked in the issues
+> slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
 
 ```
@@ -24,6 +24,7 @@ play the music, in the right style and tempo, on
 "pause" / "continue"
 "mirror it"                     your left on the left, like a teacher facing the class - or not
 "just the feet"                 the footprints alone (say it again for the figure)
+"I'm the follower"              the follower's steps, in pink - "I'm the leader", "both parts"
 "stop"
 
 "lær mig vals", "lad os danse cha-cha-cha", "langsommere", "spejlvend", "kun fødderne"   (Danish)
@@ -106,7 +107,9 @@ start, and the steps:
 
 `at` is the beat in the round (`3.5` is the "and"; in a swing dance it is swung), `to` where the foot
 goes, in foot lengths (x to your right, y forward), `count` what the picture shows, and
-`"weight": false` for a touch that doesn't take the weight. Each language's `dance.json` has the dance's
+`"weight": false` for a touch that doesn't take the weight. In a couple dance the follower's part is
+worked out from the leader's – the other foot, the other way, as in a closed hold – unless the file
+writes it out (`follower_steps`); `"couple": false` for a dance danced alone, like the line dance. Each language's `dance.json` has the dance's
 name, how it goes in a sentence or two, and its counts – the `calls` Emkay says on their beats.
 `python tools/draw.py` draws the sheet above; the tests check that every round comes back where it
 started and that the feet never land on each other.
@@ -176,7 +179,8 @@ python tools/draw.py            # docs/steps.svg
 1. ~~Footprints and the figure, drawn from step data in time with the count.~~
 2. ~~The first basic steps (waltz, cha-cha, swing, salsa, a simple line dance) – with 3/4 in the jam band.~~
 3. ~~Lessons: slow without music, counted, with music, up to tempo.~~
-4. More dances and styles; couples with the leader and the follower.
+4. More dances and styles; ~~couples with the leader and the follower~~ (done: the leader in yellow,
+   the follower in pink, side by side or one part alone; a setting and "I'm the follower").
 5. Lanciers, contra and square dance, with formations from above and Emkay as the caller.
 
 ## License

@@ -41,7 +41,11 @@
   "continue": [
    "Vamos continuar.",
    "E seguimos."
-  ]
+  ],
+  "follower_how": "Quem é conduzido faz o mesmo com o outro pé, no outro sentido: quando quem conduz vai à frente com o esquerdo, quem é conduzido vai para trás com o direito.",
+  "part_leader": "A parte de quem conduz.",
+  "part_follower": "A parte de quem é conduzido, em rosa.",
+  "part_both": "As duas partes: quem conduz em amarelo, quem é conduzido em rosa."
  },
  "dances": {
   "waltz": {

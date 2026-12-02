@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Dein linker Fuß links auf dem Bildschirm.",
  "dance.voice_ahead": "Jede Zahl etwas früher sagen (Sekunden)",
  "dance.voice_ahead.hint": "Für eine Stimme, die einen Moment braucht, bis sie spricht.",
- "dance.settings": "Einstellungen"
+ "dance.settings": "Einstellungen",
+ "dance.part": "Welcher Part",
+ "dance.part.hint": "Bei Paartänzen: die Schritte des Führenden, der Folgenden oder beide nebeneinander.",
+ "dance.part.leader": "Führende",
+ "dance.part.follower": "Folgende",
+ "dance.part.both": "Beide"
 }

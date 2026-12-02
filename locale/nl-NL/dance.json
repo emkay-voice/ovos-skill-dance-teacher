@@ -41,7 +41,11 @@
   "continue": [
    "We gaan verder.",
    "En door."
-  ]
+  ],
+  "follower_how": "De volger doet hetzelfde met de andere voet, de andere kant op: waar de leider vooruit gaat met links, gaat de volger achteruit met rechts.",
+  "part_leader": "Het deel van de leider.",
+  "part_follower": "Het deel van de volger, in roze.",
+  "part_both": "Beide delen: de leider in geel, de volger in roze."
  },
  "dances": {
   "waltz": {

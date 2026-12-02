@@ -41,7 +41,11 @@
   "continue": [
    "Weiter geht's.",
    "Und weiter."
-  ]
+  ],
+  "follower_how": "Die Folgende macht dasselbe mit dem anderen Fuß, in die andere Richtung: wo der Führende links vorgeht, geht die Folgende rechts zurück.",
+  "part_leader": "Der Part des Führenden.",
+  "part_follower": "Der Part der Folgenden, in Rosa.",
+  "part_both": "Beide Parts: der Führende in Gelb, die Folgende in Rosa."
  },
  "dances": {
   "waltz": {

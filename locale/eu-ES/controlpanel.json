@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Zure ezkerreko oina pantailaren ezkerrean.",
  "dance.voice_ahead": "Esan zenbaki bakoitza lehenago (segundoak)",
  "dance.voice_ahead.hint": "Hitz egiten hasteko une bat behar duen ahots baterako.",
- "dance.settings": "Ezarpenak"
+ "dance.settings": "Ezarpenak",
+ "dance.part": "Zein zati",
+ "dance.part.hint": "Bikote dantzetan: gidariaren pausoak, jarraitzailearenak, edo biak elkarren ondoan.",
+ "dance.part.leader": "Gidariarena",
+ "dance.part.follower": "Jarraitzailearena",
+ "dance.part.both": "Biak"
 }

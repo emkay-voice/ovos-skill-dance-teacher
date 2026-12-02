@@ -2,6 +2,7 @@
  "_about": "Emkay's line dance, our own and as simple as they come: a grapevine to the right and one to the left, three steps forward and a touch, three back and a touch. Sixteen counts, facing the same way all through. Counted in with 5, 6, 7, 8.",
  "title": "Emkay's line dance",
  "style": "country",
+ "couple": false,
  "tempo": 120,
  "slow": 100,
  "beats": 16,

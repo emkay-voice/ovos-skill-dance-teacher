@@ -47,6 +47,9 @@ DANCE_DIR = ROOT / "dances"
 
 W, H = 480, 400
 WHITE, GREY, DIM, LIT, FLOOR = "#fff", "#555", "#2e3238", "#ffcc33", "#1c1f24"
+#: the leader's colour and the follower's, when the picture shows a couple's parts
+LEADER, FOLLOWER = LIT, "#ff5c9a"
+PARTS = ("leader", "follower", "both")
 FONT = 'font-family="system-ui,sans-serif"'
 #: the footprints' part of the picture
 PANEL = (12, 96, 268, 360)            # left, top, right, bottom
@@ -77,7 +80,36 @@ def load_dance(path):
     d["steps"] = sorted(steps, key=lambda s: s["at"])
     d["start"] = {f: tuple(p) for f, p in d["start"].items()}
     d["beats"] = float(d["beats"])
+    if d.get("couple", True):
+        d["follower"] = follower_of(d)
     return d
+
+
+def follower_of(dance):
+    """The follower's part of a couple dance in a closed hold: the other
+    foot, the other way - the leader's left forward is the follower's right
+    back (in the follower's own directions: x to their right, y forward).
+    A dance file can write it out instead ("follower_steps")."""
+    swap = {"L": "R", "R": "L"}
+    f = dict(dance)
+    f.pop("follower", None)
+    if dance.get("follower_steps"):
+        steps = [{"at": float(s["at"]), "foot": s["foot"], "to": tuple(s["to"]), "count": str(s["count"]),
+                  "weight": bool(s.get("weight", True))} for s in dance["follower_steps"]]
+    else:
+        steps = [dict(s, foot=swap[s["foot"]], to=(-s["to"][0], -s["to"][1])) for s in dance["steps"]]
+    f["steps"] = sorted(steps, key=lambda s: s["at"])
+    f["start"] = {swap[foot]: (-x, -y) for foot, (x, y) in dance["start"].items()}
+    f["weight"] = swap[dance.get("weight", "R")]
+    f["part"] = "follower"
+    return f
+
+
+def part_of(dance, part):
+    """The dance as one part dances it: the leader's (as written) or the follower's."""
+    if part == "follower" and dance.get("follower"):
+        return dance["follower"]
+    return dance
 
 
 def load_dances(folder=DANCE_DIR):
@@ -193,9 +225,9 @@ def foot_path(cx, cy, foot, size, flip=False):
 class _Floor:
     """Where a position (foot lengths) is drawn in the footprints' panel."""
 
-    def __init__(self, dance, flip):
+    def __init__(self, dance, flip, panel=PANEL):
         x0, x1, y0, y1 = bounds(dance)
-        left, top, right, bottom = PANEL
+        left, top, right, bottom = panel
         self.size = min(84.0, (right - left) / (x1 - x0 + 1.2), (bottom - top) / (y1 - y0 + 1.6))
         self.cx, self.cy = (x0 + x1) / 2, (y0 + y1) / 2
         self.mx, self.my = (left + right) / 2, (top + bottom) / 2
@@ -238,10 +270,10 @@ def _phrase(dance, st):
     return [s for s in steps if first - 1e-9 <= s["at"] < first + length - 1e-9]
 
 
-def footprints(dance, st, flip=False, ghosts=True):
+def footprints(dance, st, flip=False, ghosts=True, panel=PANEL, accent=LIT):
     """The floor from above: the steps' places (faint, with their counts),
-    the feet now, the moving one lit with its arrow."""
-    fl = _Floor(dance, flip)
+    the feet now, the moving one lit (in `accent`) with its arrow."""
+    fl = _Floor(dance, flip, panel)
     size = fl.size * 0.92
     out = []
     if ghosts:
@@ -259,14 +291,14 @@ def footprints(dance, st, flip=False, ghosts=True):
                        f'text-anchor="middle" {FONT}>{escape(label)}</text>')
     moving = st["moving"]
     if moving and st["from"]:
-        out.append(_arrow(fl.at(*st["from"]), fl.at(*moving["to"]), LIT))
+        out.append(_arrow(fl.at(*st["from"]), fl.at(*moving["to"]), accent))
     w = st["weight"]
     for foot in ("L", "R"):
         x, y, lift = st["feet"][foot]
         px, py = fl.at(x, y)
         carries = w if foot == "R" else 1 - w
         lit = moving is not None and moving["foot"] == foot
-        colour = LIT if lit else WHITE
+        colour = accent if lit else WHITE
         grow = 1 + 0.12 * lift
         fill = colour if carries > 0.5 else "none"
         opacity = f' fill-opacity="{0.35 + 0.65 * carries:.2f}"' if fill != "none" else ""
@@ -313,7 +345,7 @@ def _rise(dance, st):
     return 0.7 - 0.5 * lift
 
 
-def figure(dance, st, flip=False):
+def figure(dance, st, flip=False, x=FIG_X, scale=FIG_SCALE, colour=WHITE, top=None):
     """The dancer, facing you: its feet where the footprints are (a step
     forward comes towards you), its hips over the foot with the weight."""
     x0, x1, _y0, _y1 = bounds(dance)
@@ -340,13 +372,13 @@ def figure(dance, st, flip=False):
         bend = 4 + 8 * (1 - rise) + 6 * (floor_y - fy) / 22
         kx = (hx + fx) / 2 + side * bend
         ky = (hip_y + fy) / 2
-        parts.append(f'<path d="{_d([(hx, hip_y), (kx, ky), (fx, fy - 4)])}" stroke="{WHITE}" stroke-width="11"/>')
-        parts.append(f'<path d="{_d([(fx - side * 2, fy - 4), (fx + side * 14, fy - 1)])}" stroke="{WHITE}" '
+        parts.append(f'<path d="{_d([(hx, hip_y), (kx, ky), (fx, fy - 4)])}" stroke="{colour}" stroke-width="11"/>')
+        parts.append(f'<path d="{_d([(fx - side * 2, fy - 4), (fx + side * 14, fy - 1)])}" stroke="{colour}" '
                      f'stroke-width="9"/>')
     # body
-    parts.append(f'<path d="{_d([(sh_x, sh_y - 6), (hip_x, hip_y)])}" stroke="{WHITE}" stroke-width="13"/>')
-    parts.append(f'<path d="{_d([(hip_x - 16, hip_y), (hip_x + 16, hip_y)])}" stroke="{WHITE}" stroke-width="11"/>')
-    parts.append(f'<path d="{_d([(sh_x - 32, sh_y), (sh_x + 32, sh_y)])}" stroke="{WHITE}" stroke-width="11"/>')
+    parts.append(f'<path d="{_d([(sh_x, sh_y - 6), (hip_x, hip_y)])}" stroke="{colour}" stroke-width="13"/>')
+    parts.append(f'<path d="{_d([(hip_x - 16, hip_y), (hip_x + 16, hip_y)])}" stroke="{colour}" stroke-width="11"/>')
+    parts.append(f'<path d="{_d([(sh_x - 32, sh_y), (sh_x + 32, sh_y)])}" stroke="{colour}" stroke-width="11"/>')
     # arms, in the dance's hold
     arms = dance.get("arms", "frame")
     beat = st["pos"] if st["round"] >= 0 else 0.0
@@ -362,12 +394,14 @@ def figure(dance, st, flip=False):
             swing = math.sin(math.pi * beat) * 14 * side
             e = (s[0] + side * 10, s[1] + 52)
             h = (e[0] + side * 6 + swing, e[1] + 46)
-        parts.append(f'<path d="{_d([s, e, h])}" stroke="{WHITE}" stroke-width="11"/>')
-        parts.append(f'<circle cx="{h[0]:.1f}" cy="{h[1]:.1f}" r="7" fill="{WHITE}"/>')
+        parts.append(f'<path d="{_d([s, e, h])}" stroke="{colour}" stroke-width="11"/>')
+        parts.append(f'<circle cx="{h[0]:.1f}" cy="{h[1]:.1f}" r="7" fill="{colour}"/>')
     parts.append(front_face(sh_x, sh_y - 42))
     body = "".join(parts)
     floor = f'<path d="M{-110} {floor_y + 4}H{110}" stroke="{FLOOR}" stroke-width="4"/>'
-    return (f'<g transform="translate({FIG_X} 0) scale({FIG_SCALE}) translate(0 {(1 - FIG_SCALE) * 400 / FIG_SCALE:.1f})">'
+    if top is not None:               # small, from `top` down
+        return f'<g transform="translate({x} {top}) scale({scale})">{floor}{body}</g>'
+    return (f'<g transform="translate({x} 0) scale({scale}) translate(0 {(1 - scale) * 400 / scale:.1f})">'
             f'{floor}{body}</g>')
 
 
@@ -375,11 +409,11 @@ def figure(dance, st, flip=False):
 # The whole picture
 # ---------------------------------------------------------------------------
 
-def counts_row(dance, st):
+def counts_row(dance, st, panel=PANEL, accent=LIT):
     """The round's counts along the bottom, the one just danced lit."""
     steps = dance["steps"]
     n = len(steps)
-    left, _top, right, _bottom = PANEL
+    left, _top, right, _bottom = panel
     gap = min(30.0, (right - left) / max(n, 1))
     small = 18 if gap >= 22 else 13
     x0 = (left + right) / 2 - gap * (n - 1) / 2
@@ -387,17 +421,18 @@ def counts_row(dance, st):
     now = st["landed"]
     for i, s in enumerate(steps):
         on = s is now
-        out.append(f'<text x="{x0 + i * gap:.1f}" y="390" fill="{LIT if on else GREY}" font-size="{small + 4 if on else small}" '
+        out.append(f'<text x="{x0 + i * gap:.1f}" y="390" fill="{accent if on else GREY}" font-size="{small + 4 if on else small}" '
                    f'font-weight="{"bold" if on else "normal"}" text-anchor="middle" {FONT}>{escape(s["count"])}</text>')
     return "".join(out)
 
 
-def big_count(st, count_in=None):
+def big_count(st, count_in=None, x=22, anchor="start", accent=LIT):
     """The count now, big in the corner (or the count-in's, before the dance)."""
     text = count_in if count_in is not None else (st["landed"]["count"] if st["landed"] else "")
     if not text:
         return ""
-    return f'<text x="22" y="76" fill="{LIT}" font-size="64" font-weight="bold" {FONT}>{escape(text)}</text>'
+    return (f'<text x="{x}" y="76" fill="{accent}" font-size="64" font-weight="bold" text-anchor="{anchor}" '
+            f'{FONT}>{escape(text)}</text>')
 
 
 def svg(body):
@@ -405,16 +440,34 @@ def svg(body):
             f'stroke-linecap="round" stroke-linejoin="round"><style>{STYLE}</style>{body}</svg>\n')
 
 
-def frame(dance, beat, mirror=True, feet_only=False, count_in=None):
+#: the couple side by side: the leader's footprints on the left, the follower's on the right
+HALVES = ((8, 112, 236, 360), (244, 112, 472, 360))
+
+
+def frame(dance, beat, mirror=True, feet_only=False, count_in=None, part="leader"):
     """The picture at `beat` (beats since the dance began; before 0 it stands
     ready). `dance` is a dance (DANCES[id]) or its id. mirror: like a teacher
     facing the class (your left on the left). feet_only: just the footprints.
-    count_in: a count to show big before the dance begins ("5" ... "8")."""
+    count_in: a count to show big before the dance begins ("5" ... "8").
+    part: "leader", "follower" (in the follower's colour) or "both" - the
+    two parts side by side, each in its colour, a small figure above each."""
     if isinstance(dance, str):
         dance = DANCES[dance]
     flip = not mirror
+    if part == "both" and dance.get("follower"):
+        body = ""
+        for (who, colour), panel in zip(((dance, LEADER), (dance["follower"], FOLLOWER)), HALVES):
+            st = state_at(who, beat)
+            body += footprints(who, st, flip, panel=panel, accent=colour)
+            if not feet_only:
+                body += figure(who, st, flip, x=64 if who is dance else W - 64, scale=0.27, colour=colour, top=-4)
+        body += big_count(st, count_in, x=W / 2, anchor="middle")
+        body += counts_row(dance, state_at(dance, beat), panel=(8, 0, 472, 0))
+        return svg(body)
+    accent = FOLLOWER if part == "follower" and dance.get("follower") else LIT
+    dance = part_of(dance, part)
     st = state_at(dance, beat)
-    body = footprints(dance, st, flip) + counts_row(dance, st) + big_count(st, count_in)
+    body = footprints(dance, st, flip, accent=accent) + counts_row(dance, st, accent=accent) + big_count(st, count_in, accent=accent)
     if not feet_only:
         body += figure(dance, st, flip)
     return svg(body)

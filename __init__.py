@@ -53,8 +53,9 @@ DEFAULTS = {
     "mirror": True,
     "music_volume": 40,
     "voice_ahead": 0.15,
+    "part": "leader",
 }
-CONTROLS = ("mirror", "feet", "again", "slower", "pause", "resume")
+CONTROLS = ("mirror", "feet", "again", "slower", "pause", "resume", "follower", "leader", "both")
 
 
 class _Band:
@@ -89,6 +90,7 @@ class DanceTeacherSkill(ConversationalSkill):
         self._music = False
         self._mirror = True
         self._feet_only = False
+        self._part = "leader"
         super().__init__(*args, **kwargs)
 
     def initialize(self):
@@ -146,7 +148,8 @@ class DanceTeacherSkill(ConversationalSkill):
             counts = film.get("count_in") or []
             if counts and -len(counts) <= beat < 0:
                 count_in = counts[int(beat + len(counts))]
-            svg = frame(dance, beat, mirror=self._mirror, feet_only=self._feet_only, count_in=count_in)
+            svg = frame(dance, beat, mirror=self._mirror, feet_only=self._feet_only, count_in=count_in,
+                        part=self._part)
             data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
             # it moves while the dance is on (and stands ready before it)
             more = beat < dance["beats"] * int(dance.get("rounds", 4)) + 1 and film["start"] - self._clock() < 600
@@ -256,6 +259,8 @@ class DanceTeacherSkill(ConversationalSkill):
             self._controls = Controls()
         self._mirror = self._flag("mirror")
         self._feet_only = False
+        part = str(self._setting("part")).lower()
+        self._part = part if part in ("leader", "follower", "both") else "leader"
         try:
             voice_ahead = max(0.0, min(1.5, float(self._setting("voice_ahead"))))
         except (TypeError, ValueError):
@@ -263,6 +268,7 @@ class DanceTeacherSkill(ConversationalSkill):
         self._teacher = Teacher(texts, DANCES, say=self._say, show=self._show, controls=self._controls,
                                 clock=self._clock, music=_Band(self),
                                 count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead)
+        self._teacher.part = self._part
         completed = False
         try:
             (self._teacher.lesson if lesson else self._teacher.run)(dance_id)
@@ -374,6 +380,12 @@ class DanceTeacherSkill(ConversationalSkill):
             self._redraw()
         elif command == "again":
             self._controls.do_again()
+        elif command in ("leader", "follower", "both"):
+            self._part = command
+            if self._teacher:
+                self._teacher.part = command
+            self._redraw()
+            self.speak(texts["say"]["part_" + command])
         elif command == "slower":
             self._controls.go_slower()
         elif command == "pause":

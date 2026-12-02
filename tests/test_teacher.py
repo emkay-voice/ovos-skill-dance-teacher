@@ -142,3 +142,14 @@ def test_stop(texts):
     with pytest.raises(Stopped):
         r.teacher.run("chacha")
     assert ("end", False) in r.band.calls                 # the music stops too, at once
+
+
+def test_the_follower_hears_how_theirs_goes(texts):
+    r = Run(texts["en-US"])
+    r.teacher.part = "follower"
+    r.teacher.lesson("salsa")
+    assert texts["en-US"]["say"]["follower_how"] in r.texts()
+    r = Run(texts["en-US"])
+    r.teacher.part = "follower"
+    r.teacher.run("line_dance")                         # no follower in a line dance
+    assert texts["en-US"]["say"]["follower_how"] not in r.texts()

@@ -73,6 +73,27 @@
      "default": true
     },
     {
+     "name": "part",
+     "label": "dance.part",
+     "type": "select",
+     "default": "leader",
+     "hint": "dance.part.hint",
+     "options": [
+      {
+       "value": "leader",
+       "label": "dance.part.leader"
+      },
+      {
+       "value": "follower",
+       "label": "dance.part.follower"
+      },
+      {
+       "value": "both",
+       "label": "dance.part.both"
+      }
+     ]
+    },
+    {
      "name": "mirror",
      "label": "dance.mirror",
      "type": "checkbox",

@@ -14,5 +14,10 @@
  "dance.mirror.hint": "Your left foot on the left of the screen.",
  "dance.voice_ahead": "Say each count early (seconds)",
  "dance.voice_ahead.hint": "For a voice that takes a moment to start speaking.",
- "dance.settings": "Settings"
+ "dance.settings": "Settings",
+ "dance.part": "Which part",
+ "dance.part.hint": "In couple dances: the leader's steps, the follower's, or both side by side.",
+ "dance.part.leader": "The leader's",
+ "dance.part.follower": "The follower's",
+ "dance.part.both": "Both"
 }

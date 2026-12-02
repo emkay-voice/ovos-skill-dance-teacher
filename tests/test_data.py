@@ -119,3 +119,16 @@ def test_control_panel_page_is_translated():
     assert page["pictures"] == "images"
     for did in DANCES:
         assert (ROOT / "images" / f"{did}.svg").read_text(encoding="utf-8") == frame(did, -1), "run python tools/draw.py"
+
+
+def test_the_follower_mirrors_the_leader():
+    w = DANCES["waltz"]["follower"]
+    first = w["steps"][0]
+    assert first["foot"] == "R" and first["to"] == (0.4, -1.1) and first["count"] == "1"   # back with the right
+    assert w["start"] == {"R": (0.4, 0), "L": (-0.4, 0)} and w["weight"] == "L"
+    assert "follower" not in DANCES["line_dance"]                                          # danced alone
+    for did, d in DANCES.items():
+        for part in ("follower", "both"):
+            svg = frame(did, 1.3, part=part)
+            xml.dom.minidom.parseString(svg)
+            assert ("#ff5c9a" in svg) == ("follower" in d), (did, part)

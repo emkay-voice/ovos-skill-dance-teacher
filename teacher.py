@@ -177,6 +177,7 @@ class Teacher:
         self.count_aloud = count_aloud
         self._pick = pick or random.choice
         self.voice_ahead = voice_ahead
+        self.part = "leader"         # the part shown: "leader", "follower" or "both" (couple dances)
         self._grid = None            # the band's beat grid while it plays
         self._tempo = None           # the band's tempo now
         self.status = {}
@@ -257,7 +258,7 @@ class Teacher:
         self._ready(dance_id)
         self.say(self.phrase("intro", name=words["name"]))
         if not lesson:
-            for line in words["how"]:
+            for line in self._how(dance, words):
                 self.say(line)
         i = 0
         try:
@@ -291,6 +292,13 @@ class Teacher:
         self._ready(dance_id)
         self.say(self.phrase("well_done"))
 
+    def _how(self, dance, words):
+        """How it goes - and, for the follower of a couple dance, how theirs differs."""
+        lines = list(words["how"])
+        if self.part != "leader" and dance.get("follower"):
+            lines.append(self.phrase("follower_how"))
+        return lines
+
     def _part(self, dance_id, dance, words, kind, tempo, rounds, counted):
         meter = meter_of(dance)
         beats = dance["beats"]
@@ -303,7 +311,7 @@ class Teacher:
                 self.say(self.phrase("watch"))
                 start = self._clock() + beat
                 self._show({"dance": dance_id, "start": start, "beat": beat})
-                for line in words["how"]:
+                for line in self._how(dance, words):
                     self.say(line)
                 done = math.ceil(max(1.0, (self._clock() - start) / (beats * beat)) - 1e-9)
                 self.until(start + max(rounds, done) * beats * beat)
