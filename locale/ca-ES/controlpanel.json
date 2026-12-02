@@ -1,0 +1,18 @@
+{
+ "dance.title": "Professor de ball",
+ "dance.intro": "Aprèn a ballar a casa: petjades que s'encenen al ritme, una figura que balla, l'Emkay comptant i la jam band tocant. Digues per exemple «ensenya'm el vals» per a una classe que comença a poc a poc, o «ballem el txa-txa-txa» – i «més a poc a poc», «un altre cop», «pausa», «mirall» o «només els peus» mentrestant.",
+ "dance.dances": "Balls",
+ "dance.meta": "{tempo} temps per minut · s'aprèn a {slow}",
+ "dance.lesson": "Classe al dispositiu",
+ "dance.dance": "Ballar al dispositiu",
+ "dance.started": "Comença al dispositiu.",
+ "dance.music": "Música de la jam band",
+ "dance.music.hint": "La toca ovos-skill-jamband en l'estil del ball; sense, l'Emkay compta sol.",
+ "dance.music_volume": "Volum de la música",
+ "dance.count": "Comptar en veu alta",
+ "dance.mirror": "En mirall, com un professor de cara a tu",
+ "dance.mirror.hint": "El teu peu esquerre a l'esquerra de la pantalla.",
+ "dance.voice_ahead": "Dir cada temps una mica abans (segons)",
+ "dance.voice_ahead.hint": "Per a una veu que triga un moment a començar.",
+ "dance.settings": "Configuració"
+}

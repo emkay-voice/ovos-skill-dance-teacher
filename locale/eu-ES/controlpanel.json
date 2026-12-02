@@ -1,0 +1,18 @@
+{
+ "dance.title": "Dantza irakaslea",
+ "dance.intro": "Ikasi etxean dantzatzen: erritmoan pizten diren oinatzak, dantzan ari den irudi bat, Emkay zenbatzen eta jam banda jotzen. Esan adibidez «irakatsi baltsa» poliki hasten den klase baterako, edo «dantza dezagun txa-txa-txa» – eta «motelago», «berriro», «pausa», «ispilua» edo «oinak bakarrik» bitartean.",
+ "dance.dances": "Dantzak",
+ "dance.meta": "{tempo} kolpe minutuko · {slow}-n ikasten da",
+ "dance.lesson": "Klasea gailuan",
+ "dance.dance": "Dantzatu gailuan",
+ "dance.started": "Gailuan hasten da.",
+ "dance.music": "Jam bandaren musika",
+ "dance.music.hint": "ovos-skill-jamband-ek jotzen du dantzaren estiloan; gabe, Emkay-k bakarrik zenbatzen du.",
+ "dance.music_volume": "Musikaren bolumena",
+ "dance.count": "Ozen zenbatu",
+ "dance.mirror": "Ispiluan bezala, aurrez aurre dagoen irakasle bat bezala",
+ "dance.mirror.hint": "Zure ezkerreko oina pantailaren ezkerrean.",
+ "dance.voice_ahead": "Esan zenbaki bakoitza lehenago (segundoak)",
+ "dance.voice_ahead.hint": "Hitz egiten hasteko une bat behar duen ahots baterako.",
+ "dance.settings": "Ezarpenak"
+}

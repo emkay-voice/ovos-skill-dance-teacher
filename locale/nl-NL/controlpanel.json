@@ -1,0 +1,18 @@
+{
+ "dance.title": "Dansleraar",
+ "dance.intro": "Thuis leren dansen: voetstappen die oplichten op de tel, een dansend poppetje, Emkay die telt en de jamband die speelt. Zeg bijvoorbeeld \"leer me de wals\" voor een les die langzaam begint, of \"laten we de cha-cha-cha dansen\" – en \"langzamer\", \"opnieuw\", \"pauze\", \"spiegel het\" of \"alleen de voeten\" tussendoor.",
+ "dance.dances": "Dansen",
+ "dance.meta": "{tempo} tellen per minuut · leren op {slow}",
+ "dance.lesson": "Les op het apparaat",
+ "dance.dance": "Dansen op het apparaat",
+ "dance.started": "Het begint op het apparaat.",
+ "dance.music": "Muziek van de jamband",
+ "dance.music.hint": "Gespeeld door ovos-skill-jamband in de stijl van de dans; zonder telt Emkay zelf.",
+ "dance.music_volume": "Volume van de muziek",
+ "dance.count": "Hardop tellen",
+ "dance.mirror": "Gespiegeld, als een leraar die je aankijkt",
+ "dance.mirror.hint": "Je linkervoet links op het scherm.",
+ "dance.voice_ahead": "Elke tel iets eerder zeggen (seconden)",
+ "dance.voice_ahead.hint": "Voor een stem die even nodig heeft om te beginnen.",
+ "dance.settings": "Instellingen"
+}

@@ -95,3 +95,27 @@ def test_a_name_finds_its_dance(texts):
     assert find_dance("lad os danse cha-cha-cha", texts["da-DK"]) == "chacha"
     assert find_dance("bring mir Walzer bei", texts["de-DE"]) == "waltz"
     assert find_dance("the weather", texts["en-US"]) is None
+
+
+def test_control_panel_page_is_translated():
+    page = json.loads((ROOT / "controlpanel.json").read_text())
+    keys = set()
+
+    def walk(value):
+        if isinstance(value, dict):
+            for v in value.values():
+                walk(v)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v)
+        elif isinstance(value, str) and value.startswith("dance."):
+            keys.add(value)
+    walk(page)
+    assert len(keys) >= 15
+    for lang in LANGS:
+        strings = json.loads((ROOT / "locale" / lang / "controlpanel.json").read_text())
+        assert keys <= set(strings), (lang, keys - set(strings))
+    assert (ROOT / "controlpanel.svg").stat().st_size < 16 * 1024 and (ROOT / "icon.png").is_file()
+    assert page["pictures"] == "images"
+    for did in DANCES:
+        assert (ROOT / "images" / f"{did}.svg").read_text(encoding="utf-8") == frame(did, -1), "run python tools/draw.py"

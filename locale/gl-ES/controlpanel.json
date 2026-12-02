@@ -1,0 +1,18 @@
+{
+ "dance.title": "Profesor de baile",
+ "dance.intro": "Aprende a bailar na casa: pegadas que se acenden ao ritmo, unha figura que baila, Emkay contando e a jam band tocando. Di por exemplo «ensíname a valsa» para unha clase que comeza amodo, ou «imos bailar chachachá» – e «máis amodo», «outra vez», «pausa», «espello» ou «só os pés» mentres tanto.",
+ "dance.dances": "Bailes",
+ "dance.meta": "{tempo} tempos por minuto · apréndese a {slow}",
+ "dance.lesson": "Clase no dispositivo",
+ "dance.dance": "Bailar no dispositivo",
+ "dance.started": "Comeza no dispositivo.",
+ "dance.music": "Música da jam band",
+ "dance.music.hint": "Tócaa ovos-skill-jamband no estilo do baile; sen ela, Emkay conta só.",
+ "dance.music_volume": "Volume da música",
+ "dance.count": "Contar en voz alta",
+ "dance.mirror": "En espello, coma un profesor de cara a ti",
+ "dance.mirror.hint": "O teu pé esquerdo á esquerda da pantalla.",
+ "dance.voice_ahead": "Dicir cada tempo un pouco antes (segundos)",
+ "dance.voice_ahead.hint": "Para unha voz que tarda un momento en comezar.",
+ "dance.settings": "Axustes"
+}

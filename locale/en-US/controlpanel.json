@@ -1,0 +1,18 @@
+{
+ "dance.title": "Dance teacher",
+ "dance.intro": "Learn to dance at home: footprints that light up on the beat, a dancing figure, Emkay counting and the jam band playing. Say for example \"teach me the waltz\" for a lesson that starts slowly, or \"let's dance the cha-cha\" – and \"slower\", \"again\", \"pause\", \"mirror it\" or \"just the feet\" while it runs.",
+ "dance.dances": "Dances",
+ "dance.meta": "{tempo} beats a minute · learn it at {slow}",
+ "dance.lesson": "Lesson on the device",
+ "dance.dance": "Dance on the device",
+ "dance.started": "It starts on the device.",
+ "dance.music": "Music from the jam band",
+ "dance.music.hint": "Played by ovos-skill-jamband in the dance's style; without it Emkay counts on its own.",
+ "dance.music_volume": "Music volume",
+ "dance.count": "Count aloud",
+ "dance.mirror": "Mirrored, like a teacher facing you",
+ "dance.mirror.hint": "Your left foot on the left of the screen.",
+ "dance.voice_ahead": "Say each count early (seconds)",
+ "dance.voice_ahead.hint": "For a voice that takes a moment to start speaking.",
+ "dance.settings": "Settings"
+}

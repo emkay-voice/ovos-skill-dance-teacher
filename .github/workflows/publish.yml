@@ -36,6 +36,8 @@ jobs:
           unzip -p dist/*.whl '*.dist-info/entry_points.txt'
           unzip -l dist/*.whl | grep -q 'locale/da-DK/dance.json'
           unzip -l dist/*.whl | grep -q 'dances/waltz.json'
+          unzip -l dist/*.whl | grep -q 'controlpanel.json'
+          unzip -l dist/*.whl | grep -q 'images/waltz.svg'
       - uses: actions/upload-artifact@v4
         with:
           name: dist

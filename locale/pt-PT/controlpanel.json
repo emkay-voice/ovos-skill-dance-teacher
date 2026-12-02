@@ -1,0 +1,18 @@
+{
+ "dance.title": "Professor de dança",
+ "dance.intro": "Aprende a dançar em casa: pegadas que se acendem ao ritmo, uma figura a dançar, o Emkay a contar e a jam band a tocar. Diz por exemplo \"ensina-me a valsa\" para uma aula que começa devagar, ou \"vamos dançar chá-chá-chá\" – e \"mais devagar\", \"de novo\", \"pausa\", \"espelho\" ou \"só os pés\" durante a dança.",
+ "dance.dances": "Danças",
+ "dance.meta": "{tempo} batidas por minuto · aprende-se a {slow}",
+ "dance.lesson": "Aula no dispositivo",
+ "dance.dance": "Dançar no dispositivo",
+ "dance.started": "Começa no dispositivo.",
+ "dance.music": "Música da jam band",
+ "dance.music.hint": "Tocada pelo ovos-skill-jamband no estilo da dança; sem ele, o Emkay conta sozinho.",
+ "dance.music_volume": "Volume da música",
+ "dance.count": "Contar em voz alta",
+ "dance.mirror": "Espelhado, como um professor de frente para ti",
+ "dance.mirror.hint": "O teu pé esquerdo à esquerda do ecrã.",
+ "dance.voice_ahead": "Dizer cada tempo um pouco antes (segundos)",
+ "dance.voice_ahead.hint": "Para uma voz que demora um instante a começar.",
+ "dance.settings": "Definições"
+}

@@ -1,4 +1,5 @@
-"""Write docs/steps.svg: every dance's steps on one page.
+"""Write docs/steps.svg (every dance's steps on one page) and images/<dance>.svg
+(each dance ready to start, for the control panel's list).
 
     python tools/draw.py
 """
@@ -13,4 +14,7 @@ spec.loader.exec_module(drawing)
 if __name__ == "__main__":
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "steps.svg").write_text(drawing.sheet(), encoding="utf-8")
-    print("docs/steps.svg")
+    (ROOT / "images").mkdir(exist_ok=True)
+    for dance_id in drawing.DANCES:
+        (ROOT / "images" / f"{dance_id}.svg").write_text(drawing.frame(dance_id, -1), encoding="utf-8")
+    print("docs/steps.svg, images/*.svg")

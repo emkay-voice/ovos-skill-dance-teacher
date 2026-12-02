@@ -91,6 +91,13 @@ class DanceTeacherSkill(ConversationalSkill):
         self._feet_only = False
         super().__init__(*args, **kwargs)
 
+    def initialize(self):
+        for msg_type, handler in (("dances", self.handle_panel_dances),
+                                  ("lesson", self.handle_panel_lesson),
+                                  ("start", self.handle_panel_start),
+                                  ("stop", self.handle_panel_stop)):
+            self.add_event(BUS + msg_type, handler)
+
     # -- settings and language ---------------------------------------------
 
     def _setting(self, key):
@@ -298,6 +305,40 @@ class DanceTeacherSkill(ConversationalSkill):
         texts = self._texts()
         names = join_list(self._names(texts, DANCES), texts["say"]["and"])
         self.speak(texts["say"]["list"].format(list=names))
+
+    # -- the control panel's page ----------------------------------------------
+
+    def handle_panel_dances(self, message):
+        """The dances, each with its picture, how it goes and its tempos."""
+        texts = self._texts()
+        items = []
+        for dance_id, dance in DANCES.items():
+            words = texts["dances"][dance_id]
+            items.append({"id": dance_id, "name": words["name"][:1].upper() + words["name"][1:],
+                          "text": " ".join(words["how"]), "picture": f"{dance_id}.svg",
+                          "tempo": int(dance["tempo"]), "slow": int(dance.get("slow") or dance["tempo"]),
+                          "style": dance["style"]})
+        self.bus.emit(message.response({"items": items, "running": self._running or ""}))
+
+    def _panel_start(self, message, lesson):
+        dance_id = (message.data or {}).get("id")
+        if dance_id not in DANCES:
+            self.bus.emit(message.response({"error": "unknown dance"}))
+            return
+        if self._running:
+            self.bus.emit(message.response({"error": "busy"}))
+            return
+        threading.Thread(target=self._start, args=(dance_id, lesson), daemon=True).start()
+        self.bus.emit(message.response({"started": dance_id, "lesson": lesson}))
+
+    def handle_panel_lesson(self, message):
+        self._panel_start(message, True)
+
+    def handle_panel_start(self, message):
+        self._panel_start(message, False)
+
+    def handle_panel_stop(self, message):
+        self.bus.emit(message.response({"stopped": self.stop()}))
 
     # -- while it runs -----------------------------------------------------------
 

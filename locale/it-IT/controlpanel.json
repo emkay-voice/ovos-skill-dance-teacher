@@ -1,0 +1,18 @@
+{
+ "dance.title": "Maestro di ballo",
+ "dance.intro": "Imparare a ballare a casa: impronte che si illuminano a tempo, una figura che balla, Emkay che conta e la jam band che suona. Di' per esempio «insegnami il valzer» per una lezione che inizia piano, o «balliamo il cha cha cha» – e «più piano», «ancora», «pausa», «specchio» o «solo i piedi» nel frattempo.",
+ "dance.dances": "Balli",
+ "dance.meta": "{tempo} battiti al minuto · si impara a {slow}",
+ "dance.lesson": "Lezione sul dispositivo",
+ "dance.dance": "Ballare sul dispositivo",
+ "dance.started": "Parte sul dispositivo.",
+ "dance.music": "Musica dalla jam band",
+ "dance.music.hint": "Suonata da ovos-skill-jamband nello stile del ballo; senza, Emkay conta da solo.",
+ "dance.music_volume": "Volume della musica",
+ "dance.count": "Contare ad alta voce",
+ "dance.mirror": "A specchio, come un maestro di fronte a te",
+ "dance.mirror.hint": "Il tuo piede sinistro a sinistra dello schermo.",
+ "dance.voice_ahead": "Dire ogni tempo un po' prima (secondi)",
+ "dance.voice_ahead.hint": "Per una voce che ci mette un attimo a partire.",
+ "dance.settings": "Impostazioni"
+}

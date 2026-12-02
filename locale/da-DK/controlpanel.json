@@ -1,0 +1,18 @@
+{
+ "dance.title": "Dansetræner",
+ "dance.intro": "Lær at danse derhjemme: fodspor der lyser op i takt, en dansende figur, Emkay der tæller og jambandet der spiller. Sig fx »lær mig vals« for en lektion, der starter langsomt, eller »lad os danse cha-cha-cha« – og »langsommere«, »igen«, »pause«, »spejlvend« eller »kun fødderne« undervejs.",
+ "dance.dances": "Danse",
+ "dance.meta": "{tempo} slag i minuttet · lær den i {slow}",
+ "dance.lesson": "Lektion på enheden",
+ "dance.dance": "Dans på enheden",
+ "dance.started": "Den starter på enheden.",
+ "dance.music": "Musik fra jambandet",
+ "dance.music.hint": "Spillet af ovos-skill-jamband i dansens stil; uden den tæller Emkay selv.",
+ "dance.music_volume": "Musikkens lydstyrke",
+ "dance.count": "Tæl højt",
+ "dance.mirror": "Spejlvendt, som en lærer der står med ansigtet mod dig",
+ "dance.mirror.hint": "Din venstre fod til venstre på skærmen.",
+ "dance.voice_ahead": "Sig hvert tal lidt før (sekunder)",
+ "dance.voice_ahead.hint": "Til en stemme, der er et øjeblik om at komme i gang.",
+ "dance.settings": "Indstillinger"
+}

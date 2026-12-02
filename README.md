@@ -1,4 +1,4 @@
-# ovos-skill-dance-teacher
+# <img src='icon.png' card_color='#ff5c9a' width='50' height='50' style='vertical-align:bottom'/> Dance teacher
 
 **Learn to dance at home, by voice, with steps on the screen and a band playing along.**
 
@@ -121,10 +121,20 @@ started and that the feet never land on each other.
   lesson, and the next part starts on the bar the new tempo begins on. Needs ovos-skill-jamband
   0.3.0a10.
 
+## The control panel's page
+
+The dance teacher's page in [ovos-control-panel](https://github.com/OpenVoiceOS/ovos-control-panel)
+(`controlpanel.json`) lists every dance with its picture, how it goes and its tempos, with a button for
+a lesson and one for just the dance on the device, a stop button, and the settings.
+
 ## Settings
 
-`count_aloud` (true), `music` (true), `mirror` (true: your left on the left), `music_volume` (40),
-`voice_ahead` (0.15 s: a count is said this much early, for a voice that takes a moment to start).
+On the page, and in the skill's `settings.json`: `music` (true: the jam band plays), `music_volume`
+(40), `count_aloud` (true), `mirror` (true: your left on the left), `voice_ahead` (0.15 s: a count is
+said this much early, for a voice that takes a moment to start).
+
+For the control panel (each answered with `.response`): `ovos.dance_teacher.dances`,
+`ovos.dance_teacher.lesson` `{id}`, `ovos.dance_teacher.start` `{id}` and `ovos.dance_teacher.stop`.
 
 ## What the jam band needs
 

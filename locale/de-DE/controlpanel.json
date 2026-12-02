@@ -1,0 +1,18 @@
+{
+ "dance.title": "Tanzlehrer",
+ "dance.intro": "Tanzen lernen zu Hause: Fußspuren, die im Takt aufleuchten, eine tanzende Figur, Emkay zählt und die Jam Band spielt. Sag zum Beispiel »bring mir Walzer bei« für eine Stunde, die langsam beginnt, oder »lass uns Cha-Cha-Cha tanzen« – und »langsamer«, »noch mal«, »Pause«, »spiegeln« oder »nur die Füße« währenddessen.",
+ "dance.dances": "Tänze",
+ "dance.meta": "{tempo} Schläge pro Minute · lernen bei {slow}",
+ "dance.lesson": "Stunde auf dem Gerät",
+ "dance.dance": "Tanzen auf dem Gerät",
+ "dance.started": "Es startet auf dem Gerät.",
+ "dance.music": "Musik von der Jam Band",
+ "dance.music.hint": "Gespielt von ovos-skill-jamband im Stil des Tanzes; ohne sie zählt Emkay allein.",
+ "dance.music_volume": "Lautstärke der Musik",
+ "dance.count": "Laut zählen",
+ "dance.mirror": "Gespiegelt, wie ein Lehrer, der dir gegenübersteht",
+ "dance.mirror.hint": "Dein linker Fuß links auf dem Bildschirm.",
+ "dance.voice_ahead": "Jede Zahl etwas früher sagen (Sekunden)",
+ "dance.voice_ahead.hint": "Für eine Stimme, die einen Moment braucht, bis sie spricht.",
+ "dance.settings": "Einstellungen"
+}
