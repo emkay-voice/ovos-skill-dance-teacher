@@ -45,7 +45,8 @@
   "follower_how": "Quen segue fai o mesmo co outro pé, cara ao outro lado: cando quen guía vai adiante co esquerdo, quen segue vai atrás co dereito.",
   "part_leader": "A parte de quen guía.",
   "part_follower": "A parte de quen segue, en rosa.",
-  "part_both": "As dúas partes: quen guía en amarelo, quen segue en rosa."
+  "part_both": "As dúas partes: quen guía en amarelo, quen segue en rosa.",
+  "walk_through": "Primeiro un ensaio, amodo, sen música; eu cántoo."
  },
  "dances": {
   "waltz": {
@@ -399,6 +400,44 @@
      "rápido, rápido, lento"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "o square dance",
+   "names": [
+    "square dance",
+    "squaredance"
+   ],
+   "how": [
+    "Catro parellas nun cadrado: ti es a parella un, de costas á pantalla. Eu son o caller: canto cada figura xusto antes de bailala.",
+    "As figuras cántanse en inglés, coma en todo o mundo. A pantalla amosa onde vai cada un."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "os lanceiros",
+   "names": [
+    "lanceiros",
+    "os lanceiros",
+    "lanciers",
+    "cuadrilla"
+   ],
+   "how": [
+    "Os lanceiros son a vella cuadrilla de salón, para catro parellas nun cadrado: ti es a parella un.",
+    "Primeiro os saúdos, despois as parellas de cabeceira e as laterais adiante e atrás e cruzando, as damas ao centro e fóra, e unha roda. Eu cántoo."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Saudade a parella",
+    "honour_corner": "Saudade o recanto",
+    "heads_forward_back": "Parellas de cabeceira adiante e atrás",
+    "heads_cross": "Parellas de cabeceira cambian de sitio",
+    "sides_forward_back": "Parellas laterais adiante e atrás",
+    "sides_cross": "Parellas laterais cambian de sitio",
+    "again": "E volvede aos vosos sitios",
+    "ladies_center": "Damas ao centro e atrás",
+    "circle_left": "Todos en roda á esquerda",
+    "circle_right": "E volta á dereita"
+   }
   }
  }
 }

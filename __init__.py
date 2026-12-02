@@ -37,7 +37,7 @@ try:
 except ImportError:                                  # older ovos-workshop
     from ovos_workshop.skills import OVOSSkill as ConversationalSkill
 
-from .drawing import DANCES, frame
+from .drawing import DANCES, frame, set_calls
 from .teacher import Controls, Stopped, Teacher, find_dance, join_list
 
 BUS = "ovos.dance_teacher."
@@ -269,6 +269,7 @@ class DanceTeacherSkill(ConversationalSkill):
                                 clock=self._clock, music=_Band(self),
                                 count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead)
         self._teacher.part = self._part
+        self._teacher.set_calls = set_calls
         completed = False
         try:
             (self._teacher.lesson if lesson else self._teacher.run)(dance_id)

@@ -9,7 +9,8 @@ play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
 > **Status: alpha.** Thirteen basic steps to learn and dance with Emkay – waltz, foxtrot, quickstep, tango,
-> cha-cha, rumba, swing, jive, salsa, bachata, polka, the two-step and a line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
+> cha-cha, rumba, swing, jive, salsa, bachata, polka, the two-step and a line dance of our own – and two
+> dances in a set, square dance and the lanciers, with Emkay as the caller – with footprints, the figure, the counts and the band, in lessons that start
 > slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
 
@@ -19,6 +20,9 @@ play the music, in the right style and tempo, on
                                 each time, and at last the whole dance at its real tempo
 "let's dance the cha-cha"       just the dance, with the band: "2, 3, cha-cha-cha"
 "teach me the line dance"       counted in: "5, 6, 7, 8"
+"teach me square dance"         Emkay is the caller: "Bow to your partner ... allemande left your
+                                corner ... promenade!" - a walk-through first, then with the band
+"let's dance the lanciers"      the old ballroom quadrille, called in your own language
 "what dances do you know?"
 "slower" / "again"              back a step / this part once more
 "pause" / "continue"
@@ -27,7 +31,8 @@ play the music, in the right style and tempo, on
 "I'm the follower"              the follower's steps, in pink - "I'm the leader", "both parts"
 "stop"
 
-"lær mig vals", "lad os danse cha-cha-cha", "langsommere", "spejlvend", "kun fødderne"   (Danish)
+"lær mig vals", "lad os danse cha-cha-cha", "lær mig squaredance", "lad os danse lanciers",
+"langsommere", "spejlvend", "kun fødderne"   (Danish)
 ```
 
 Emkay counts the first rounds of each part aloud, then lets you dance; the picture keeps counting. Without the jam band (or without a MIDI instrument) the dance is counted on the clock.
@@ -90,7 +95,17 @@ quick-quick-slow), the country two-step (quick, quick, slow, slow), the social f
 quick), the quickstep's walks and chassés (slow, slow, quick-quick-slow), and Emkay's line dance (a grapevine right and left, three steps forward and back – sixteen counts, our own,
 not one that belongs to a song). The tango and the two-step travel across the floor: their file says how far a round goes
 (`"travel": [0, 3.0]` – three foot lengths forward), and the floor follows the dancer, its boards
-going by. So do the foxtrot and the quickstep. Planned:
+going by. So do the foxtrot and the quickstep.
+
+**Dances in a set** – square dance and the lanciers – are drawn as the set from above: four couples
+in a square, a dot for each dancer (leaders filled, followers rings, each couple its colour, you – couple
+one, at the bottom – with a ring round you), arrows where they go, and a row of dots for the figures.
+Their files (`"kind": "set"`) are a list of moves – `honour_partner`, `circle_left`, `allemande_left`,
+`dosido`, `swing`, `promenade`, `heads_cross`, `ladies_center` and more, worked out in `drawing.py` –
+each with its beats. Emkay calls each figure two beats before it. Square dance is called in English, as
+it is everywhere (also in the Danish squaredance clubs); the lanciers in your own language. The lanciers
+here is a simple first tour of its figures, not yet the five tours from the old dance books. A lesson is
+a walk-through, slowly without music, then the dance with the band. Planned:
 
 1. **Basic steps, couples and alone:** waltz (box step), foxtrot, cha-cha, salsa, swing / lindy, tango,
    rumba, polka.

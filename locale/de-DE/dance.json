@@ -45,7 +45,8 @@
   "follower_how": "Die Folgende macht dasselbe mit dem anderen Fuß, in die andere Richtung: wo der Führende links vorgeht, geht die Folgende rechts zurück.",
   "part_leader": "Der Part des Führenden.",
   "part_follower": "Der Part der Folgenden, in Rosa.",
-  "part_both": "Beide Parts: der Führende in Gelb, die Folgende in Rosa."
+  "part_both": "Beide Parts: der Führende in Gelb, die Folgende in Rosa.",
+  "walk_through": "Zuerst ein Durchgang, langsam, ohne Musik – ich sage an."
  },
  "dances": {
   "waltz": {
@@ -402,6 +403,44 @@
      "kurz, kurz, lang"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "Square Dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "squaredancing"
+   ],
+   "how": [
+    "Vier Paare im Quadrat – du bist Paar eins, mit dem Rücken zum Bildschirm. Ich bin der Caller: ich rufe jede Figur kurz bevor ihr sie tanzt.",
+    "Die Rufe sind auf Englisch, wie überall auf der Welt. Der Bildschirm zeigt, wohin alle gehen."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "Lanciers",
+   "names": [
+    "lanciers",
+    "les lanciers",
+    "quadrille"
+   ],
+   "how": [
+    "Lanciers ist die alte Ballsaal-Quadrille für vier Paare im Quadrat – du bist Paar eins.",
+    "Zuerst die Verbeugungen, dann gehen Kopf- und Seitenpaare vor und zurück und hinüber, die Damen hinein und hinaus, und ein Kreis. Ich sage an."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Verbeugung vor der Partnerin",
+    "honour_corner": "Verbeugung vor der Ecke",
+    "heads_forward_back": "Kopfpaare vor und zurück",
+    "heads_cross": "Kopfpaare tauschen die Plätze",
+    "sides_forward_back": "Seitenpaare vor und zurück",
+    "sides_cross": "Seitenpaare tauschen die Plätze",
+    "again": "Und zurück auf die Plätze",
+    "ladies_center": "Damen in die Mitte und zurück",
+    "circle_left": "Alle im Kreis nach links",
+    "circle_right": "Und zurück nach rechts"
+   }
   }
  }
 }

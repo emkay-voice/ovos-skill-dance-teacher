@@ -45,7 +45,8 @@
   "follower_how": "Jarraitzaileak gauza bera egiten du beste oinarekin, beste aldera: gidaria ezkerrarekin aurrera doanean, jarraitzailea eskuinarekin atzera doa.",
   "part_leader": "Gidariaren zatia.",
   "part_follower": "Jarraitzailearen zatia, arrosaz.",
-  "part_both": "Bi zatiak: gidaria horiz, jarraitzailea arrosaz."
+  "part_both": "Bi zatiak: gidaria horiz, jarraitzailea arrosaz.",
+  "walk_through": "Lehenik entsegu bat, poliki, musikarik gabe; nik deituko dut."
  },
  "dances": {
   "waltz": {
@@ -399,6 +400,44 @@
      "azkar, azkar, motel"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "square dancea",
+   "names": [
+    "square dance",
+    "squaredance",
+    "square dancea"
+   ],
+   "how": [
+    "Lau bikote karratu batean: zu zara lehen bikotea, pantailari bizkarra emanez. Ni naiz callerra: irudi bakoitza dantzatu baino lehentxeago deitzen dut.",
+    "Deiak ingelesez dira, mundu osoan bezala. Pantailak erakusten du nora doan bakoitza."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "lanzeroak",
+   "names": [
+    "lanzeroak",
+    "lanciers",
+    "kuadrilla"
+   ],
+   "how": [
+    "Lanzeroak areto-dantzako kuadrilla zaharra dira, lau bikoterentzat karratu batean: zu zara lehen bikotea.",
+    "Lehenik agurrak, gero buruko eta alboko bikoteak aurrera eta atzera eta gurutzatuz, damak erdira eta kanpora, eta biribil bat. Nik deituko dut."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Agurtu bikotekidea",
+    "honour_corner": "Agurtu izkina",
+    "heads_forward_back": "Buruko bikoteak aurrera eta atzera",
+    "heads_cross": "Buruko bikoteek tokiz aldatu",
+    "sides_forward_back": "Alboko bikoteak aurrera eta atzera",
+    "sides_cross": "Alboko bikoteek tokiz aldatu",
+    "again": "Eta itzuli zuen tokietara",
+    "ladies_center": "Damak erdira eta atzera",
+    "circle_left": "Denok biribilean ezkerrera",
+    "circle_right": "Eta itzuli eskuinera"
+   }
   }
  }
 }

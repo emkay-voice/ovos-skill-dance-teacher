@@ -70,6 +70,8 @@ def load_dance(path):
     """A dance from its file, its steps in time order (a swung "and" moved)."""
     d = {k: v for k, v in json.loads(Path(path).read_text(encoding="utf-8")).items() if not k.startswith("_")}
     d["id"] = Path(path).stem
+    if d.get("kind") == "set":
+        return load_set(d)
     steps = []
     for s in d["steps"]:
         at = float(s["at"])
@@ -118,7 +120,6 @@ def load_dances(folder=DANCE_DIR):
     return {p.stem: load_dance(p) for p in sorted(Path(folder).glob("*.json"))}
 
 
-DANCES = load_dances()
 
 
 def _off(point, dance, rnd):
@@ -500,6 +501,8 @@ def frame(dance, beat, mirror=True, feet_only=False, count_in=None, part="leader
     two parts side by side, each in its colour, a small figure above each."""
     if isinstance(dance, str):
         dance = DANCES[dance]
+    if dance.get("kind") == "set":
+        return svg(set_body(dance, beat, mirror, part, count_in))
     flip = not mirror
     if part == "both" and dance.get("follower"):
         body = ""
@@ -541,7 +544,10 @@ def sheet(names=None, size=240, per_row=3):
     for i, did in enumerate(ids):
         dance = DANCES[did]
         st = state_at(dance, -1)
-        inner = footprints(dance, st) + counts_row(dance, st) + figure(dance, st)
+        if dance.get("kind") == "set":
+            inner = set_body(dance, -1, True, "leader", None)
+        else:
+            inner = footprints(dance, st) + counts_row(dance, st) + figure(dance, st)
         x, y = (i % per_row) * size * W / H, (i // per_row) * (size + 40)
         cells.append(f'<g transform="translate({x:.1f} {y + 34:.1f}) scale({scale:.4f})">'
                      f'<rect width="{W}" height="{H}" fill="#000"/>{inner}</g>'
@@ -551,3 +557,209 @@ def sheet(names=None, size=240, per_row=3):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:.0f} {height:.0f}" fill="none" '
             f'stroke-linecap="round" stroke-linejoin="round"><style>{STYLE}</style>'
             f'<rect width="{width:.0f}" height="{height:.0f}" fill="#111"/>{"".join(cells)}</svg>\n')
+
+
+# ---------------------------------------------------------------------------
+# Dances in sets: square dance, the lanciers - the set from above
+# ---------------------------------------------------------------------------
+#
+# Four couples in a square, couple 1 at the bottom with its back to you,
+# numbered round to the right (counter-clockwise, as callers number them).
+# A dance in a set is a list of moves, each a figure the caller calls:
+#
+#     {"move": "circle_left", "beats": 8, "call": "All join hands and circle left"}
+#
+# The moves are worked out here from where the dancers stand when it begins.
+# The leader of each couple stands on the left, the follower on the right.
+
+COUPLES = ("#ffcc33", "#ff5c9a", "#5ec8ff", "#8be07a")      # couple 1-4
+SET_SIDE = 2.0                                                # from the middle to a couple
+SET_MOVES = ("honour_partner", "honour_corner", "circle_left", "circle_right", "allemande_left", "dosido",
+             "swing", "promenade", "heads_forward_back", "sides_forward_back", "heads_cross", "sides_cross",
+             "ladies_center", "wait")
+
+
+def _home():
+    """Where the eight dancers stand at home: [(x, y)] in the order couple 1
+    leader, couple 1 follower, couple 2 leader, ..."""
+    out = []
+    for k in range(4):
+        a = math.radians(90 * k)
+        for side in (-0.55, 0.55):
+            x, y = side, -SET_SIDE
+            out.append((x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)))
+    return out
+
+
+def load_set(d):
+    moves = []
+    at = 0.0
+    for m in d["moves"]:
+        moves.append({"move": m["move"], "beats": float(m["beats"]), "call": m.get("call", ""), "at": at,
+                      "again": bool(m.get("again"))})
+        at += float(m["beats"])
+    d["moves"], d["beats"] = moves, at
+    d["steps"], d["start"], d["travel"] = [], {}, (0.0, 0.0)
+    pos = _home()
+    starts = []
+    for m in moves:
+        starts.append(list(pos))
+        pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
+    d["_starts"] = starts
+    return d
+
+
+def _rot(p, c, deg):
+    a = math.radians(deg)
+    x, y = p[0] - c[0], p[1] - c[1]
+    return c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a)
+
+
+def _partner(i):
+    return i ^ 1
+
+
+def _corner(i):
+    """A leader's corner is the follower on their left (the couple before); a follower's, the leader on their right."""
+    return (2 * ((i // 2 - 1) % 4) + 1) if i % 2 == 0 else (2 * ((i // 2 + 1) % 4))
+
+
+def _move_at(move, pos, i, t):
+    """Where dancer i is a part t (0-1) into `move`, from `pos` (everyone at the start)."""
+    p = pos[i]
+    e = t * t * (3 - 2 * t)
+    couple = i // 2
+    if move in ("circle_left", "circle_right"):
+        return _rot(p, (0, 0), (-180 if move == "circle_left" else 180) * e)
+    if move == "promenade":                        # couples walk round to the right, back home
+        q = _rot(p, (0, 0), 360 * e)
+        shrink = 1 - 0.25 * math.sin(math.pi * e)
+        return q[0] * shrink, q[1] * shrink
+    if move in ("allemande_left", "dosido", "swing"):
+        other = pos[_corner(i)] if move == "allemande_left" else pos[_partner(i)]
+        mid = ((p[0] + other[0]) / 2, (p[1] + other[1]) / 2)
+        turns = -360 if move == "allemande_left" else (360 if move == "swing" else 0)
+        if move == "dosido":                       # out round each other, back to back, and home
+            q = _rot(p, mid, 180 * math.sin(math.pi * e))
+            return q
+        return _rot(p, mid, turns * e)
+    if move in ("heads_forward_back", "sides_forward_back", "heads_cross", "sides_cross"):
+        mine = couple in (0, 2) if move.startswith("heads") else couple in (1, 3)
+        if not mine:
+            return p
+        if move.endswith("forward_back"):
+            k = 0.4 * math.sin(math.pi * e)
+            return p[0] * (1 - k), p[1] * (1 - k)
+        # cross over: to the other side of the square, passing right shoulders
+        side = -1 if i % 2 == 0 else 1
+        nx, ny = -p[0], -p[1]
+        lx, ly = -p[1], p[0]
+        n = math.hypot(lx, ly) or 1
+        bow = 0.6 * math.sin(math.pi * e) * side
+        return p[0] + (nx - p[0]) * e + bow * lx / n, p[1] + (ny - p[1]) * e + bow * ly / n
+    if move == "ladies_center":                    # the followers in to the middle and back
+        if i % 2 == 0:
+            return p
+        k = 0.55 * math.sin(math.pi * e)
+        return p[0] * (1 - k), p[1] * (1 - k)
+    return p                                       # honours, wait
+
+
+def set_state(dance, beat):
+    """The set at `beat`: positions, the move and how far into it."""
+    if beat < 0:
+        return {"pos": _home(), "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
+    rnd_beats = dance["beats"]
+    b = beat % rnd_beats
+    for k, m in enumerate(dance["moves"]):
+        if m["at"] <= b < m["at"] + m["beats"]:
+            t = (b - m["at"]) / m["beats"]
+            start = dance["_starts"][k]
+            pos = [_move_at(m["move"], start, i, t) for i in range(8)]
+            return {"pos": pos, "move": m, "t": t, "index": k, "beat_in": b - m["at"], "start": start}
+    return {"pos": _home(), "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
+
+
+def set_body(dance, beat, mirror=True, part="leader", count_in=None):
+    """The set from above: the square, the eight dancers (leaders filled,
+    followers rings, each couple its colour, you bigger), arrows where
+    they are going, the count big in the corner."""
+    st = set_state(dance, beat)
+    cx, cy, unit = W / 2, 214, 52.0
+    flip = not mirror
+
+    def at(p):
+        x = -p[0] if flip else p[0]
+        return cx + x * unit, cy - p[1] * unit
+
+    out = [f'<rect x="{cx - 2.9 * unit:.1f}" y="{cy - 2.9 * unit:.1f}" width="{5.8 * unit:.1f}" '
+           f'height="{5.8 * unit:.1f}" rx="18" stroke="{FLOOR}" stroke-width="4"/>']
+    # where each couple belongs, faint
+    for k in range(4):
+        a, b = _home()[2 * k], _home()[2 * k + 1]
+        hx, hy = at(((a[0] + b[0]) / 2 * 1.32, (a[1] + b[1]) / 2 * 1.32))
+        out.append(f'<text x="{hx:.1f}" y="{hy + 7:.1f}" fill="{GREY}" font-size="20" text-anchor="middle" '
+                   f'{FONT}>{k + 1}</text>')
+    m = st["move"]
+    if m is not None and m["move"] == "promenade":       # all the way round, to the right
+        r = SET_SIDE * 0.92 * unit
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
+        out.append(_arrow(at((SET_SIDE * 0.92, -0.6)), at((SET_SIDE * 0.92, 0.4)), GREY))
+    elif m is not None:
+        end = [_move_at(m["move"], st["start"], i, 1.0) for i in range(8)]
+        for i in range(8):
+            a, b = st["start"][i], end[i]
+            if math.hypot(a[0] - b[0], a[1] - b[1]) > 0.3:
+                out.append(_arrow(at(st["pos"][i]), at(b), COUPLES[i // 2]))
+            elif m["move"] not in ("honour_partner", "honour_corner", "wait"):
+                mid = _move_at(m["move"], st["start"], i, 0.5)
+                if math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.3:      # round and back: a ring
+                    px, py = at(((a[0] + mid[0]) / 2, (a[1] + mid[1]) / 2))
+                    r = math.hypot(a[0] - mid[0], a[1] - mid[1]) / 2 * unit
+                    out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" stroke="{COUPLES[i // 2]}" '
+                               f'stroke-width="3" stroke-dasharray="6 6" stroke-opacity=".6"/>')
+    you = 1 if part == "follower" else 0
+    bow = m is not None and m["move"] in ("honour_partner", "honour_corner")
+    for i, p in enumerate(st["pos"]):
+        x, y = at(p)
+        colour = COUPLES[i // 2]
+        r = 15 if i == you else 11
+        if bow:
+            r *= 1 - 0.25 * math.sin(math.pi * st["t"])
+        if i % 2 == 0:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{colour}"/>')
+        else:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r - 2:.1f}" stroke="{colour}" stroke-width="5"/>')
+        if i == you:
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 7:.1f}" stroke="{WHITE}" stroke-width="3"/>')
+    text = count_in
+    if text is None and m is not None:
+        text = str(int(st["beat_in"]) % 8 + 1)
+    if text:
+        out.append(f'<text x="22" y="76" fill="{LIT}" font-size="64" font-weight="bold" {FONT}>{escape(text)}</text>')
+    # the moves of the dance along the bottom, the one now lit
+    n = len(dance["moves"])
+    gap = min(26.0, (W - 40) / max(n, 1))
+    x0 = W / 2 - gap * (n - 1) / 2
+    for k in range(n):
+        on = k == st["index"]
+        out.append(f'<circle cx="{x0 + k * gap:.1f}" cy="388" r="{6 if on else 4}" '
+                   f'fill="{LIT if on else GREY}"/>')
+    return "".join(out)
+
+
+def set_calls(dance, words):
+    """The caller's calls: (beat, text), each said two beats before its move
+    (on the beat it begins for the first). The words come from the language's
+    `moves` (the lanciers) or the dance file (square dance: in English, as
+    square dance is called everywhere)."""
+    texts = words.get("moves") or {}
+    out = []
+    for m in dance["moves"]:
+        text = (texts.get("again") if m["again"] else None) or texts.get(m["move"]) or m["call"]
+        if text:
+            out.append((max(0.0, m["at"] - 2), text))
+    return out
+
+
+DANCES = load_dances()

@@ -1,5 +1,6 @@
 """The dances and the languages: every dance adds up, every language has it all."""
 import json
+import math
 import xml.dom.minidom
 
 import pytest
@@ -12,7 +13,11 @@ STYLES = {"waltz", "viennese_waltz", "polka", "chacha", "salsa", "rumba", "count
           "march", "pop", "rock", "blues", "funk", "disco", "reggae", "bossa"}
 
 
-@pytest.mark.parametrize("did", sorted(DANCES))
+STEPS = sorted(k for k, d in DANCES.items() if d.get("kind") != "set")
+SETS = sorted(k for k, d in DANCES.items() if d.get("kind") == "set")
+
+
+@pytest.mark.parametrize("did", STEPS)
 def test_every_dance_adds_up(did):
     d = DANCES[did]
     assert d["style"] in STYLES and 40 <= d["slow"] <= d["tempo"] <= 220
@@ -134,6 +139,8 @@ def test_the_follower_mirrors_the_leader():
     assert w["start"] == {"R": (0.4, 0), "L": (-0.4, 0)} and w["weight"] == "L"
     assert "follower" not in DANCES["line_dance"]                                          # danced alone
     for did, d in DANCES.items():
+        if did in SETS:
+            continue
         for part in ("follower", "both"):
             svg = frame(did, 1.3, part=part)
             xml.dom.minidom.parseString(svg)
@@ -149,3 +156,31 @@ def test_a_dance_that_travels_moves_on_and_the_floor_follows():
     xml.dom.minidom.parseString(b)
     f = DANCES["tango"]["follower"]
     assert f["travel"] == (0, -3.0)                                          # the follower goes backwards
+
+
+@pytest.mark.parametrize("did", SETS)
+def test_a_set_dance_comes_home(did):
+    from ovos_skill_dance_teacher.drawing import SET_MOVES, _home, _move_at, set_state
+    d = DANCES[did]
+    assert d["style"] in STYLES and d["moves"]
+    pos = _home()
+    for m in d["moves"]:
+        assert m["move"] in SET_MOVES and m["beats"] % 2 == 0
+        pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
+    for (x, y), (hx, hy) in zip(pos, _home()):
+        assert abs(x - hx) < 1e-6 and abs(y - hy) < 1e-6          # everyone home at the end
+    for b in range(0, int(d["beats"]), 3):
+        xml.dom.minidom.parseString(frame(did, b + 0.5))
+        assert all(math.hypot(x, y) < 3 for x, y in set_state(d, b + 0.5)["pos"])    # inside the square
+
+
+def test_the_lanciers_is_called_in_every_language(texts):
+    from ovos_skill_dance_teacher.drawing import set_calls
+    d = DANCES["lanciers"]
+    keys = {m["move"] for m in d["moves"]} | {"again"}
+    for lang in LANGS:
+        words = texts[lang]["dances"]["lanciers"]
+        assert keys <= set(words["moves"]), lang
+        assert len(set_calls(d, words)) == len(d["moves"])
+    square = set_calls(DANCES["square_dance"], texts["da-DK"]["dances"]["square_dance"])
+    assert square[2] == (6.0, "All join hands and circle left")                 # called in English, two beats early

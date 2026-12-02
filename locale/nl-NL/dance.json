@@ -45,7 +45,8 @@
   "follower_how": "De volger doet hetzelfde met de andere voet, de andere kant op: waar de leider vooruit gaat met links, gaat de volger achteruit met rechts.",
   "part_leader": "Het deel van de leider.",
   "part_follower": "Het deel van de volger, in roze.",
-  "part_both": "Beide delen: de leider in geel, de volger in roze."
+  "part_both": "Beide delen: de leider in geel, de volger in roze.",
+  "walk_through": "Eerst een doorloop, langzaam, zonder muziek – ik roep."
  },
  "dances": {
   "waltz": {
@@ -400,6 +401,44 @@
      "kort, kort, lang"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "square dancen"
+   ],
+   "how": [
+    "Vier paren in een vierkant – jij bent paar een, met je rug naar het scherm. Ik ben de caller: ik roep elk figuur net voordat jullie het dansen.",
+    "De calls zijn in het Engels, zoals overal ter wereld. Het scherm laat zien waar iedereen heen gaat."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "de lanciers",
+   "names": [
+    "lanciers",
+    "les lanciers",
+    "quadrille"
+   ],
+   "how": [
+    "De lanciers is de oude balzaalquadrille, voor vier paren in een vierkant – jij bent paar een.",
+    "Eerst de buigingen, dan gaan de kop- en zijparen naar voren en terug en over, de dames naar binnen en naar buiten, en een kring. Ik roep."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Buig voor je partner",
+    "honour_corner": "Buig voor je hoek",
+    "heads_forward_back": "Kopparen naar voren en terug",
+    "heads_cross": "Kopparen wisselen van plaats",
+    "sides_forward_back": "Zijparen naar voren en terug",
+    "sides_cross": "Zijparen wisselen van plaats",
+    "again": "En terug naar je plaats",
+    "ladies_center": "Dames naar het midden en terug",
+    "circle_left": "Iedereen in een kring naar links",
+    "circle_right": "En terug naar rechts"
+   }
   }
  }
 }

@@ -45,7 +45,8 @@
   "follower_how": "Følgeren gør det samme med den anden fod, den anden vej: hvor føreren går frem med venstre, går følgeren tilbage med højre.",
   "part_leader": "Førerens del.",
   "part_follower": "Følgerens del, i lyserødt.",
-  "part_both": "Begge dele: føreren i gult, følgeren i lyserødt."
+  "part_both": "Begge dele: føreren i gult, følgeren i lyserødt.",
+  "walk_through": "Først en gennemgang, langsomt, uden musik – jeg kalder."
  },
  "dances": {
   "waltz": {
@@ -410,6 +411,48 @@
      "hurtig, hurtig, langsom"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "squaredance",
+   "names": [
+    "squaredance",
+    "square dance",
+    "squaredans",
+    "en squaredance"
+   ],
+   "how": [
+    "Fire par i en firkant – du er par et, med ryggen til skærmen. Jeg er caller: jeg kalder hver figur lige før I danser den.",
+    "Kaldene er på engelsk, som de er overalt i verden, også i de danske squaredanceklubber. Skærmen viser, hvor alle skal hen."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "lanciers",
+   "names": [
+    "lanciers",
+    "les lanciers",
+    "lancier",
+    "kvadrille",
+    "francaise",
+    "française"
+   ],
+   "how": [
+    "Lanciers er den gamle balsalskvadrille, som stadig danses til skolebal og bryllupper – fire par i en firkant, og du er par et.",
+    "Først hilsner, så går førsteparrene og sideparrene frem og tilbage og over, damerne ind og ud, og en kæde. Jeg kalder."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Hils på din partner",
+    "honour_corner": "Hils på din hjørnedame",
+    "heads_forward_back": "Førsteparrene frem og tilbage",
+    "heads_cross": "Førsteparrene bytter plads",
+    "sides_forward_back": "Sideparrene frem og tilbage",
+    "sides_cross": "Sideparrene bytter plads",
+    "again": "Og tilbage på plads",
+    "ladies_center": "Damerne ind i midten og ud igen",
+    "circle_left": "Alle i ring til venstre",
+    "circle_right": "Og ringen tilbage til højre"
+   }
   }
  }
 }

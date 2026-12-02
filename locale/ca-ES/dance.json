@@ -45,7 +45,8 @@
   "follower_how": "Qui segueix fa el mateix amb l'altre peu, cap a l'altre costat: quan qui guia va endavant amb l'esquerre, qui segueix va enrere amb el dret.",
   "part_leader": "La part de qui guia.",
   "part_follower": "La part de qui segueix, en rosa.",
-  "part_both": "Les dues parts: qui guia en groc, qui segueix en rosa."
+  "part_both": "Les dues parts: qui guia en groc, qui segueix en rosa.",
+  "walk_through": "Primer un assaig, a poc a poc, sense música; jo ho canto."
  },
  "dances": {
   "waltz": {
@@ -400,6 +401,44 @@
      "ràpid, ràpid, lent"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "el square dance",
+   "names": [
+    "square dance",
+    "squaredance"
+   ],
+   "how": [
+    "Quatre parelles en un quadrat: tu ets la parella u, d'esquena a la pantalla. Jo sóc el caller: canto cada figura just abans de ballar-la.",
+    "Les figures es canten en anglès, com a tot el món. La pantalla mostra on va cadascú."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "els llancers",
+   "names": [
+    "llancers",
+    "els llancers",
+    "lanciers",
+    "quadrilla"
+   ],
+   "how": [
+    "Els llancers són la vella quadrilla de saló, per a quatre parelles en un quadrat: tu ets la parella u.",
+    "Primer les salutacions, després les parelles de capçalera i les laterals endavant i enrere i creuant, les dames al centre i fora, i una rotllana. Jo ho canto."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Saludeu la parella",
+    "honour_corner": "Saludeu el racó",
+    "heads_forward_back": "Parelles de capçalera endavant i enrere",
+    "heads_cross": "Parelles de capçalera canvien de lloc",
+    "sides_forward_back": "Parelles laterals endavant i enrere",
+    "sides_cross": "Parelles laterals canvien de lloc",
+    "again": "I torneu als vostres llocs",
+    "ladies_center": "Dames al centre i enrere",
+    "circle_left": "Tothom en rotllana a l'esquerra",
+    "circle_right": "I tornem a la dreta"
+   }
   }
  }
 }

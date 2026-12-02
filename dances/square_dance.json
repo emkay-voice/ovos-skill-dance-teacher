@@ -1,0 +1,29 @@
+{
+ "_about": "A first square dance, for beginners: four couples in a square, couple 1 with its back to the screen. The calls are in English, as square dance is called all over the world. Emkay is the caller: each call comes two beats before the move.",
+ "title": "Square dance – a first one",
+ "kind": "set",
+ "style": "country",
+ "tempo": 124,
+ "slow": 96,
+ "rounds": 1,
+ "moves": [
+  {"move": "honour_partner", "beats": 4, "call": "Bow to your partner"},
+  {"move": "honour_corner", "beats": 4, "call": "And bow to your corner"},
+  {"move": "circle_left", "beats": 8, "call": "All join hands and circle left"},
+  {"move": "circle_right", "beats": 8, "call": "Circle right, go back home"},
+  {"move": "allemande_left", "beats": 8, "call": "Allemande left your corner"},
+  {"move": "dosido", "beats": 8, "call": "Do-si-do your partner"},
+  {"move": "swing", "beats": 8, "call": "Swing your partner"},
+  {"move": "promenade", "beats": 16, "call": "Promenade, go all the way home"},
+  {"move": "heads_forward_back", "beats": 8, "call": "Head couples forward and back"},
+  {"move": "sides_forward_back", "beats": 8, "call": "Side couples forward and back"},
+  {"move": "ladies_center", "beats": 8, "call": "Ladies to the center and back to the bar"},
+  {"move": "heads_cross", "beats": 8, "call": "Heads cross over"},
+  {"move": "heads_cross", "beats": 8, "call": "And back again"},
+  {"move": "sides_cross", "beats": 8, "call": "Sides cross over"},
+  {"move": "sides_cross", "beats": 8, "call": "And back again"},
+  {"move": "swing", "beats": 8, "call": "Swing your partner"},
+  {"move": "promenade", "beats": 16, "call": "Promenade home"},
+  {"move": "honour_partner", "beats": 4, "call": "And bow to your partner"}
+ ]
+}

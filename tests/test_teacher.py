@@ -153,3 +153,20 @@ def test_the_follower_hears_how_theirs_goes(texts):
     r.teacher.part = "follower"
     r.teacher.run("line_dance")                         # no follower in a line dance
     assert texts["en-US"]["say"]["follower_how"] not in r.texts()
+
+
+def test_emkay_calls_the_square_dance(texts):
+    from ovos_skill_dance_teacher.drawing import set_calls
+    r = Run(texts["da-DK"])
+    r.teacher.set_calls = set_calls
+    r.teacher.lesson("square_dance")
+    said = r.texts()
+    assert texts["da-DK"]["say"]["walk_through"] in said
+    assert said.count("Promenade, go all the way home") == 2              # the walk-through, and with the band
+    beat = 60.0 / DANCES["square_dance"]["tempo"]
+    top = [m for m in r.shown if m.get("beat") == beat][0]["start"]
+    assert (round(top + 6 * beat, 3), "All join hands and circle left") in r.counts()
+    r = Run(texts["en-US"])
+    r.teacher.set_calls = set_calls
+    r.teacher.run("lanciers")
+    assert "Head couples cross over" in r.texts() and "And back to your places" in r.texts()

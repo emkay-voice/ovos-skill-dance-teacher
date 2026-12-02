@@ -45,7 +45,8 @@
   "follower_how": "The follower does the same with the other foot, the other way: where the leader goes forward with the left, the follower goes back with the right.",
   "part_leader": "The leader's part.",
   "part_follower": "The follower's part, in pink.",
-  "part_both": "Both parts: the leader in yellow, the follower in pink."
+  "part_both": "Both parts: the leader in yellow, the follower in pink.",
+  "walk_through": "First a walk-through, slowly, without music – I'll call it."
  },
  "dances": {
   "waltz": {
@@ -409,6 +410,47 @@
      "quick, quick, slow"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "a square dance",
+    "square dancing"
+   ],
+   "how": [
+    "Four couples in a square – you're couple one, with your back to the screen. I'm the caller: I call each figure just before you dance it.",
+    "Bow, circle, allemande, do-si-do, swing and promenade – the screen shows where everyone goes."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "the lanciers",
+   "names": [
+    "lanciers",
+    "the lanciers",
+    "les lanciers",
+    "lancers",
+    "quadrille"
+   ],
+   "how": [
+    "The lanciers is the old ballroom quadrille, for four couples in a square – you're couple one.",
+    "First honours, then the head couples and the side couples forward and back and across, the ladies in and out, and a circle. I'll call it."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Honour your partner",
+    "honour_corner": "Honour your corner",
+    "heads_forward_back": "Head couples forward and back",
+    "heads_cross": "Head couples cross over",
+    "sides_forward_back": "Side couples forward and back",
+    "sides_cross": "Side couples cross over",
+    "again": "And back to your places",
+    "ladies_center": "Ladies to the middle and back",
+    "circle_left": "All circle to the left",
+    "circle_right": "And circle back to the right"
+   }
   }
  }
 }

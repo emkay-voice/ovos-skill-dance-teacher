@@ -133,8 +133,13 @@ def meter_of(dance):
 
 
 def lesson_plan(dance):
-    """The lesson's parts: (kind, tempo, rounds, counted rounds)."""
+    """The lesson's parts: (kind, tempo, rounds, counted rounds). A dance in
+    a set (square dance, the lanciers): a walk-through, slowly without
+    music, the caller calling - then with the band."""
     slow, full = int(dance.get("slow") or dance["tempo"]), int(dance["tempo"])
+    if dance.get("kind") == "set":
+        rounds = int(dance.get("rounds", 1))
+        return [("walk", max(MIN_TEMPO, round(slow * COUNT_SPEED)), 1, 1), ("set", full, rounds, rounds)]
     plan = [("watch", max(MIN_TEMPO, round(slow * WATCH_SPEED)), 1, 0),
             ("count", max(MIN_TEMPO, round(slow * COUNT_SPEED)), 1, 1),
             ("band", slow, 2, 2)]
@@ -147,7 +152,11 @@ def lesson_plan(dance):
 
 
 def dance_plan(dance):
-    """Just the dance: with the band at its own tempo, counted at first."""
+    """Just the dance: with the band at its own tempo, counted at first (a
+    set: called all through)."""
+    if dance.get("kind") == "set":
+        rounds = int(dance.get("rounds", 1))
+        return [("set", int(dance["tempo"]), rounds, rounds)]
     return [("dance", int(dance["tempo"]), int(dance.get("rounds", 4)), COUNTED_ROUNDS)]
 
 
@@ -177,6 +186,7 @@ class Teacher:
         self.count_aloud = count_aloud
         self._pick = pick or random.choice
         self.voice_ahead = voice_ahead
+        self.set_calls = None        # (dance, words) -> the caller's calls, for a dance in a set
         self.part = "leader"         # the part shown: "leader", "follower" or "both" (couple dances)
         self._grid = None            # the band's beat grid while it plays
         self._tempo = None           # the band's tempo now
@@ -255,6 +265,9 @@ class Teacher:
     def _run(self, dance_id, plan, lesson):
         dance = self.dances[dance_id]
         words = self.texts["dances"][dance_id]
+        if dance.get("kind") == "set":            # the caller's calls
+            if self.set_calls:
+                words = dict(words, calls=self.set_calls(dance, words))
         self._ready(dance_id)
         self.say(self.phrase("intro", name=words["name"]))
         if not lesson:
@@ -266,7 +279,7 @@ class Teacher:
                 kind, tempo, rounds, counted = plan[i]
                 self.status = {"dance": dance_id, "part": kind, "tempo": tempo}
                 try:
-                    self._part(dance_id, dance, words, kind, tempo, rounds, counted)
+                    self._part(dance_id, dance, words, kind, tempo, rounds, counted, lesson)
                     i += 1
                 except Again:
                     self._say(self.phrase("again"), True)
@@ -299,11 +312,11 @@ class Teacher:
             lines.append(self.phrase("follower_how"))
         return lines
 
-    def _part(self, dance_id, dance, words, kind, tempo, rounds, counted):
+    def _part(self, dance_id, dance, words, kind, tempo, rounds, counted, lesson_part=False):
         meter = meter_of(dance)
         beats = dance["beats"]
         count_in = words.get("count_in")
-        if kind in ("watch", "count"):
+        if kind in ("watch", "count", "walk"):
             self._silence()
             beat = 60.0 / tempo
             if kind == "watch":
@@ -317,12 +330,13 @@ class Teacher:
                 self.until(start + max(rounds, done) * beats * beat)
                 self._ready(dance_id)
                 return
-            self.say(self.phrase("count_slow"))
+            self.say(self.phrase("walk_through" if kind == "walk" else "count_slow"))
             top = self._clock() + LEAD_IN_BEATS * beat
         else:
             intro = max(2, math.ceil(LEAD_IN_BEATS / meter))
             first = self._grid is None
-            say_first = {"band": "with_band", "faster": "faster", "routine": "full_tempo"}.get(kind)
+            say_first = {"band": "with_band", "faster": "faster", "routine": "full_tempo",
+                         "set": "full_tempo" if lesson_part else None}.get(kind)
             if first and say_first:
                 self.say(self.phrase(say_first))
             elif first:

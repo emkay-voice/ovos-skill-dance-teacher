@@ -45,7 +45,8 @@
   "follower_how": "Quien sigue hace lo mismo con el otro pie, hacia el otro lado: donde quien guía va adelante con el izquierdo, quien sigue va atrás con el derecho.",
   "part_leader": "La parte de quien guía.",
   "part_follower": "La parte de quien sigue, en rosa.",
-  "part_both": "Las dos partes: quien guía en amarillo, quien sigue en rosa."
+  "part_both": "Las dos partes: quien guía en amarillo, quien sigue en rosa.",
+  "walk_through": "Primero un repaso, despacio, sin música; yo lo canto."
  },
  "dances": {
   "waltz": {
@@ -399,6 +400,45 @@
      "rápido, rápido, lento"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "el square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "baile de cuadro"
+   ],
+   "how": [
+    "Cuatro parejas en un cuadrado: tú eres la pareja uno, de espaldas a la pantalla. Yo soy el caller: canto cada figura justo antes de bailarla.",
+    "Las figuras se cantan en inglés, como en todo el mundo. La pantalla muestra adónde va cada uno."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "los lanceros",
+   "names": [
+    "lanceros",
+    "los lanceros",
+    "lanciers",
+    "cuadrilla"
+   ],
+   "how": [
+    "Los lanceros son la vieja cuadrilla de salón, para cuatro parejas en un cuadrado: tú eres la pareja uno.",
+    "Primero los saludos, luego las parejas de cabecera y las laterales adelante y atrás y cruzando, las damas al centro y fuera, y un corro. Yo lo canto."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Saludad a vuestra pareja",
+    "honour_corner": "Saludad a la esquina",
+    "heads_forward_back": "Parejas de cabecera adelante y atrás",
+    "heads_cross": "Parejas de cabecera cambian de sitio",
+    "sides_forward_back": "Parejas laterales adelante y atrás",
+    "sides_cross": "Parejas laterales cambian de sitio",
+    "again": "Y de vuelta a vuestro sitio",
+    "ladies_center": "Damas al centro y atrás",
+    "circle_left": "Todos en corro a la izquierda",
+    "circle_right": "Y de vuelta a la derecha"
+   }
   }
  }
 }

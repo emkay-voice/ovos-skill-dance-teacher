@@ -45,7 +45,8 @@
   "follower_how": "Le suiveur fait pareil avec l'autre pied, dans l'autre sens : quand le guide avance du gauche, le suiveur recule du droit.",
   "part_leader": "La partie du guide.",
   "part_follower": "La partie du suiveur, en rose.",
-  "part_both": "Les deux parties : le guide en jaune, le suiveur en rose."
+  "part_both": "Les deux parties : le guide en jaune, le suiveur en rose.",
+  "walk_through": "D'abord une répétition, lentement, sans musique – j'annonce."
  },
  "dances": {
   "waltz": {
@@ -399,6 +400,44 @@
      "vite, vite, lent"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "le square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "danse carrée"
+   ],
+   "how": [
+    "Quatre couples en carré – tu es le couple un, dos à l'écran. Je suis le caller : j'annonce chaque figure juste avant que vous la dansiez.",
+    "Les annonces sont en anglais, comme partout dans le monde. L'écran montre où chacun va."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "les lanciers",
+   "names": [
+    "lanciers",
+    "les lanciers",
+    "quadrille"
+   ],
+   "how": [
+    "Les lanciers, c'est le vieux quadrille de salon, pour quatre couples en carré – tu es le couple un.",
+    "D'abord les saluts, puis les couples de tête et de côté en avant et en arrière et en traversée, les dames au centre et dehors, et un rond. J'annonce."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Saluez votre partenaire",
+    "honour_corner": "Saluez votre coin",
+    "heads_forward_back": "Couples de tête en avant et en arrière",
+    "heads_cross": "Couples de tête, traversée",
+    "sides_forward_back": "Couples de côté en avant et en arrière",
+    "sides_cross": "Couples de côté, traversée",
+    "again": "Et retour à vos places",
+    "ladies_center": "Les dames au centre et retour",
+    "circle_left": "Tous en rond vers la gauche",
+    "circle_right": "Et retour vers la droite"
+   }
   }
  }
 }

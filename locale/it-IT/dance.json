@@ -45,7 +45,8 @@
   "follower_how": "Chi segue fa lo stesso con l'altro piede, nell'altro senso: dove chi guida va avanti col sinistro, chi segue va indietro col destro.",
   "part_leader": "La parte di chi guida.",
   "part_follower": "La parte di chi segue, in rosa.",
-  "part_both": "Le due parti: chi guida in giallo, chi segue in rosa."
+  "part_both": "Le due parti: chi guida in giallo, chi segue in rosa.",
+  "walk_through": "Prima una prova, piano, senza musica – chiamo io."
  },
  "dances": {
   "waltz": {
@@ -398,6 +399,44 @@
      "veloce, veloce, lento"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "lo square dance",
+   "names": [
+    "square dance",
+    "squaredance"
+   ],
+   "how": [
+    "Quattro coppie in un quadrato: tu sei la coppia uno, di spalle allo schermo. Io sono il caller: chiamo ogni figura poco prima che la balliate.",
+    "Le chiamate sono in inglese, come in tutto il mondo. Lo schermo mostra dove va ognuno."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "i lancieri",
+   "names": [
+    "lancieri",
+    "i lancieri",
+    "lanciers",
+    "quadriglia"
+   ],
+   "how": [
+    "I lancieri sono la vecchia quadriglia da sala, per quattro coppie in un quadrato: tu sei la coppia uno.",
+    "Prima gli inchini, poi le coppie di testa e quelle di lato avanti e indietro e attraverso, le dame al centro e fuori, e un cerchio. Chiamo io."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Inchino al partner",
+    "honour_corner": "Inchino all'angolo",
+    "heads_forward_back": "Coppie di testa avanti e indietro",
+    "heads_cross": "Coppie di testa cambiano posto",
+    "sides_forward_back": "Coppie di lato avanti e indietro",
+    "sides_cross": "Coppie di lato cambiano posto",
+    "again": "E tornate ai vostri posti",
+    "ladies_center": "Dame al centro e indietro",
+    "circle_left": "Tutti in cerchio a sinistra",
+    "circle_right": "E indietro a destra"
+   }
   }
  }
 }

@@ -45,7 +45,8 @@
   "follower_how": "Quem é conduzido faz o mesmo com o outro pé, no outro sentido: quando quem conduz vai à frente com o esquerdo, quem é conduzido vai para trás com o direito.",
   "part_leader": "A parte de quem conduz.",
   "part_follower": "A parte de quem é conduzido, a cor-de-rosa.",
-  "part_both": "As duas partes: quem conduz a amarelo, quem é conduzido a cor-de-rosa."
+  "part_both": "As duas partes: quem conduz a amarelo, quem é conduzido a cor-de-rosa.",
+  "walk_through": "Primeiro um ensaio, devagar, sem música – eu marco."
  },
  "dances": {
   "waltz": {
@@ -399,6 +400,44 @@
      "rápido, rápido, devagar"
     ]
    ]
+  },
+  "square_dance": {
+   "name": "o square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "quadrilha americana"
+   ],
+   "how": [
+    "Quatro casais num quadrado – tu és o casal um, de costas para a ecrã. Eu sou o caller: marco cada figura logo antes de dançarem.",
+    "As marcações são em inglês, como no mundo todo. A ecrã mostra para onde cada um vai."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "os lanceiros",
+   "names": [
+    "lanceiros",
+    "os lanceiros",
+    "lanciers"
+   ],
+   "how": [
+    "Os lanceiros são a velha quadrilha de salão, para quatro casais num quadrado – tu és o casal um.",
+    "Primeiro os cumprimentos, depois os casais da frente e os do lado para a frente e para trás e cruzando, as damas ao centro e fora, e uma roda. Eu marco."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Cumprimentem o par",
+    "honour_corner": "Cumprimentem o canto",
+    "heads_forward_back": "Casais da frente, para a frente e para trás",
+    "heads_cross": "Casais da frente trocam de lugar",
+    "sides_forward_back": "Casais do lado, para a frente e para trás",
+    "sides_cross": "Casais do lado trocam de lugar",
+    "again": "E voltem aos seus lugares",
+    "ladies_center": "Damas ao centro e voltem",
+    "circle_left": "Todos na roda para a esquerda",
+    "circle_right": "E voltem para a direita"
+   }
   }
  }
 }

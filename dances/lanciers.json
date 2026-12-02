@@ -1,0 +1,24 @@
+{
+ "_about": "The lanciers' figures in a simple first tour, for four couples in a square - the quadrille from the 1800s still danced at Danish school balls and weddings. Not the full five tours from the old dance books (they come later); the honours, the head and side couples forward and back and crossing over, the ladies in and out, and a circle. Called in your own language.",
+ "title": "Lanciers – a first tour",
+ "kind": "set",
+ "style": "quadrille",
+ "meter": 2,
+ "tempo": 116,
+ "slow": 92,
+ "rounds": 1,
+ "moves": [
+  {"move": "honour_partner", "beats": 8},
+  {"move": "honour_corner", "beats": 8},
+  {"move": "heads_forward_back", "beats": 8},
+  {"move": "heads_cross", "beats": 8},
+  {"move": "heads_cross", "beats": 8, "again": true},
+  {"move": "sides_forward_back", "beats": 8},
+  {"move": "sides_cross", "beats": 8},
+  {"move": "sides_cross", "beats": 8, "again": true},
+  {"move": "ladies_center", "beats": 8},
+  {"move": "circle_left", "beats": 8},
+  {"move": "circle_right", "beats": 8},
+  {"move": "honour_partner", "beats": 8}
+ ]
+}
