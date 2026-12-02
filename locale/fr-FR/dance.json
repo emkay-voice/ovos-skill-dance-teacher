@@ -438,6 +438,58 @@
     "circle_left": "Tous en rond vers la gauche",
     "circle_right": "Et retour vers la droite"
    }
+  },
+  "viennese_waltz": {
+   "name": "la valse viennoise",
+   "names": [
+    "valse viennoise",
+    "valse tournante"
+   ],
+   "how": [
+    "On commence par la boîte tournante : le pas de base de la valse, qui tourne d'un quart à droite à chaque boîte, encore et encore.",
+    "Regarde la petite boussole : la barre jaune montre où est l'écran maintenant."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "la line dance à quatre murs",
+   "names": [
+    "quatre murs",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Une vigne à droite et à gauche, un pas en avant et en arrière avec des touches, puis quatre pas sur place en tournant d'un quart à droite.",
+    "Ainsi, à chaque tour, tu fais face à un nouveau mur. On compte cinq, six, sept, huit pour démarrer."
+   ],
+   "calls": [
+    [
+     0,
+     "vigne à droite"
+    ],
+    [
+     4,
+     "vigne à gauche"
+    ],
+    [
+     8,
+     "avant, arrière"
+    ],
+    [
+     12,
+     "et tourne"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

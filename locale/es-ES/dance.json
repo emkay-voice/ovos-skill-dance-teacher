@@ -439,6 +439,59 @@
     "circle_left": "Todos en corro a la izquierda",
     "circle_right": "Y de vuelta a la derecha"
    }
+  },
+  "viennese_waltz": {
+   "name": "el vals vienés",
+   "names": [
+    "vals vienés",
+    "vals vienes",
+    "vals giratorio"
+   ],
+   "how": [
+    "Empezamos con la caja giratoria: el paso de caja del vals, girando un cuarto a la derecha en cada caja, una y otra vez.",
+    "Mira la pequeña brújula: la barra amarilla es donde está ahora la pantalla."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "el baile en línea de cuatro paredes",
+   "names": [
+    "cuatro paredes",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Una viña a la derecha y a la izquierda, un paso adelante y atrás con toques, y luego cuatro pasos en el sitio mientras giras un cuarto a la derecha.",
+    "Así cada vuelta miras a una pared nueva. Contamos cinco, seis, siete, ocho para empezar."
+   ],
+   "calls": [
+    [
+     0,
+     "viña a la derecha"
+    ],
+    [
+     4,
+     "viña a la izquierda"
+    ],
+    [
+     8,
+     "adelante, atrás"
+    ],
+    [
+     12,
+     "y gira"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

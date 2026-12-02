@@ -439,6 +439,58 @@
     "circle_left": "Iedereen in een kring naar links",
     "circle_right": "En terug naar rechts"
    }
+  },
+  "viennese_waltz": {
+   "name": "de Weense wals",
+   "names": [
+    "weense wals",
+    "draaiende wals"
+   ],
+   "how": [
+    "We beginnen met de draaiende box: de basispas van de wals die bij elke box een kwartslag naar rechts draait, rond en rond.",
+    "Let op het kompasje: het gele streepje is waar het scherm nu is."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "de four-wall line dance",
+   "names": [
+    "four wall",
+    "four-wall",
+    "vier muren"
+   ],
+   "how": [
+    "Een vine naar rechts en naar links, een stap vooruit en terug met tikken, en dan vier stappen op de plaats terwijl je een kwartslag naar rechts draait.",
+    "Zo kijk je elke ronde naar een nieuwe muur. We tellen in met vijf, zes, zeven, acht."
+   ],
+   "calls": [
+    [
+     0,
+     "vine rechts"
+    ],
+    [
+     4,
+     "vine links"
+    ],
+    [
+     8,
+     "vooruit, terug"
+    ],
+    [
+     12,
+     "en draaien"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

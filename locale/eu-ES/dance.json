@@ -438,6 +438,58 @@
     "circle_left": "Denok biribilean ezkerrera",
     "circle_right": "Eta itzuli eskuinera"
    }
+  },
+  "viennese_waltz": {
+   "name": "Vienako baltsa",
+   "names": [
+    "vienako baltsa",
+    "baltsa biraka"
+   ],
+   "how": [
+    "Biraka doan kaxarekin hasiko gara: baltsaren oinarrizko pausoa, kaxa bakoitzean laurden bat eskuinera biratuz, behin eta berriz.",
+    "Begiratu iparrorratz txikiari: barra horia pantaila orain dagoen tokia da."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "lau hormako lerroko dantza",
+   "names": [
+    "lau horma",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Vine bat eskuinera eta ezkerrera, pauso bat aurrera eta atzera ukituekin, eta gero lau pauso tokian bertan laurden bat eskuinera biratzen duzun bitartean.",
+    "Horrela itzuli bakoitzean horma berri bati begira zaude. Bost, sei, zazpi, zortzi zenbatuz hasiko gara."
+   ],
+   "calls": [
+    [
+     0,
+     "vine eskuinera"
+    ],
+    [
+     4,
+     "vine ezkerrera"
+    ],
+    [
+     8,
+     "aurrera, atzera"
+    ],
+    [
+     12,
+     "eta biratu"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

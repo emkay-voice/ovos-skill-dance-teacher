@@ -438,6 +438,58 @@
     "circle_left": "Todos na roda para a esquerda",
     "circle_right": "E voltem para a direita"
    }
+  },
+  "viennese_waltz": {
+   "name": "a valsa vienense",
+   "names": [
+    "valsa vienense",
+    "valsa girando"
+   ],
+   "how": [
+    "Começamos com a caixa que gira: o passo básico da valsa, girando um quarto para a direita a cada caixa, sem parar.",
+    "Olha a pequena bússola: a barra amarela é onde a ecrã está agora."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "a dança em linha de quatro paredes",
+   "names": [
+    "quatro paredes",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Uma vine para a direita e para a esquerda, um passo à frente e atrás com toques, e depois quatro passos no lugar enquanto giras um quarto para a direita.",
+    "Assim, a cada volta, ficas de frente para uma parede nova. Contamos cinco, seis, sete, oito para começar."
+   ],
+   "calls": [
+    [
+     0,
+     "vine à direita"
+    ],
+    [
+     4,
+     "vine à esquerda"
+    ],
+    [
+     8,
+     "frente, trás"
+    ],
+    [
+     12,
+     "e gira"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

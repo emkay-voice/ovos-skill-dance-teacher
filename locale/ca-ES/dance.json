@@ -439,6 +439,59 @@
     "circle_left": "Tothom en rotllana a l'esquerra",
     "circle_right": "I tornem a la dreta"
    }
+  },
+  "viennese_waltz": {
+   "name": "el vals vienès",
+   "names": [
+    "vals vienès",
+    "vals vienes",
+    "vals que gira"
+   ],
+   "how": [
+    "Comencem amb la caixa que gira: el pas bàsic del vals, girant un quart a la dreta a cada caixa, una vegada i una altra.",
+    "Mira la petita brúixola: la barra groga és on és ara la pantalla."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "el ball en línia de quatre parets",
+   "names": [
+    "quatre parets",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Una vinya a la dreta i a l'esquerra, un pas endavant i enrere amb tocs, i després quatre passes al lloc mentre gires un quart a la dreta.",
+    "Així cada volta mires una paret nova. Comptem cinc, sis, set, vuit per començar."
+   ],
+   "calls": [
+    [
+     0,
+     "vinya a la dreta"
+    ],
+    [
+     4,
+     "vinya a l'esquerra"
+    ],
+    [
+     8,
+     "endavant, enrere"
+    ],
+    [
+     12,
+     "i gira"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

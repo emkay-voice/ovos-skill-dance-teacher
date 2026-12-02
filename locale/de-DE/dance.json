@@ -441,6 +441,60 @@
     "circle_left": "Alle im Kreis nach links",
     "circle_right": "Und zurück nach rechts"
    }
+  },
+  "viennese_waltz": {
+   "name": "Wiener Walzer",
+   "names": [
+    "wiener walzer",
+    "wienerwalzer",
+    "drehender walzer"
+   ],
+   "how": [
+    "Wir beginnen mit der drehenden Box: der Walzergrundschritt, der sich mit jeder Box eine Vierteldrehung nach rechts dreht, rundherum.",
+    "Achte auf den kleinen Kompass: der gelbe Strich zeigt, wo der Bildschirm jetzt ist."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "Four-Wall Line Dance",
+   "names": [
+    "four wall",
+    "four-wall",
+    "vier wände",
+    "vier-wände-tanz"
+   ],
+   "how": [
+    "Ein Vine nach rechts und nach links, ein Schritt vor und zurück mit Tippen, dann vier Schritte auf der Stelle, während du dich eine Vierteldrehung nach rechts drehst.",
+    "So schaust du jede Runde zu einer neuen Wand. Wir zählen ein mit fünf, sechs, sieben, acht."
+   ],
+   "calls": [
+    [
+     0,
+     "Vine rechts"
+    ],
+    [
+     4,
+     "Vine links"
+    ],
+    [
+     8,
+     "vor, zurück"
+    ],
+    [
+     12,
+     "und drehen"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

@@ -1,0 +1,23 @@
+{
+ "_about": "The Viennese waltz to start with: the box step turning - a quarter turn to the right with every box, round and round, the way you learn to turn before the real rotations. The feet turn with you on the floor; the figure keeps facing you.",
+ "title": "Viennese waltz – the turning box",
+ "style": "viennese_waltz",
+ "tempo": 150,
+ "slow": 108,
+ "beats": 6,
+ "arms": "frame",
+ "rounds": 8,
+ "wall_turn": 90,
+ "turning": "continuous",
+ "rise": [0, 0.6, 1, 0, 0.6, 1],
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 1.1], "count": "1"},
+  {"at": 1, "foot": "R", "to": [1.2, 1.1], "count": "2"},
+  {"at": 2, "foot": "L", "to": [0.4, 1.1], "count": "3"},
+  {"at": 3, "foot": "R", "to": [1.2, 0], "count": "4"},
+  {"at": 4, "foot": "L", "to": [-0.4, 0], "count": "5"},
+  {"at": 5, "foot": "R", "to": [0.4, 0], "count": "6"}
+ ]
+}

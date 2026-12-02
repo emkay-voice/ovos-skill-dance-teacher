@@ -451,6 +451,62 @@
     "circle_left": "All circle to the left",
     "circle_right": "And circle back to the right"
    }
+  },
+  "viennese_waltz": {
+   "name": "the Viennese waltz",
+   "names": [
+    "viennese waltz",
+    "vienna waltz",
+    "the viennese waltz",
+    "turning waltz"
+   ],
+   "how": [
+    "We start with the turning box: the waltz box step, turning a quarter to the right with every box, round and round.",
+    "Watch the little compass: the yellow bar is where the screen is now."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "the four-wall line dance",
+   "names": [
+    "four wall",
+    "four-wall",
+    "four wall line dance",
+    "four-wall line dance",
+    "emkay's four-wall"
+   ],
+   "how": [
+    "A grapevine right and left, a step forward and back with touches, then four steps on the spot while you turn a quarter to the right.",
+    "So each round you face a new wall. We count in with five, six, seven, eight."
+   ],
+   "calls": [
+    [
+     0,
+     "vine right"
+    ],
+    [
+     4,
+     "vine left"
+    ],
+    [
+     8,
+     "forward, back"
+    ],
+    [
+     12,
+     "and turn"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

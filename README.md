@@ -8,8 +8,9 @@ way dance teachers count, and has [ovos-skill-jamband](https://github.com/emkay-
 play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
-> **Status: alpha.** Thirteen basic steps to learn and dance with Emkay – waltz, foxtrot, quickstep, tango,
-> cha-cha, rumba, swing, jive, salsa, bachata, polka, the two-step and a line dance of our own – and two
+> **Status: alpha.** Fifteen basic steps to learn and dance with Emkay – waltz, Viennese waltz, foxtrot,
+> quickstep, tango, cha-cha, rumba, swing, jive, salsa, bachata, polka, the two-step and two line dances
+> of our own – and two
 > dances in a set, square dance and the lanciers, with Emkay as the caller – with footprints, the figure, the counts and the band, in lessons that start
 > slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
@@ -96,6 +97,12 @@ quick), the quickstep's walks and chassés (slow, slow, quick-quick-slow), and E
 not one that belongs to a song). The tango and the two-step travel across the floor: their file says how far a round goes
 (`"travel": [0, 3.0]` – three foot lengths forward), and the floor follows the dancer, its boards
 going by. So do the foxtrot and the quickstep.
+
+Dances that turn say how far a round turns (`"wall_turn": 90`, a quarter to the right) – all at once
+at the end of the round (Emkay's four-wall line dance, which faces a new wall each round) or all
+through it (`"turning": "continuous"`: the Viennese waltz, started as the turning box). The feet are
+drawn as you feel them, and a small compass shows where the screen – the wall you started facing – is
+now.
 
 **Dances in a set** – square dance and the lanciers – are drawn as the set from above: four couples
 in a square, a dot for each dancer (leaders filled, followers rings, each couple its colour, you – couple

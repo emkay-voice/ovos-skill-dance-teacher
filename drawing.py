@@ -122,21 +122,41 @@ def load_dances(folder=DANCE_DIR):
 
 
 
-def _off(point, dance, rnd):
-    """A place in round `rnd` of a dance that travels (each round
-    `travel` further on): the step data's place, moved on."""
+def _angle(dance, rnd, at=0.0):
+    """How far the dancer has turned (degrees, to the right) at beat `at` of
+    round `rnd`: a dance that turns `wall_turn` a round - all at once at the
+    end of the round (a line dance facing a new wall), or all through it
+    (`"turning": "continuous"`, a turning waltz)."""
+    turn = float(dance.get("wall_turn") or 0.0)
+    if not turn:
+        return 0.0
+    if dance.get("turning") == "continuous":
+        return turn * (rnd + at / dance["beats"])
+    return turn * rnd
+
+
+def _off(point, dance, rnd, at=0.0):
+    """A place in round `rnd`: the step data's place, turned as the dancer
+    has turned, and moved on for a dance that travels (`travel` a round)."""
+    a = math.radians(_angle(dance, rnd, at))
+    x, y = point
+    if a:
+        x, y = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
     tx, ty = dance.get("travel") or (0.0, 0.0)
-    return point[0] + rnd * tx, point[1] + rnd * ty
+    return x + rnd * tx, y + rnd * ty
 
 
 def _round_end(dance):
-    """Where the feet are, and which has the weight, after a whole round."""
+    """Where the feet are, and which has the weight, after a whole round
+    (and the beat each foot was last put down on)."""
     pos, weight = dict(dance["start"]), dance.get("weight", "R")
+    last = {f: 0.0 for f in pos}
     for s in dance["steps"]:
         pos[s["foot"]] = s["to"]
+        last[s["foot"]] = s["at"]
         if s["weight"]:
             weight = s["foot"]
-    return pos, weight
+    return pos, weight, last
 
 
 def _transit(gap):
@@ -154,19 +174,24 @@ def state_at(dance, beat):
     if beat < 0 or not steps:
         w = 1.0 if dance.get("weight", "R") == "R" else 0.0
         return {"feet": {f: (x, y, 0.0) for f, (x, y) in dance["start"].items()}, "weight": w,
-                "moving": None, "from": None, "landed": None, "round": -1, "pos": 0.0}
+                "moving": None, "from": None, "landed": None, "round": -1, "pos": 0.0,
+                "angles": {f: 0.0 for f in dance["start"]}}
     rnd = int(beat // beats)
     pos_in = beat - rnd * beats
     if rnd == 0:
         pos, weight = dict(dance["start"]), dance.get("weight", "R")
     else:
-        pos, weight = _round_end(dance)
-        pos = {f: _off(p, dance, rnd - 1) for f, p in pos.items()}
+        pos, weight, last = _round_end(dance)
+        angles = {f: _angle(dance, rnd - 1, last[f]) for f in pos}
+        pos = {f: _off(p, dance, rnd - 1, last[f]) for f, p in pos.items()}
+    if rnd == 0:
+        angles = {f: 0.0 for f in pos}
     # the steps of this round already done
     landed = None
     for s in steps:
         if s["at"] <= pos_in + 1e-9:
-            pos[s["foot"]] = _off(s["to"], dance, rnd)
+            pos[s["foot"]] = _off(s["to"], dance, rnd, s["at"])
+            angles[s["foot"]] = _angle(dance, rnd, s["at"])
             if s["weight"]:
                 weight = s["foot"]
             landed = s
@@ -182,7 +207,10 @@ def state_at(dance, beat):
     if pos_in > nxt_at - length:
         f = min(1.0, (pos_in - (nxt_at - length)) / length)
         e = f * f * (3 - 2 * f)
-        (x0, y0), (x1, y1) = pos[nxt["foot"]], _off(nxt["to"], dance, rnd if later else rnd + 1)
+        nrnd = rnd if later else rnd + 1
+        (x0, y0), (x1, y1) = pos[nxt["foot"]], _off(nxt["to"], dance, nrnd, nxt["at"])
+        a0 = angles[nxt["foot"]]
+        angles[nxt["foot"]] = a0 + (_angle(dance, nrnd, nxt["at"]) - a0) * e
         moving_to = (x1, y1)
         feet[nxt["foot"]] = (x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, math.sin(math.pi * f))
         if nxt["weight"]:
@@ -192,9 +220,9 @@ def state_at(dance, beat):
     elif landed and pos_in - landed["at"] < 0.35:
         moving = landed
         came_from = _before(dance, landed, rnd)
-        moving_to = _off(landed["to"], dance, rnd)
+        moving_to = _off(landed["to"], dance, rnd, landed["at"])
     return {"feet": feet, "weight": w, "moving": moving, "from": came_from, "to": moving_to, "landed": landed,
-            "round": rnd, "pos": pos_in}
+            "round": rnd, "pos": pos_in, "angles": angles}
 
 
 def _before(dance, step, rnd):
@@ -202,11 +230,12 @@ def _before(dance, step, rnd):
     if rnd == 0:
         pos = dict(dance["start"])
     else:
-        pos = {f: _off(p, dance, rnd - 1) for f, p in _round_end(dance)[0].items()}
+        end, _w, last = _round_end(dance)
+        pos = {f: _off(p, dance, rnd - 1, last[f]) for f, p in end.items()}
     for s in dance["steps"]:
         if s is step:
             return pos[s["foot"]]
-        pos[s["foot"]] = _off(s["to"], dance, rnd)
+        pos[s["foot"]] = _off(s["to"], dance, rnd, s["at"])
     return pos[step["foot"]]
 
 
@@ -222,6 +251,9 @@ def _feet_middle(st):
 
 def bounds(dance):
     pts = list(dance["start"].values()) + [s["to"] for s in dance["steps"]] + list(_round_end(dance)[0].values())
+    if dance.get("wall_turn"):                # it turns: room for it facing every way
+        r = max(math.hypot(x, y) for x, y in pts)
+        return -r, r, -r, r
     xs, ys = [p[0] for p in pts], [p[1] for p in pts]
     return min(xs), max(xs), min(ys), max(ys)
 
@@ -237,14 +269,19 @@ _OUTLINE = [(-0.50, 0.00, 0.00), (-0.47, 0.10, 0.08), (-0.40, 0.17, 0.14), (-0.2
             (0.42, 0.10, 0.10), (0.48, 0.06, 0.06), (0.50, 0.00, 0.00)]
 
 
-def foot_path(cx, cy, foot, size, flip=False):
-    """The outline of a foot (L or R) at (cx, cy), `size` pixels long."""
+def foot_path(cx, cy, foot, size, flip=False, angle=0.0):
+    """The outline of a foot (L or R) at (cx, cy), `size` pixels long,
+    turned `angle` degrees to the right."""
     side = 1 if (foot == "L") != flip else -1         # the big toe's side: right for a left foot
     right = [(cx + side * inner * size + side * 0.03 * size * (0.5 - y), cy + y * size)
              for y, inner, _outer in _OUTLINE]
     left = [(cx - side * outer * size + side * 0.03 * size * (0.5 - y), cy + y * size)
             for y, _inner, outer in reversed(_OUTLINE)]
     pts = right + left
+    if angle:
+        a = math.radians(-angle if flip else angle)
+        c, sn = math.cos(a), math.sin(a)
+        pts = [(cx + (x - cx) * c - (y - cy) * sn, cy + (x - cx) * sn + (y - cy) * c) for x, y in pts]
     return "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + "Z"
 
 
@@ -319,12 +356,12 @@ def footprints(dance, st, flip=False, ghosts=True, panel=PANEL, accent=LIT):
     if ghosts:
         places = {}
         for s in _phrase(dance, st):
-            to = _off(s["to"], dance, rnd)
-            key = (s["foot"], round(to[0], 2), round(to[1], 2))
+            to = _off(s["to"], dance, rnd, s["at"])
+            key = (s["foot"], round(to[0], 2), round(to[1], 2), round(_angle(dance, rnd, s["at"]), 1))
             places.setdefault(key, []).append(s["count"])
-        for (foot, x, y), counts in places.items():
+        for (foot, x, y, angle), counts in places.items():
             px, py = fl.at(x, y)
-            out.append(f'<path d="{foot_path(px, py, foot, size, flip)}" stroke="{DIM}" stroke-width="3"/>')
+            out.append(f'<path d="{foot_path(px, py, foot, size, flip, angle)}" stroke="{DIM}" stroke-width="3"/>')
             label = " ".join(dict.fromkeys(counts))
             # the count beside the foot, on its outer side
             outer = -1 if (foot == "L") != flip else 1
@@ -343,7 +380,7 @@ def footprints(dance, st, flip=False, ghosts=True, panel=PANEL, accent=LIT):
         grow = 1 + 0.12 * lift
         fill = colour if carries > 0.5 else "none"
         opacity = f' fill-opacity="{0.35 + 0.65 * carries:.2f}"' if fill != "none" else ""
-        out.append(f'<path d="{foot_path(px, py, foot, size * grow, flip)}" fill="{fill}"{opacity} '
+        out.append(f'<path d="{foot_path(px, py, foot, size * grow, flip, st["angles"].get(foot, 0.0))}" fill="{fill}"{opacity} '
                    f'stroke="{colour}" stroke-width="4"/>')
     if travels(dance):
         left, top, right, bottom = panel
@@ -516,11 +553,32 @@ def frame(dance, beat, mirror=True, feet_only=False, count_in=None, part="leader
         return svg(body)
     accent = FOLLOWER if part == "follower" and dance.get("follower") else LIT
     dance = part_of(dance, part)
+    turning = bool(dance.get("wall_turn"))
+    if turning:
+        # a dance that turns: the feet as the dancer feels them, and a compass
+        # showing where the screen (the wall you started facing) is now
+        turned = state_at(dance, beat)
+        facing = sum(turned["angles"].values()) / len(turned["angles"])
+        dance = dict(dance, wall_turn=0)
     st = state_at(dance, beat)
     body = footprints(dance, st, flip, accent=accent) + counts_row(dance, st, accent=accent) + big_count(st, count_in, accent=accent)
+    if turning:
+        body += compass(facing, flip)
     if not feet_only:
         body += figure(dance, st, flip)
     return svg(body)
+
+
+def compass(facing, flip=False, cx=236, cy=40, r=26):
+    """You (the arrow, always up) and the screen (the bar) where it is now,
+    after turning `facing` degrees to the right."""
+    a = math.radians(-facing if not flip else facing)
+    sx, sy = cx + r * math.sin(a), cy - r * math.cos(a)
+    deg = math.degrees(a)
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{DIM}" stroke-width="3"/>'
+            f'<path d="M{cx} {cy - 11}L{cx + 8} {cy + 8}L{cx} {cy + 3}L{cx - 8} {cy + 8}Z" fill="{WHITE}"/>'
+            f'<rect x="{sx - 11:.1f}" y="{sy - 4:.1f}" width="22" height="8" rx="3" fill="{LIT}" '
+            f'transform="rotate({deg:.1f} {sx:.1f} {sy:.1f})"/>')
 
 
 def next_change(dance, beat):

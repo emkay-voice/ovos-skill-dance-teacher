@@ -453,6 +453,62 @@
     "circle_left": "Alle i ring til venstre",
     "circle_right": "Og ringen tilbage til højre"
    }
+  },
+  "viennese_waltz": {
+   "name": "wienervals",
+   "names": [
+    "wienervals",
+    "wiener vals",
+    "wienervalsen",
+    "drejende vals"
+   ],
+   "how": [
+    "Vi starter med den drejende boks: valsens boks, der drejer en kvart omgang til højre for hver boks, rundt og rundt.",
+    "Hold øje med det lille kompas: den gule streg er, hvor skærmen er nu."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "firevægs-linedance",
+   "names": [
+    "firevægs",
+    "fire vægge",
+    "firevægs linedance",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "En vine til højre og til venstre, et skridt frem og tilbage med tap, og så fire skridt på stedet, mens du drejer en kvart omgang til højre.",
+    "Så står du mod en ny væg hver runde. Vi tæller ind med fem, seks, syv, otte."
+   ],
+   "calls": [
+    [
+     0,
+     "vine til højre"
+    ],
+    [
+     4,
+     "vine til venstre"
+    ],
+    [
+     8,
+     "frem, tilbage"
+    ],
+    [
+     12,
+     "og drej"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

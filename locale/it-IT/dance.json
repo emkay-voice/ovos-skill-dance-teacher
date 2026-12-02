@@ -437,6 +437,58 @@
     "circle_left": "Tutti in cerchio a sinistra",
     "circle_right": "E indietro a destra"
    }
+  },
+  "viennese_waltz": {
+   "name": "il valzer viennese",
+   "names": [
+    "valzer viennese",
+    "valzer che gira"
+   ],
+   "how": [
+    "Iniziamo con il box che gira: il passo base del valzer, che gira di un quarto a destra a ogni box, avanti così.",
+    "Guarda la piccola bussola: la barra gialla è dove si trova ora lo schermo."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "il line dance a quattro pareti",
+   "names": [
+    "quattro pareti",
+    "four wall",
+    "four-wall"
+   ],
+   "how": [
+    "Una vine a destra e a sinistra, un passo avanti e indietro con tocchi, poi quattro passi sul posto mentre giri di un quarto a destra.",
+    "Così a ogni giro guardi una parete nuova. Contiamo cinque, sei, sette, otto per partire."
+   ],
+   "calls": [
+    [
+     0,
+     "vine a destra"
+    ],
+    [
+     4,
+     "vine a sinistra"
+    ],
+    [
+     8,
+     "avanti, indietro"
+    ],
+    [
+     12,
+     "e gira"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
   }
  }
 }

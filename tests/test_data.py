@@ -25,7 +25,7 @@ def test_every_dance_adds_up(did):
     for s in d["steps"]:
         assert 0 <= s["at"] < d["beats"] and s["foot"] in ("L", "R") and s["count"]
     # a round ends where the next can begin: the feet back about where they started
-    end, _weight = _round_end(d)
+    end, _weight, _last = _round_end(d)
     tx, ty = d["travel"]                     # a dance that travels ends that much further on
     slack = 1.0 if tx or ty else 0.6
     for foot in ("L", "R"):
@@ -105,6 +105,9 @@ def test_a_name_finds_its_dance(texts):
     assert find_dance("teach me the jive", texts["en-US"]) == "jive"
     assert find_dance("lad os danse rumba", texts["da-DK"]) == "rumba"
     assert find_dance("une polka", texts["fr-FR"]) == "polka"
+    assert find_dance("teach me the viennese waltz", texts["en-US"]) == "viennese_waltz"   # not just the waltz
+    assert find_dance("lær mig wienervals", texts["da-DK"]) == "viennese_waltz"
+    assert find_dance("lær mig firevægs linedance", texts["da-DK"]) == "four_wall"
     assert find_dance("the weather", texts["en-US"]) is None
 
 
@@ -184,3 +187,14 @@ def test_the_lanciers_is_called_in_every_language(texts):
         assert len(set_calls(d, words)) == len(d["moves"])
     square = set_calls(DANCES["square_dance"], texts["da-DK"]["dances"]["square_dance"])
     assert square[2] == (6.0, "All join hands and circle left")                 # called in English, two beats early
+
+
+def test_a_dance_that_turns_shows_where_the_screen_is():
+    from ovos_skill_dance_teacher.drawing import _angle
+    d = DANCES["four_wall"]
+    assert _angle(d, 1, 0) == 90 and _angle(d, 0, 15) == 0                  # a quarter turn a round, at its end
+    v = DANCES["viennese_waltz"]
+    assert _angle(v, 0, 3) == 45                                           # turning all through
+    a, b = frame("four_wall", 2.0), frame("four_wall", 18.0)
+    assert "<rect" in a and a != b                                         # the compass, turned
+    xml.dom.minidom.parseString(frame("viennese_waltz", 7.3, mirror=False))
