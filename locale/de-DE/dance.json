@@ -1,0 +1,170 @@
+{
+ "say": {
+  "intro": "Lass uns {name} tanzen.",
+  "ready": [
+   "Lass ihn uns zusammen tanzen.",
+   "Jetzt tanzen wir zusammen.",
+   "Los geht's."
+  ],
+  "go": "Bereit, und",
+  "on_your_own": [
+   "Jetzt allein!",
+   "Du kannst es, weiter so!",
+   "Jetzt ohne mein Zählen!"
+  ],
+  "well_done": [
+   "Schön getanzt!",
+   "Toll getanzt!",
+   "Gut gemacht!"
+  ],
+  "again": "Noch mal von vorn.",
+  "stopped": "Okay, wir hören auf zu tanzen.",
+  "busy": "Wir tanzen schon. Sag Stopp, wenn du aufhören willst.",
+  "which": "Welchen Tanz? {list}",
+  "unknown": "Ich habe nicht verstanden, welchen Tanz. Frag einfach noch mal.",
+  "list": "Ich kann dir {list} beibringen.",
+  "or": "oder",
+  "and": "und",
+  "mirror_on": "Wie im Spiegel: dein Links ist links.",
+  "mirror_off": "Nicht gespiegelt."
+ },
+ "dances": {
+  "waltz": {
+   "name": "Walzer",
+   "names": [
+    "walzer",
+    "langsamer walzer",
+    "englischer walzer",
+    "box step"
+   ],
+   "how": [
+    "Der Grundschritt: vor mit dem linken Fuß, zur Seite mit dem rechten, und den linken heranschließen.",
+    "Dann zurück mit dem rechten, zur Seite mit dem linken, und schließen. Eins, zwei, drei; vier, fünf, sechs."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "Cha-Cha-Cha",
+   "names": [
+    "cha-cha-cha",
+    "cha cha cha",
+    "cha-cha",
+    "cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "Ein Wiegeschritt vor auf zwei, zurück auf drei, und drei kleine Schritte zur Seite: Cha-Cha-Cha.",
+    "Dann ein Wiegeschritt zurück, und Cha-Cha-Cha in die andere Richtung. Gezählt wird zwei, drei, Cha-Cha-Cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "Cha-Cha-Cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "Cha-Cha-Cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "Swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug",
+    "east coast swing"
+   ],
+   "how": [
+    "Ein Rock Step zurück mit dem linken Fuß, dann ein Triple Step nach links und einer nach rechts.",
+    "Rock Step, Triple Step, Triple Step. Schön federnd!"
+   ],
+   "calls": [
+    [
+     0,
+     "Rock Step"
+    ],
+    [
+     2,
+     "Triple Step"
+    ],
+    [
+     4,
+     "Triple Step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "Salsa",
+   "names": [
+    "salsa",
+    "salsa auf eins",
+    "mambo"
+   ],
+   "how": [
+    "Vor mit links auf eins, zurück auf rechts auf zwei, und schließen auf drei. Auf vier Pause.",
+    "Dann zurück mit rechts auf fünf, vor auf links auf sechs, schließen auf sieben, und Pause auf acht."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "Line Dance",
+   "names": [
+    "line dance",
+    "linedance",
+    "line dancing",
+    "countrytanz"
+   ],
+   "how": [
+    "Ein Vine nach rechts: Seite, hinten kreuzen, Seite, tippen. Und einer nach links.",
+    "Dann drei Schritte vor und tippen, und drei zurück und tippen. Wir zählen ein mit fünf, sechs, sieben, acht."
+   ],
+   "calls": [
+    [
+     0,
+     "Vine rechts"
+    ],
+    [
+     4,
+     "Vine links"
+    ],
+    [
+     8,
+     "vor"
+    ],
+    [
+     12,
+     "und zurück"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

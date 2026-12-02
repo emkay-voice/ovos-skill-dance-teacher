@@ -1,0 +1,166 @@
+{
+ "say": {
+  "intro": "Dantza dezagun {name}.",
+  "ready": [
+   "Dantza dezagun elkarrekin.",
+   "Orain elkarrekin dantzatuko dugu.",
+   "Goazen!"
+  ],
+  "go": "Prest, eta",
+  "on_your_own": [
+   "Orain zuk bakarrik!",
+   "Badakizu, jarraitu!",
+   "Orain nik zenbatu gabe!"
+  ],
+  "well_done": [
+   "Oso ondo dantzatuta!",
+   "Zein polita!",
+   "Ondo egina!"
+  ],
+  "again": "Berriro hasieratik.",
+  "stopped": "Ados, dantzatzeari utziko diogu.",
+  "busy": "Dagoeneko dantzan ari gara. Esan gelditu amaitzeko.",
+  "which": "Zein dantza? {list}",
+  "unknown": "Ez dut ulertu zein dantza. Eskatu berriro.",
+  "list": "Hau irakats diezazuket: {list}.",
+  "or": "edo",
+  "and": "eta",
+  "mirror_on": "Ispiluan bezala: zure ezkerra ezkerrean dago.",
+  "mirror_off": "Ispilurik gabe."
+ },
+ "dances": {
+  "waltz": {
+   "name": "baltsa",
+   "names": [
+    "baltsa",
+    "vals",
+    "baltsa motela",
+    "oinarrizko pausoa"
+   ],
+   "how": [
+    "Oinarrizko pausoa: aurrera ezkerreko oinarekin, albora eskuinekoarekin, eta elkartu ezkerra.",
+    "Gero atzera eskuinarekin, albora ezkerrarekin, eta elkartu. Bat, bi, hiru; lau, bost, sei."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "txa-txa-txa",
+   "names": [
+    "txa-txa-txa",
+    "txa txa txa",
+    "cha cha cha",
+    "cha-cha-cha"
+   ],
+   "how": [
+    "Kulunka bat aurrera bian, atzera hiruan, eta hiru pauso txiki albora: txa-txa-txa.",
+    "Gero kulunka bat atzera, eta txa-txa-txa beste aldera. Honela zenbatzen da: bi, hiru, txa-txa-txa."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "txa-txa-txa"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "txa-txa-txa"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swinga",
+   "names": [
+    "swing",
+    "swinga",
+    "lindy",
+    "lindy hop"
+   ],
+   "how": [
+    "Rock step bat atzera ezkerreko oinarekin, gero triple step bat ezkerrera eta beste bat eskuinera.",
+    "Rock step, triple step, triple step. Saltoka!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "mambo"
+   ],
+   "how": [
+    "Aurrera ezkerrarekin batean, atzera eskuinera bian, eta elkartu hiruan. Lauan, atsedena.",
+    "Gero atzera eskuinarekin bostean, aurrera ezkerrera seian, elkartu zazpian, eta atsedena zortzian."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "lerroko dantza",
+   "names": [
+    "lerroko dantza",
+    "line dance",
+    "country"
+   ],
+   "how": [
+    "Vine bat eskuinera: albo, atzetik gurutzatu, albo, ukitu. Eta beste bat ezkerrera.",
+    "Gero hiru pauso aurrera eta ukitu, eta hiru atzera eta ukitu. Bost, sei, zazpi, zortzi zenbatuz hasiko gara."
+   ],
+   "calls": [
+    [
+     0,
+     "vine eskuinera"
+    ],
+    [
+     4,
+     "vine ezkerrera"
+    ],
+    [
+     8,
+     "aurrera"
+    ],
+    [
+     12,
+     "eta atzera"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

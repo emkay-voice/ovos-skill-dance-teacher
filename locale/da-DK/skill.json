@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Dansetræner",
+  "description": "Lær at danse derhjemme med stemmen: fodspor der lyser op i takt, en dansende figur og Emkay, der tæller dansens egne tal, mens jambandet spiller musikken. Vals, cha-cha-cha, swing, salsa og en linedance til at begynde med.",
+  "examples": [
+    "lær mig vals",
+    "lad os danse cha-cha-cha",
+    "vis mig hvordan man danser salsa",
+    "lær mig linedance",
+    "hvilke danse kan du?",
+    "spejlvend",
+    "kun fødderne",
+    "igen"
+  ],
+  "tags": [
+    "dans",
+    "musik",
+    "sjov",
+    "motion"
+  ]
+}

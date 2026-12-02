@@ -1,0 +1,97 @@
+"""The dances and the languages: every dance adds up, every language has it all."""
+import json
+import xml.dom.minidom
+
+import pytest
+
+from ovos_skill_dance_teacher.drawing import DANCES, _round_end, frame, sheet, state_at
+
+from conftest import LANGS, ROOT
+
+STYLES = {"waltz", "viennese_waltz", "polka", "chacha", "salsa", "rumba", "country", "quadrille", "swing", "tango",
+          "march", "pop", "rock", "blues", "funk", "disco", "reggae", "bossa"}
+
+
+@pytest.mark.parametrize("did", sorted(DANCES))
+def test_every_dance_adds_up(did):
+    d = DANCES[did]
+    assert d["style"] in STYLES and 40 <= d["slow"] <= d["tempo"] <= 220
+    assert set(d["start"]) == {"L", "R"} and d["weight"] in ("L", "R")
+    for s in d["steps"]:
+        assert 0 <= s["at"] < d["beats"] and s["foot"] in ("L", "R") and s["count"]
+    # a round ends where the next can begin: the feet back about where they started
+    end, _weight = _round_end(d)
+    for foot in ("L", "R"):
+        assert abs(end[foot][0] - d["start"][foot][0]) <= 0.6 and abs(end[foot][1] - d["start"][foot][1]) <= 0.6, foot
+    # the two feet never land on top of each other
+    for rnd in range(2):
+        for s in d["steps"]:
+            st = state_at(d, rnd * d["beats"] + s["at"] + 1e-6)
+            (lx, ly, _), (rx, ry, _) = st["feet"]["L"], st["feet"]["R"]
+            assert abs(lx - rx) > 0.15 or abs(ly - ry) > 0.3, (did, s)
+
+
+@pytest.mark.parametrize("did", sorted(DANCES))
+def test_every_frame_is_a_picture(did):
+    d = DANCES[did]
+    for b in [-1, -0.5] + [k / 3 for k in range(int(d["beats"] * 3 * 2))]:
+        for mirror in (True, False):
+            svg = frame(did, b, mirror=mirror)
+            xml.dom.minidom.parseString(svg)
+            assert "<animate" not in svg
+    xml.dom.minidom.parseString(frame(did, 1.0, feet_only=True, count_in="7"))
+
+
+def test_the_foot_moves_on_its_count():
+    d = DANCES["waltz"]
+    assert state_at(d, 0.0)["landed"]["count"] == "1"
+    on_way = state_at(d, 0.8)
+    assert on_way["moving"]["count"] == "2" and on_way["feet"]["R"][2] > 0      # the right foot in the air
+    assert state_at(d, 1.0)["feet"]["R"][:2] == (1.2, 1.1)
+    assert state_at(d, 7.0)["landed"]["count"] == "2"                           # the second round
+
+
+def test_mirrored_or_not():
+    a, b = frame("waltz", 0.5, mirror=True), frame("waltz", 0.5, mirror=False)
+    assert a != b
+    # the counts are written the right way round either way
+    assert ">1<" in a and ">1<" in b
+
+
+def test_the_docs_sheet_is_up_to_date():
+    xml.dom.minidom.parseString(sheet())
+    assert (ROOT / "docs" / "steps.svg").read_text(encoding="utf-8") == sheet(), "run python tools/draw.py"
+
+
+def test_every_language_has_every_dance(texts):
+    keys = set(texts["en-US"]["say"])
+    for lang in LANGS:
+        t = texts[lang]
+        assert set(t["say"]) == keys, lang
+        assert set(t["dances"]) == set(DANCES), lang
+        for did, words in t["dances"].items():
+            assert words["name"] and words["names"] and len(words["how"]) >= 1, (lang, did)
+            for at, text in words["calls"]:
+                assert 0 <= at < DANCES[did]["beats"] and text, (lang, did)
+            assert bool(words.get("count_in")) == bool(DANCES[did].get("count_in")), (lang, did)
+        for key in ("intro",):
+            assert "{name}" in t["say"][key]
+        assert "{list}" in t["say"]["which"] and "{list}" in t["say"]["list"]
+
+
+def test_locales_have_the_same_files():
+    names = {f.name for f in (ROOT / "locale" / "en-US").iterdir()}
+    for lang in LANGS:
+        assert {f.name for f in (ROOT / "locale" / lang).iterdir()} == names, lang
+        meta = json.loads((ROOT / "locale" / lang / "skill.json").read_text(encoding="utf-8"))
+        assert meta["examples"] and meta["description"] and meta["author"] == "emkay-voice"
+
+
+def test_a_name_finds_its_dance(texts):
+    from ovos_skill_dance_teacher.teacher import find_dance
+    assert find_dance("teach me the waltz", texts["en-US"]) == "waltz"
+    assert find_dance("let's dance the cha-cha", texts["en-US"]) == "chacha"
+    assert find_dance("lær mig linedance", texts["da-DK"]) == "line_dance"
+    assert find_dance("lad os danse cha-cha-cha", texts["da-DK"]) == "chacha"
+    assert find_dance("bring mir Walzer bei", texts["de-DE"]) == "waltz"
+    assert find_dance("the weather", texts["en-US"]) is None

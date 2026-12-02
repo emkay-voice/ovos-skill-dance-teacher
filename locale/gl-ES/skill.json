@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Profesor de baile",
+  "description": "Aprende a bailar na casa, coa voz: pegadas que se acenden ao ritmo, unha figura que baila e Emkay contando os tempos do baile, mentres a jam band toca a música. Para comezar, valsa, chachachá, swing, salsa e un baile en liña.",
+  "examples": [
+    "ensíname a valsa",
+    "imos bailar chachachá",
+    "amósame como se baila a salsa",
+    "ensíname o baile en liña",
+    "que bailes sabes?",
+    "espello",
+    "só os pés",
+    "outra vez"
+  ],
+  "tags": [
+    "baile",
+    "música",
+    "diversión",
+    "exercicio"
+  ]
+}

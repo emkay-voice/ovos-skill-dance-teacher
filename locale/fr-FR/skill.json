@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Professeur de danse",
+  "description": "Apprendre à danser à la maison, à la voix : des empreintes qui s'allument en rythme, une figure qui danse et Emkay qui compte les temps de la danse, pendant que le jam band joue la musique. Pour commencer, valse, cha-cha-cha, swing, salsa et une line dance.",
+  "examples": [
+    "apprends-moi la valse",
+    "dansons le cha-cha-cha",
+    "montre-moi comment danser la salsa",
+    "apprends-moi la line dance",
+    "quelles danses connais-tu ?",
+    "miroir",
+    "juste les pieds",
+    "encore"
+  ],
+  "tags": [
+    "danse",
+    "musique",
+    "amusant",
+    "exercice"
+  ]
+}

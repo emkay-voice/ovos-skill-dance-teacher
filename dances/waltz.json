@@ -1,0 +1,21 @@
+{
+ "_about": "The waltz box step, the leader's part (the follower's is the same, started with the right foot back). Positions in foot lengths: x to your right, y forward.",
+ "title": "Waltz – the box step",
+ "style": "waltz",
+ "tempo": 90,
+ "slow": 72,
+ "beats": 6,
+ "arms": "frame",
+ "rounds": 4,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 1.1], "count": "1"},
+  {"at": 1, "foot": "R", "to": [1.2, 1.1], "count": "2"},
+  {"at": 2, "foot": "L", "to": [0.4, 1.1], "count": "3"},
+  {"at": 3, "foot": "R", "to": [1.2, 0], "count": "4"},
+  {"at": 4, "foot": "L", "to": [-0.4, 0], "count": "5"},
+  {"at": 5, "foot": "R", "to": [0.4, 0], "count": "6"}
+ ],
+ "rise": [0, 0.6, 1, 0, 0.6, 1]
+}

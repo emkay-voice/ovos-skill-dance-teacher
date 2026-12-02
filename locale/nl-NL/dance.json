@@ -1,0 +1,170 @@
+{
+ "say": {
+  "intro": "Laten we {name} dansen.",
+  "ready": [
+   "Laten we hem samen dansen.",
+   "Nu dansen we samen.",
+   "Daar gaan we."
+  ],
+  "go": "Klaar, en",
+  "on_your_own": [
+   "Nu zelf!",
+   "Je kunt het, ga door!",
+   "Nu zonder mijn tellen!"
+  ],
+  "well_done": [
+   "Mooi gedanst!",
+   "Prachtig gedanst!",
+   "Goed gedaan!"
+  ],
+  "again": "Opnieuw vanaf het begin.",
+  "stopped": "Oké, we stoppen met dansen.",
+  "busy": "We dansen al. Zeg stop als je wilt eindigen.",
+  "which": "Welke dans? {list}",
+  "unknown": "Ik verstond niet welke dans. Vraag het gewoon nog eens.",
+  "list": "Ik kan je {list} leren.",
+  "or": "of",
+  "and": "en",
+  "mirror_on": "Als in een spiegel: jouw links is links.",
+  "mirror_off": "Niet gespiegeld."
+ },
+ "dances": {
+  "waltz": {
+   "name": "de wals",
+   "names": [
+    "wals",
+    "engelse wals",
+    "langzame wals",
+    "box step"
+   ],
+   "how": [
+    "De basispas: vooruit met je linkervoet, opzij met je rechter, en sluit je linker aan.",
+    "Dan achteruit met rechts, opzij met links, en sluiten. Een, twee, drie; vier, vijf, zes."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "de cha-cha-cha",
+   "names": [
+    "cha-cha-cha",
+    "cha cha cha",
+    "cha-cha",
+    "cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "Een wiegpas vooruit op twee, terug op drie, en drie kleine pasjes opzij: cha-cha-cha.",
+    "Dan een wiegpas achteruit, en cha-cha-cha de andere kant op. Je telt twee, drie, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug",
+    "east coast swing"
+   ],
+   "how": [
+    "Een rock step achteruit met je linkervoet, dan een triple step naar links en een naar rechts.",
+    "Rock step, triple step, triple step. Lekker veren!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "salsa op een",
+    "mambo"
+   ],
+   "how": [
+    "Vooruit met links op een, terug op rechts op twee, en sluiten op drie. Vier is rust.",
+    "Dan achteruit met rechts op vijf, vooruit op links op zes, sluiten op zeven, en rust op acht."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "de line dance",
+   "names": [
+    "line dance",
+    "linedance",
+    "line dancen",
+    "countrydans"
+   ],
+   "how": [
+    "Een vine naar rechts: opzij, kruis achter, opzij, tik. En een naar links.",
+    "Dan drie stappen vooruit en tik, en drie terug en tik. We tellen in met vijf, zes, zeven, acht."
+   ],
+   "calls": [
+    [
+     0,
+     "vine rechts"
+    ],
+    [
+     4,
+     "vine links"
+    ],
+    [
+     8,
+     "vooruit"
+    ],
+    [
+     12,
+     "en terug"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

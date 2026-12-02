@@ -1,0 +1,167 @@
+{
+ "say": {
+  "intro": "Balliamo {name}.",
+  "ready": [
+   "Balliamo insieme.",
+   "Adesso balliamo insieme.",
+   "Si parte!"
+  ],
+  "go": "Pronti, e",
+  "on_your_own": [
+   "Adesso da solo!",
+   "Ce l'hai, continua!",
+   "Adesso senza che io conti!"
+  ],
+  "well_done": [
+   "Ben ballato!",
+   "Bellissimo!",
+   "Bravo!"
+  ],
+  "again": "Di nuovo dall'inizio.",
+  "stopped": "Va bene, smettiamo di ballare.",
+  "busy": "Stiamo già ballando. Di' stop per finire.",
+  "which": "Quale ballo? {list}",
+  "unknown": "Non ho capito quale ballo. Chiedimelo di nuovo.",
+  "list": "Posso insegnarti {list}.",
+  "or": "o",
+  "and": "e",
+  "mirror_on": "Come in uno specchio: la tua sinistra è a sinistra.",
+  "mirror_off": "Non a specchio."
+ },
+ "dances": {
+  "waltz": {
+   "name": "il valzer",
+   "names": [
+    "valzer",
+    "valzer lento",
+    "valzer inglese",
+    "box step"
+   ],
+   "how": [
+    "Il passo base: avanti col piede sinistro, di lato col destro, e chiudi il sinistro.",
+    "Poi indietro col destro, di lato col sinistro, e chiudi. Uno, due, tre; quattro, cinque, sei."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "il cha cha cha",
+   "names": [
+    "cha cha cha",
+    "cha-cha-cha",
+    "chachacha",
+    "cha cha"
+   ],
+   "how": [
+    "Un rock avanti sul due, indietro sul tre, e tre passetti di lato: cha-cha-cha.",
+    "Poi un rock indietro, e cha-cha-cha dall'altra parte. Si conta due, tre, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "lo swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "Un rock step indietro col piede sinistro, poi un triple step a sinistra e uno a destra.",
+    "Rock step, triple step, triple step. Molleggiato!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "la salsa",
+   "names": [
+    "salsa",
+    "salsa sull'uno",
+    "mambo"
+   ],
+   "how": [
+    "Avanti col sinistro sull'uno, indietro sul destro sul due, e chiudi sul tre. Sul quattro, pausa.",
+    "Poi indietro col destro sul cinque, avanti sul sinistro sul sei, chiudi sul sette, e pausa sull'otto."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "il line dance",
+   "names": [
+    "line dance",
+    "ballo di gruppo",
+    "country"
+   ],
+   "how": [
+    "Una vine a destra: lato, incrocia dietro, lato, tocca. E una a sinistra.",
+    "Poi tre passi avanti e tocca, e tre indietro e tocca. Contiamo cinque, sei, sette, otto per partire."
+   ],
+   "calls": [
+    [
+     0,
+     "vine a destra"
+    ],
+    [
+     4,
+     "vine a sinistra"
+    ],
+    [
+     8,
+     "avanti"
+    ],
+    [
+     12,
+     "e indietro"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

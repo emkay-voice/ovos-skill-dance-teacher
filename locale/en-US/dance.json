@@ -1,0 +1,170 @@
+{
+ "say": {
+  "intro": "Let's dance {name}.",
+  "ready": [
+   "Let's dance it together.",
+   "Now we dance it together.",
+   "Here we go."
+  ],
+  "go": "Ready, and",
+  "on_your_own": [
+   "Now on your own!",
+   "You've got it, keep going!",
+   "Now without my counting!"
+  ],
+  "well_done": [
+   "Well danced!",
+   "Lovely dancing!",
+   "Nicely done!"
+  ],
+  "again": "From the top.",
+  "stopped": "Okay, we'll stop dancing.",
+  "busy": "We're dancing already. Say stop to end it.",
+  "which": "Which dance? {list}",
+  "unknown": "I didn't catch which dance. Just ask again.",
+  "list": "I can teach you {list}.",
+  "or": "or",
+  "and": "and",
+  "mirror_on": "Like in a mirror: your left is on the left.",
+  "mirror_off": "Not mirrored."
+ },
+ "dances": {
+  "waltz": {
+   "name": "the waltz",
+   "names": [
+    "waltz",
+    "box step",
+    "slow waltz",
+    "english waltz"
+   ],
+   "how": [
+    "The box step: forward with your left foot, to the side with your right, and close your left to it.",
+    "Then back with your right, to the side with your left, and close. One, two, three; four, five, six."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "the cha-cha",
+   "names": [
+    "cha-cha",
+    "cha cha",
+    "cha-cha-cha",
+    "cha cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "A rock forward on two, back on three, and three little steps to the side: cha-cha-cha.",
+    "Then a rock back, and cha-cha-cha the other way. It's counted two, three, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swing",
+   "names": [
+    "swing",
+    "east coast swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "A rock step back with your left foot, then a triple step to the left and one to the right.",
+    "Rock step, triple step, triple step. Keep it bouncy!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "salsa on one",
+    "mambo"
+   ],
+   "how": [
+    "Forward with your left on one, back onto your right on two, and together on three. Four is a rest.",
+    "Then back with your right on five, forward onto your left on six, together on seven, and rest on eight."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "the line dance",
+   "names": [
+    "line dance",
+    "line dancing",
+    "emkay's line dance",
+    "country dance"
+   ],
+   "how": [
+    "A grapevine to the right: side, behind, side, touch. And one to the left.",
+    "Then three steps forward and a touch, and three back and a touch. We count in with five, six, seven, eight."
+   ],
+   "calls": [
+    [
+     0,
+     "vine right"
+    ],
+    [
+     4,
+     "vine left"
+    ],
+    [
+     8,
+     "forward"
+    ],
+    [
+     12,
+     "and back"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

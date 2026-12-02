@@ -1,0 +1,31 @@
+{
+ "_about": "Emkay's line dance, our own and as simple as they come: a grapevine to the right and one to the left, three steps forward and a touch, three back and a touch. Sixteen counts, facing the same way all through. Counted in with 5, 6, 7, 8.",
+ "title": "Emkay's line dance",
+ "style": "country",
+ "tempo": 120,
+ "slow": 100,
+ "beats": 16,
+ "arms": "hips",
+ "rounds": 4,
+ "count_in": true,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "L",
+ "steps": [
+  {"at": 0, "foot": "R", "to": [1.2, 0], "count": "1"},
+  {"at": 1, "foot": "L", "to": [1.5, -0.4], "count": "2"},
+  {"at": 2, "foot": "R", "to": [2.4, 0], "count": "3"},
+  {"at": 3, "foot": "L", "to": [1.8, 0], "count": "4", "weight": false},
+  {"at": 4, "foot": "L", "to": [0.6, 0], "count": "5"},
+  {"at": 5, "foot": "R", "to": [0.3, -0.4], "count": "6"},
+  {"at": 6, "foot": "L", "to": [-0.5, 0], "count": "7"},
+  {"at": 7, "foot": "R", "to": [0.2, 0], "count": "8", "weight": false},
+  {"at": 8, "foot": "R", "to": [0.4, 0.9], "count": "1"},
+  {"at": 9, "foot": "L", "to": [-0.4, 1.8], "count": "2"},
+  {"at": 10, "foot": "R", "to": [0.4, 2.7], "count": "3"},
+  {"at": 11, "foot": "L", "to": [-0.4, 2.7], "count": "4", "weight": false},
+  {"at": 12, "foot": "L", "to": [-0.4, 1.8], "count": "5"},
+  {"at": 13, "foot": "R", "to": [0.4, 0.9], "count": "6"},
+  {"at": 14, "foot": "L", "to": [-0.4, 0], "count": "7"},
+  {"at": 15, "foot": "R", "to": [0.4, 0], "count": "8", "weight": false}
+ ]
+}

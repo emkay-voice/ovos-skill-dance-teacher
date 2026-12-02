@@ -1,0 +1,24 @@
+{
+ "_about": "The cha-cha basic, the leader's part: a rock forward on 2, back on 3, the cha-cha-cha (4-and-1) to the left; a rock back, and the cha-cha-cha to the right. It starts with a step to the side on 1.",
+ "title": "Cha-cha – the basic",
+ "style": "chacha",
+ "tempo": 120,
+ "slow": 96,
+ "beats": 8,
+ "arms": "frame",
+ "rounds": 4,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "L",
+ "steps": [
+  {"at": 0, "foot": "R", "to": [0.4, 0], "count": "1"},
+  {"at": 1, "foot": "L", "to": [-0.4, 0.9], "count": "2"},
+  {"at": 2, "foot": "R", "to": [0.4, 0], "count": "3"},
+  {"at": 3, "foot": "L", "to": [-0.8, 0], "count": "4"},
+  {"at": 3.5, "foot": "R", "to": [-0.3, 0], "count": "&"},
+  {"at": 4, "foot": "L", "to": [-1.1, 0], "count": "1"},
+  {"at": 5, "foot": "R", "to": [-0.3, -0.9], "count": "2"},
+  {"at": 6, "foot": "L", "to": [-1.1, 0], "count": "3"},
+  {"at": 7, "foot": "R", "to": [-0.1, 0], "count": "4"},
+  {"at": 7.5, "foot": "L", "to": [-0.4, 0], "count": "&"}
+ ]
+}

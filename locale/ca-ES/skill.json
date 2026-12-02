@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Professor de ball",
+  "description": "Aprèn a ballar a casa, amb la veu: petjades que s'encenen al ritme, una figura que balla i l'Emkay comptant els temps del ball, mentre la jam band toca la música. Per començar, vals, txa-txa-txa, swing, salsa i un ball en línia.",
+  "examples": [
+    "ensenya'm el vals",
+    "ballem el txa-txa-txa",
+    "mostra'm com es balla la salsa",
+    "ensenya'm el ball en línia",
+    "quins balls saps?",
+    "mirall",
+    "només els peus",
+    "un altre cop"
+  ],
+  "tags": [
+    "ball",
+    "música",
+    "diversió",
+    "exercici"
+  ]
+}

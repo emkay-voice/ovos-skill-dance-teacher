@@ -1,0 +1,169 @@
+{
+ "say": {
+  "intro": "Ballem {name}.",
+  "ready": [
+   "Ballem-ho junts.",
+   "Ara ho ballem junts.",
+   "Som-hi!"
+  ],
+  "go": "A punt, i",
+  "on_your_own": [
+   "Ara tot sol!",
+   "Ja ho tens, continua!",
+   "Ara sense que jo compti!"
+  ],
+  "well_done": [
+   "Molt ben ballat!",
+   "Que bonic!",
+   "Ben fet!"
+  ],
+  "again": "Un altre cop des del principi.",
+  "stopped": "D'acord, deixem de ballar.",
+  "busy": "Ja estem ballant. Digues para per acabar.",
+  "which": "Quin ball? {list}",
+  "unknown": "No he entès quin ball. Demana-m'ho una altra vegada.",
+  "list": "Et puc ensenyar {list}.",
+  "or": "o",
+  "and": "i",
+  "mirror_on": "Com en un mirall: la teva esquerra és a l'esquerra.",
+  "mirror_off": "Sense mirall."
+ },
+ "dances": {
+  "waltz": {
+   "name": "el vals",
+   "names": [
+    "vals",
+    "vals lent",
+    "vals anglès",
+    "pas bàsic"
+   ],
+   "how": [
+    "El pas bàsic: endavant amb el peu esquerre, al costat amb el dret, i ajunta l'esquerre.",
+    "Després enrere amb el dret, al costat amb l'esquerre, i ajunta. U, dos, tres; quatre, cinc, sis."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "el txa-txa-txa",
+   "names": [
+    "txa-txa-txa",
+    "txa txa txa",
+    "cha cha cha",
+    "cha-cha-cha",
+    "txa txa"
+   ],
+   "how": [
+    "Un balanceig endavant al dos, enrere al tres, i tres passets al costat: txa-txa-txa.",
+    "Després un balanceig enrere, i txa-txa-txa cap a l'altre costat. Es compta dos, tres, txa-txa-txa."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "txa-txa-txa"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "txa-txa-txa"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "el swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "Un rock step enrere amb el peu esquerre, després un triple step a l'esquerra i un a la dreta.",
+    "Rock step, triple step, triple step. Amb rebot!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "la salsa",
+   "names": [
+    "salsa",
+    "salsa a l'u",
+    "mambo"
+   ],
+   "how": [
+    "Endavant amb l'esquerre a l'u, enrere sobre el dret al dos, i junts al tres. Al quatre, pausa.",
+    "Després enrere amb el dret al cinc, endavant sobre l'esquerre al sis, junts al set, i pausa al vuit."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "el ball en línia",
+   "names": [
+    "ball en línia",
+    "ball en linia",
+    "line dance",
+    "country"
+   ],
+   "how": [
+    "Una vinya a la dreta: costat, creua darrere, costat, toc. I una a l'esquerra.",
+    "Després tres passes endavant i toc, i tres enrere i toc. Comptem cinc, sis, set, vuit per començar."
+   ],
+   "calls": [
+    [
+     0,
+     "vinya a la dreta"
+    ],
+    [
+     4,
+     "vinya a l'esquerra"
+    ],
+    [
+     8,
+     "endavant"
+    ],
+    [
+     12,
+     "i enrere"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

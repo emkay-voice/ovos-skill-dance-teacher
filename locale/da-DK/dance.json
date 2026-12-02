@@ -1,0 +1,173 @@
+{
+ "say": {
+  "intro": "Lad os danse {name}.",
+  "ready": [
+   "Lad os danse den sammen.",
+   "Nu danser vi den sammen.",
+   "Så kører vi."
+  ],
+  "go": "Klar, og",
+  "on_your_own": [
+   "Nu på egen hånd!",
+   "Du har den, bliv ved!",
+   "Nu uden min tælling!"
+  ],
+  "well_done": [
+   "Flot danset!",
+   "Dejligt danset!",
+   "Godt gået!"
+  ],
+  "again": "Forfra.",
+  "stopped": "Okay, vi stopper dansen.",
+  "busy": "Vi danser allerede. Sig stop, hvis du vil slutte.",
+  "which": "Hvilken dans? {list}",
+  "unknown": "Jeg fangede ikke, hvilken dans. Spørg bare igen.",
+  "list": "Jeg kan lære dig {list}.",
+  "or": "eller",
+  "and": "og",
+  "mirror_on": "Som i et spejl: din venstre er til venstre.",
+  "mirror_off": "Ikke spejlvendt."
+ },
+ "dances": {
+  "waltz": {
+   "name": "vals",
+   "names": [
+    "vals",
+    "valsen",
+    "engelsk vals",
+    "langsom vals",
+    "boksen",
+    "box step"
+   ],
+   "how": [
+    "Boksen: frem med venstre fod, til siden med højre, og venstre samles til den.",
+    "Så tilbage med højre, til siden med venstre, og saml. En, to, tre; fire, fem, seks."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "cha-cha-cha",
+   "names": [
+    "cha-cha-cha",
+    "cha cha cha",
+    "cha-cha",
+    "cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "Et vippeskridt frem på to, tilbage på tre, og tre små skridt til siden: cha-cha-cha.",
+    "Så et vippeskridt tilbage, og cha-cha-cha den anden vej. Det tælles to, tre, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug",
+    "east coast swing"
+   ],
+   "how": [
+    "Et rock step tilbage med venstre fod, så et tripple step til venstre og et til højre.",
+    "Rock step, tripple step, tripple step. Hold det fjedrende!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "tripple step"
+    ],
+    [
+     4,
+     "tripple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "salsa på et",
+    "mambo"
+   ],
+   "how": [
+    "Frem med venstre på en, tilbage på højre på to, og samlet på tre. Fire er en pause.",
+    "Så tilbage med højre på fem, frem på venstre på seks, samlet på syv, og pause på otte."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "linedance",
+   "names": [
+    "linedance",
+    "line dance",
+    "linedancing",
+    "emkays linedance",
+    "countrydans"
+   ],
+   "how": [
+    "En vine til højre: side, bagom, side, tap. Og en til venstre.",
+    "Så tre skridt frem og et tap, og tre tilbage og et tap. Vi tæller ind med fem, seks, syv, otte."
+   ],
+   "calls": [
+    [
+     0,
+     "vine til højre"
+    ],
+    [
+     4,
+     "vine til venstre"
+    ],
+    [
+     8,
+     "frem"
+    ],
+    [
+     12,
+     "og tilbage"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}

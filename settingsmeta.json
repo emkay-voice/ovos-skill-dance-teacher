@@ -1,0 +1,16 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "Dancing",
+        "fields": [
+          {"name": "count_aloud", "type": "checkbox", "label": "Count aloud", "value": "true"},
+          {"name": "music", "type": "checkbox", "label": "Music from the jam band", "value": "true"},
+          {"name": "music_volume", "type": "number", "label": "Music volume (0-100)", "value": "40"},
+          {"name": "mirror", "type": "checkbox", "label": "Mirrored, like a teacher facing you (your left on the left)", "value": "true"},
+          {"name": "voice_ahead", "type": "number", "label": "Say each count this many seconds early (a slow voice)", "value": "0.15"}
+        ]
+      }
+    ]
+  }
+}

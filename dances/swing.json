@@ -1,0 +1,23 @@
+{
+ "_about": "The swing basic (East Coast swing, the six-count basic that lindy grows from), the leader's part: a rock step back, then a triple step to each side - 1, 2, 3-and-4, 5-and-6. The and's are swung.",
+ "title": "Swing – the six-count basic",
+ "style": "swing",
+ "tempo": 140,
+ "slow": 112,
+ "beats": 6,
+ "swing": true,
+ "arms": "swing",
+ "rounds": 4,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, -0.8], "count": "1"},
+  {"at": 1, "foot": "R", "to": [0.4, 0], "count": "2"},
+  {"at": 2, "foot": "L", "to": [-0.7, 0], "count": "3"},
+  {"at": 2.5, "foot": "R", "to": [-0.1, 0], "count": "&"},
+  {"at": 3, "foot": "L", "to": [-0.6, 0], "count": "4"},
+  {"at": 4, "foot": "R", "to": [0.5, 0], "count": "5"},
+  {"at": 4.5, "foot": "L", "to": [-0.1, 0], "count": "&"},
+  {"at": 5, "foot": "R", "to": [0.4, 0], "count": "6"}
+ ]
+}

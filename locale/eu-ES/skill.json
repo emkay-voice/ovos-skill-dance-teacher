@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Dantza irakaslea",
+  "description": "Ikasi etxean dantzatzen, ahotsarekin: erritmoan pizten diren oinatzak, dantzan ari den irudi bat eta Emkay dantzaren denborak zenbatzen, jam bandak musika jotzen duen bitartean. Hasteko, baltsa, txa-txa-txa, swinga, salsa eta lerroko dantza bat.",
+  "examples": [
+    "irakatsi baltsa",
+    "dantza dezagun txa-txa-txa",
+    "erakutsi salsa nola dantzatzen den",
+    "irakatsi lerroko dantza",
+    "zein dantza dakizkizu?",
+    "ispilua",
+    "oinak bakarrik",
+    "berriro"
+  ],
+  "tags": [
+    "dantza",
+    "musika",
+    "dibertigarria",
+    "ariketa"
+  ]
+}

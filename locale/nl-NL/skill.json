@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Dansleraar",
+  "description": "Thuis leren dansen, met je stem: voetstappen die oplichten op de tel, een dansend poppetje en Emkay die de tellen van de dans telt, terwijl de jamband de muziek speelt. Om te beginnen wals, cha-cha-cha, swing, salsa en een line dance.",
+  "examples": [
+    "leer me de wals",
+    "laten we de cha-cha-cha dansen",
+    "laat zien hoe je salsa danst",
+    "leer me de line dance",
+    "welke dansen ken je?",
+    "spiegel het",
+    "alleen de voeten",
+    "opnieuw"
+  ],
+  "tags": [
+    "dans",
+    "muziek",
+    "leuk",
+    "beweging"
+  ]
+}

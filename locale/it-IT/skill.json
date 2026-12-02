@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Maestro di ballo",
+  "description": "Imparare a ballare a casa, con la voce: impronte che si illuminano a tempo, una figura che balla ed Emkay che conta i tempi del ballo, mentre la jam band suona la musica. Per cominciare valzer, cha cha cha, swing, salsa e un line dance.",
+  "examples": [
+    "insegnami il valzer",
+    "balliamo il cha cha cha",
+    "fammi vedere come si balla la salsa",
+    "insegnami il line dance",
+    "quali balli conosci?",
+    "specchio",
+    "solo i piedi",
+    "ancora"
+  ],
+  "tags": [
+    "ballo",
+    "musica",
+    "divertimento",
+    "esercizio"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Dance Teacher",
+  "description": "Learn to dance at home, by voice: footprints that light up on the beat, a dancing figure and Emkay counting the dance's own counts, with the jam band playing the music. Waltz, cha-cha, swing, salsa and a line dance to start with.",
+  "examples": [
+    "teach me the waltz",
+    "let's dance the cha-cha",
+    "show me how to dance salsa",
+    "teach me the line dance",
+    "what dances do you know?",
+    "mirror it",
+    "just the feet",
+    "again"
+  ],
+  "tags": [
+    "dance",
+    "music",
+    "fun",
+    "exercise"
+  ]
+}

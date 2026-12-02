@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-dance-teacher"
-version = "0.0.1a1"
+version = "0.1.0a1"
 description = "Learn to dance at home, by voice: footprints that light up on the beat, a dancing figure, dance counts and the jam band playing along. Waltz, cha-cha, swing, line dance, lanciers and square dance with Emkay as the caller."
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -13,7 +13,7 @@ maintainers = [{name = "Andreas Lorensen"}]
 requires-python = ">=3.10"
 keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "dance", "dancing", "waltz", "line-dance", "square-dance", "lanciers", "music", "emkay"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: Apache Software License",
     "Intended Audience :: End Users/Desktop",
     "Programming Language :: Python :: 3",
@@ -23,9 +23,22 @@ dependencies = [
     "ovos-workshop>=0.0.15,<10.0.0",
 ]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [project.urls]
 Homepage = "https://github.com/emkay-voice/ovos-skill-dance-teacher"
 Issues = "https://github.com/emkay-voice/ovos-skill-dance-teacher/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
 
 [project.entry-points."opm.skill"]
 "ovos-skill-dance-teacher.emkay-voice" = "ovos_skill_dance_teacher:DanceTeacherSkill"
+
+[tool.setuptools]
+packages = ["ovos_skill_dance_teacher"]
+
+[tool.setuptools.package-dir]
+ovos_skill_dance_teacher = ""
+
+[tool.setuptools.package-data]
+ovos_skill_dance_teacher = ["locale/**/*", "dances/*.json", "docs/*.svg", "settingsmeta.json"]

@@ -1,0 +1,168 @@
+{
+ "say": {
+  "intro": "Imos bailar {name}.",
+  "ready": [
+   "Bailémolo xuntos.",
+   "Agora bailamos xuntos.",
+   "Imos alá!"
+  ],
+  "go": "Listos, e",
+  "on_your_own": [
+   "Agora ti só!",
+   "Xa o tes, segue así!",
+   "Agora sen que eu conte!"
+  ],
+  "well_done": [
+   "Moi ben bailado!",
+   "Que bonito!",
+   "Ben feito!"
+  ],
+  "again": "Outra vez desde o principio.",
+  "stopped": "Vale, deixamos de bailar.",
+  "busy": "Xa estamos bailando. Di para se queres rematar.",
+  "which": "Que baile? {list}",
+  "unknown": "Non entendín que baile. Pídemo outra vez.",
+  "list": "Podo ensinarche {list}.",
+  "or": "ou",
+  "and": "e",
+  "mirror_on": "Coma nun espello: a túa esquerda está á esquerda.",
+  "mirror_off": "Sen espello."
+ },
+ "dances": {
+  "waltz": {
+   "name": "a valsa",
+   "names": [
+    "valsa",
+    "vals",
+    "valsa lenta",
+    "paso básico"
+   ],
+   "how": [
+    "O paso básico: adiante co pé esquerdo, ao lado co dereito, e xunta o esquerdo.",
+    "Despois atrás co dereito, ao lado co esquerdo, e xunta. Un, dous, tres; catro, cinco, seis."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "o chachachá",
+   "names": [
+    "chachachá",
+    "chachacha",
+    "cha cha cha",
+    "cha-cha-cha",
+    "cha cha"
+   ],
+   "how": [
+    "Un balance adiante no dous, atrás no tres, e tres pasiños ao lado: cha-cha-chá.",
+    "Despois un balance atrás, e cha-cha-chá cara ao outro lado. Cóntase dous, tres, cha-cha-chá."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-chá"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-chá"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "o swing",
+   "names": [
+    "swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "Un rock step atrás co pé esquerdo, despois un triple step á esquerda e outro á dereita.",
+    "Rock step, triple step, triple step. Con rebote!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "a salsa",
+   "names": [
+    "salsa",
+    "salsa no un",
+    "mambo"
+   ],
+   "how": [
+    "Adiante co esquerdo no un, atrás sobre o dereito no dous, e xuntos no tres. No catro, pausa.",
+    "Despois atrás co dereito no cinco, adiante sobre o esquerdo no seis, xuntos no sete, e pausa no oito."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "o baile en liña",
+   "names": [
+    "baile en liña",
+    "line dance",
+    "country"
+   ],
+   "how": [
+    "Unha viña á dereita: lado, cruza detrás, lado, toque. E outra á esquerda.",
+    "Despois tres pasos adiante e toque, e tres atrás e toque. Contamos cinco, seis, sete, oito para comezar."
+   ],
+   "calls": [
+    [
+     0,
+     "viña á dereita"
+    ],
+    [
+     4,
+     "viña á esquerda"
+    ],
+    [
+     8,
+     "adiante"
+    ],
+    [
+     12,
+     "e atrás"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  }
+ }
+}
