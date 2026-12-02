@@ -492,6 +492,19 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "la contradanza",
+   "names": [
+    "contradanza",
+    "contra",
+    "contra dance"
+   ],
+   "how": [
+    "Cuatro parejas en dos filas largas, frente a tu pareja: tú eres la pareja uno, la más cercana a la pantalla. Canto cada figura justo antes de bailarla.",
+    "Filas adelante y atrás, do-si-do, swing, corros de cuatro y por el salón. Se canta en inglés, como la contra dance."
+   ],
+   "calls": []
   }
  }
 }

@@ -634,12 +634,16 @@ COUPLES = ("#ffcc33", "#ff5c9a", "#5ec8ff", "#8be07a")      # couple 1-4
 SET_SIDE = 2.0                                                # from the middle to a couple
 SET_MOVES = ("honour_partner", "honour_corner", "circle_left", "circle_right", "allemande_left", "dosido",
              "swing", "promenade", "heads_forward_back", "sides_forward_back", "heads_cross", "sides_cross",
-             "ladies_center", "wait")
+             "ladies_center", "wait", "lines_forward_back", "down_hall", "circle4_left", "circle4_right")
 
 
-def _home():
+def _home(formation="square"):
     """Where the eight dancers stand at home: [(x, y)] in the order couple 1
-    leader, couple 1 follower, couple 2 leader, ..."""
+    leader, couple 1 follower, couple 2 leader, ... A square (couple 1 at the
+    bottom), or longways (a contra dance: two lines facing each other,
+    leaders on the left, couple 1 at the bottom)."""
+    if formation == "longways":
+        return [(side, -1.8 + 1.2 * k) for k in range(4) for side in (-0.9, 0.9)]
     out = []
     for k in range(4):
         a = math.radians(90 * k)
@@ -658,7 +662,7 @@ def load_set(d):
         at += float(m["beats"])
     d["moves"], d["beats"] = moves, at
     d["steps"], d["start"], d["travel"] = [], {}, (0.0, 0.0)
-    pos = _home()
+    pos = _home(d.get("formation", "square"))
     starts = []
     for m in moves:
         starts.append(list(pos))
@@ -715,6 +719,15 @@ def _move_at(move, pos, i, t):
         n = math.hypot(lx, ly) or 1
         bow = 0.6 * math.sin(math.pi * e) * side
         return p[0] + (nx - p[0]) * e + bow * lx / n, p[1] + (ny - p[1]) * e + bow * ly / n
+    if move == "lines_forward_back":               # the two lines up to each other and back
+        k = 0.45 * math.sin(math.pi * e)
+        return p[0] * (1 - k), p[1]
+    if move == "down_hall":                        # all in a line of four down the hall and back
+        return p[0], p[1] + 0.9 * math.sin(math.pi * e)
+    if move in ("circle4_left", "circle4_right"):  # two couples in a ring of four, half round
+        group = [j for j in range(8) if j // 4 == i // 4]
+        mid = (sum(pos[j][0] for j in group) / 4, sum(pos[j][1] for j in group) / 4)
+        return _rot(p, mid, (-180 if move == "circle4_left" else 180) * e)
     if move == "ladies_center":                    # the followers in to the middle and back
         if i % 2 == 0:
             return p
@@ -725,8 +738,9 @@ def _move_at(move, pos, i, t):
 
 def set_state(dance, beat):
     """The set at `beat`: positions, the move and how far into it."""
+    home = _home(dance.get("formation", "square"))
     if beat < 0:
-        return {"pos": _home(), "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
+        return {"pos": home, "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
     rnd_beats = dance["beats"]
     b = beat % rnd_beats
     for k, m in enumerate(dance["moves"]):
@@ -735,7 +749,7 @@ def set_state(dance, beat):
             start = dance["_starts"][k]
             pos = [_move_at(m["move"], start, i, t) for i in range(8)]
             return {"pos": pos, "move": m, "t": t, "index": k, "beat_in": b - m["at"], "start": start}
-    return {"pos": _home(), "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
+    return {"pos": home, "move": None, "t": 0.0, "index": -1, "beat_in": 0.0}
 
 
 def set_body(dance, beat, mirror=True, part="leader", count_in=None):
@@ -750,12 +764,21 @@ def set_body(dance, beat, mirror=True, part="leader", count_in=None):
         x = -p[0] if flip else p[0]
         return cx + x * unit, cy - p[1] * unit
 
-    out = [f'<rect x="{cx - 2.9 * unit:.1f}" y="{cy - 2.9 * unit:.1f}" width="{5.8 * unit:.1f}" '
-           f'height="{5.8 * unit:.1f}" rx="18" stroke="{FLOOR}" stroke-width="4"/>']
+    longways = dance.get("formation") == "longways"
+    home = _home(dance.get("formation", "square"))
+    if longways:                                   # the hall: the two lines' places
+        out = [f'<rect x="{cx - 1.9 * unit:.1f}" y="{cy - 3.0 * unit:.1f}" width="{3.8 * unit:.1f}" '
+               f'height="{5.8 * unit:.1f}" rx="18" stroke="{FLOOR}" stroke-width="4"/>']
+    else:
+        out = [f'<rect x="{cx - 2.9 * unit:.1f}" y="{cy - 2.9 * unit:.1f}" width="{5.8 * unit:.1f}" '
+               f'height="{5.8 * unit:.1f}" rx="18" stroke="{FLOOR}" stroke-width="4"/>']
     # where each couple belongs, faint
     for k in range(4):
-        a, b = _home()[2 * k], _home()[2 * k + 1]
-        hx, hy = at(((a[0] + b[0]) / 2 * 1.32, (a[1] + b[1]) / 2 * 1.32))
+        a, b = home[2 * k], home[2 * k + 1]
+        if longways:
+            hx, hy = at((-1.55, a[1]))
+        else:
+            hx, hy = at(((a[0] + b[0]) / 2 * 1.32, (a[1] + b[1]) / 2 * 1.32))
         out.append(f'<text x="{hx:.1f}" y="{hy + 7:.1f}" fill="{GREY}" font-size="20" text-anchor="middle" '
                    f'{FONT}>{k + 1}</text>')
     m = st["move"]
@@ -771,7 +794,11 @@ def set_body(dance, beat, mirror=True, part="leader", count_in=None):
                 out.append(_arrow(at(st["pos"][i]), at(b), COUPLES[i // 2]))
             elif m["move"] not in ("honour_partner", "honour_corner", "wait"):
                 mid = _move_at(m["move"], st["start"], i, 0.5)
-                if math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.3:      # round and back: a ring
+                if m["move"] in ("heads_forward_back", "sides_forward_back", "lines_forward_back", "down_hall",
+                                 "ladies_center"):
+                    if math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.2:    # there and back: an arrow there
+                        out.append(_arrow(at(a), at(mid), COUPLES[i // 2]))
+                elif math.hypot(a[0] - mid[0], a[1] - mid[1]) > 0.3:      # round and back: a ring
                     px, py = at(((a[0] + mid[0]) / 2, (a[1] + mid[1]) / 2))
                     r = math.hypot(a[0] - mid[0], a[1] - mid[1]) / 2 * unit
                     out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.1f}" stroke="{COUPLES[i // 2]}" '

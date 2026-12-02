@@ -492,6 +492,19 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "la contradansa",
+   "names": [
+    "contradansa",
+    "contra",
+    "contra dance"
+   ],
+   "how": [
+    "Quatre parelles en dues files llargues, de cara a la parella: tu ets la parella u, la més a prop de la pantalla. Canto cada figura just abans de ballar-la.",
+    "Files endavant i enrere, do-si-do, swing, rotllanes de quatre i per la sala. Es canta en anglès, com la contra dance."
+   ],
+   "calls": []
   }
  }
 }

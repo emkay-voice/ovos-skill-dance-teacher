@@ -507,6 +507,20 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "contra dance",
+   "names": [
+    "contra",
+    "contra dance",
+    "contra dancing",
+    "longways dance"
+   ],
+   "how": [
+    "Four couples in two long lines, facing your partner across – you're couple one, nearest the screen. I call each figure just before you dance it.",
+    "Lines forward and back, do-si-do, swing, circles of four and down the hall. The calls are in English, as contra dance is called."
+   ],
+   "calls": []
   }
  }
 }

@@ -490,6 +490,19 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "kontradantza",
+   "names": [
+    "kontradantza",
+    "contra",
+    "contra dance"
+   ],
+   "how": [
+    "Lau bikote bi ilara luzetan, bikotekideari begira: zu zara lehen bikotea, pantailatik hurbilena. Irudi bakoitza dantzatu baino lehentxeago deitzen dut.",
+    "Ilarak aurrera eta atzera, do-si-do, swing, laukoen biribilak eta aretoan behera. Ingelesez deitzen da, contra dance-n bezala."
+   ],
+   "calls": []
   }
  }
 }

@@ -108,6 +108,7 @@ def test_a_name_finds_its_dance(texts):
     assert find_dance("teach me the viennese waltz", texts["en-US"]) == "viennese_waltz"   # not just the waltz
     assert find_dance("lær mig wienervals", texts["da-DK"]) == "viennese_waltz"
     assert find_dance("lær mig firevægs linedance", texts["da-DK"]) == "four_wall"
+    assert find_dance("lær mig kontradans", texts["da-DK"]) == "contra"
     assert find_dance("the weather", texts["en-US"]) is None
 
 
@@ -166,11 +167,12 @@ def test_a_set_dance_comes_home(did):
     from ovos_skill_dance_teacher.drawing import SET_MOVES, _home, _move_at, set_state
     d = DANCES[did]
     assert d["style"] in STYLES and d["moves"]
-    pos = _home()
+    home = _home(d.get("formation", "square"))
+    pos = list(home)
     for m in d["moves"]:
         assert m["move"] in SET_MOVES and m["beats"] % 2 == 0
         pos = [_move_at(m["move"], pos, i, 1.0) for i in range(8)]
-    for (x, y), (hx, hy) in zip(pos, _home()):
+    for (x, y), (hx, hy) in zip(pos, home):
         assert abs(x - hx) < 1e-6 and abs(y - hy) < 1e-6          # everyone home at the end
     for b in range(0, int(d["beats"]), 3):
         xml.dom.minidom.parseString(frame(did, b + 0.5))

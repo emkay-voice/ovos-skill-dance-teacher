@@ -490,6 +490,19 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "la contredanse",
+   "names": [
+    "contredanse",
+    "contra",
+    "contra dance"
+   ],
+   "how": [
+    "Quatre couples en deux longues lignes, face à ton partenaire – tu es le couple un, le plus près de l'écran. J'annonce chaque figure juste avant que vous la dansiez.",
+    "Lignes en avant et en arrière, do-si-do, swing, rondes à quatre et le long de la salle. Les annonces sont en anglais, comme en contra dance."
+   ],
+   "calls": []
   }
  }
 }

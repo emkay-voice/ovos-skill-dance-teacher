@@ -489,6 +489,19 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "la contraddanza",
+   "names": [
+    "contraddanza",
+    "contra",
+    "contra dance"
+   ],
+   "how": [
+    "Quattro coppie in due lunghe file, di fronte al partner: tu sei la coppia uno, la più vicina allo schermo. Chiamo ogni figura poco prima che la balliate.",
+    "File avanti e indietro, do-si-do, swing, cerchi da quattro e giù per la sala. Si chiama in inglese, come nella contra dance."
+   ],
+   "calls": []
   }
  }
 }
