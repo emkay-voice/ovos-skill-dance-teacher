@@ -282,6 +282,61 @@
      "txa-txa-txa"
     ]
    ]
+  },
+  "tango": {
+   "name": "tangoa",
+   "names": [
+    "tango",
+    "tangoa"
+   ],
+   "how": [
+    "Bi pauso motel, ezkerra eta eskuina, gero azkar aurrera ezkerrarekin, azkar albora eskuinarekin, eta ekarri poliki ezkerra harengana: motel, motel, azkar-azkar-motel.",
+    "Aurrera doa, beraz egin lekua. Pauso sendoak eta irristakorrak, saltorik gabe."
+   ],
+   "calls": [
+    [
+     0,
+     "motel"
+    ],
+    [
+     2,
+     "motel"
+    ],
+    [
+     4,
+     "azkar, azkar"
+    ],
+    [
+     6,
+     "motel"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "two-stepa",
+   "names": [
+    "two-step",
+    "two step",
+    "two-stepa"
+   ],
+   "how": [
+    "Azkar, azkar: aurrera ezkerrarekin eta ekarri eskuina ondora. Motel, motel: bi pauso aurrera.",
+    "Gelan zehar biraka doa: azkar, azkar, motel, motel."
+   ],
+   "calls": [
+    [
+     0,
+     "azkar, azkar"
+    ],
+    [
+     2,
+     "motel"
+    ],
+    [
+     4,
+     "motel"
+    ]
+   ]
   }
  }
 }

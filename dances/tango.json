@@ -1,0 +1,20 @@
+{
+ "_about": "The tango walk and close, the leader's part: two slow walks, left and right, then quick forward with the left, quick to the side with the right, and draw the left to it without weight - slow, slow, quick-quick-slow. It travels forward round after round, down the line of dance.",
+ "title": "Tango – walks and the tango close",
+ "style": "tango",
+ "tempo": 120,
+ "slow": 96,
+ "beats": 8,
+ "arms": "frame",
+ "rounds": 4,
+ "travel": [0, 3.0],
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 1.0], "count": "1"},
+  {"at": 2, "foot": "R", "to": [0.4, 2.0], "count": "3"},
+  {"at": 4, "foot": "L", "to": [-0.4, 3.0], "count": "5"},
+  {"at": 5, "foot": "R", "to": [0.5, 3.0], "count": "6"},
+  {"at": 6, "foot": "L", "to": [-0.4, 3.0], "count": "7", "weight": false}
+ ]
+}

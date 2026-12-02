@@ -289,6 +289,63 @@
      "cha-cha-cha"
     ]
    ]
+  },
+  "tango": {
+   "name": "the tango",
+   "names": [
+    "tango",
+    "the tango",
+    "tango walk"
+   ],
+   "how": [
+    "Two slow walks, left and right, then quick forward with the left, quick to the side with the right, and slowly draw the left to it – slow, slow, quick-quick-slow.",
+    "It travels forward, so make some room. Strong, smooth walks, no bouncing."
+   ],
+   "calls": [
+    [
+     0,
+     "slow"
+    ],
+    [
+     2,
+     "slow"
+    ],
+    [
+     4,
+     "quick, quick"
+    ],
+    [
+     6,
+     "slow"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "the two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step",
+    "the two-step"
+   ],
+   "how": [
+    "Quick, quick: forward with the left and bring the right up to it. Slow, slow: two walks forward.",
+    "It travels round the room – quick, quick, slow, slow."
+   ],
+   "calls": [
+    [
+     0,
+     "quick, quick"
+    ],
+    [
+     2,
+     "slow"
+    ],
+    [
+     4,
+     "slow"
+    ]
+   ]
   }
  }
 }

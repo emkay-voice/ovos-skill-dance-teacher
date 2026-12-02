@@ -284,6 +284,60 @@
      "cha-cha-chá"
     ]
    ]
+  },
+  "tango": {
+   "name": "el tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Dos pasos lentos, izquierdo y derecho, luego rápido adelante con el izquierdo, rápido al lado con el derecho, y arrastra despacio el izquierdo hacia él: lento, lento, rápido-rápido-lento.",
+    "Avanza, así que haz sitio. Pasos firmes y suaves, sin rebotar."
+   ],
+   "calls": [
+    [
+     0,
+     "lento"
+    ],
+    [
+     2,
+     "lento"
+    ],
+    [
+     4,
+     "rápido, rápido"
+    ],
+    [
+     6,
+     "lento"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "el two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "two step country"
+   ],
+   "how": [
+    "Rápido, rápido: adelante con el izquierdo y trae el derecho junto a él. Lento, lento: dos pasos adelante.",
+    "Avanza por la sala: rápido, rápido, lento, lento."
+   ],
+   "calls": [
+    [
+     0,
+     "rápido, rápido"
+    ],
+    [
+     2,
+     "lento"
+    ],
+    [
+     4,
+     "lento"
+    ]
+   ]
   }
  }
 }

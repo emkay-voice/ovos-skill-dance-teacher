@@ -283,6 +283,60 @@
      "cha-cha-cha"
     ]
    ]
+  },
+  "tango": {
+   "name": "le tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Deux marches lentes, gauche et droite, puis vite en avant du gauche, vite sur le côté du droit, et on ramène lentement le gauche – lent, lent, vite-vite-lent.",
+    "Il avance, alors fais de la place. Des pas fermes et glissés, sans rebond."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "vite, vite"
+    ],
+    [
+     6,
+     "lent"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "le two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "two-step country"
+   ],
+   "how": [
+    "Vite, vite : en avant du gauche et on ramène le droit. Lent, lent : deux pas en avant.",
+    "Il fait le tour de la pièce – vite, vite, lent, lent."
+   ],
+   "calls": [
+    [
+     0,
+     "vite, vite"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "lent"
+    ]
+   ]
   }
  }
 }

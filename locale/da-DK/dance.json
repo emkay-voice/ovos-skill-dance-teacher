@@ -291,6 +291,63 @@
      "cha-cha-cha"
     ]
    ]
+  },
+  "tango": {
+   "name": "tango",
+   "names": [
+    "tango",
+    "tangoen",
+    "tangogang"
+   ],
+   "how": [
+    "To langsomme gåskridt, venstre og højre, så hurtigt frem med venstre, hurtigt til siden med højre, og træk langsomt venstre ind til den – langsom, langsom, hurtig-hurtig-langsom.",
+    "Den bevæger sig fremad, så giv plads. Faste, glidende skridt, ingen fjedren."
+   ],
+   "calls": [
+    [
+     0,
+     "langsom"
+    ],
+    [
+     2,
+     "langsom"
+    ],
+    [
+     4,
+     "hurtig, hurtig"
+    ],
+    [
+     6,
+     "langsom"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step",
+    "tostep"
+   ],
+   "how": [
+    "Hurtig, hurtig: frem med venstre og før højre op til den. Langsom, langsom: to gåskridt frem.",
+    "Den bevæger sig rundt i rummet – hurtig, hurtig, langsom, langsom."
+   ],
+   "calls": [
+    [
+     0,
+     "hurtig, hurtig"
+    ],
+    [
+     2,
+     "langsom"
+    ],
+    [
+     4,
+     "langsom"
+    ]
+   ]
   }
  }
 }

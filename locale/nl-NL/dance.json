@@ -285,6 +285,60 @@
      "cha-cha-cha"
     ]
    ]
+  },
+  "tango": {
+   "name": "de tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Twee langzame passen, links en rechts, dan kort vooruit met links, kort opzij met rechts, en trek links langzaam bij – lang, lang, kort-kort-lang.",
+    "Hij gaat vooruit, dus maak wat ruimte. Stevige, glijdende passen, niet veren."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kort, kort"
+    ],
+    [
+     6,
+     "lang"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "de two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step"
+   ],
+   "how": [
+    "Kort, kort: vooruit met links en haal rechts bij. Lang, lang: twee passen vooruit.",
+    "Hij gaat rond door de kamer – kort, kort, lang, lang."
+   ],
+   "calls": [
+    [
+     0,
+     "kort, kort"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "lang"
+    ]
+   ]
   }
  }
 }

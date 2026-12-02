@@ -285,6 +285,60 @@
      "txa-txa-txa"
     ]
    ]
+  },
+  "tango": {
+   "name": "el tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Dues passes lentes, esquerra i dreta, després ràpid endavant amb l'esquerre, ràpid al costat amb el dret, i arrossega a poc a poc l'esquerre fins a ell: lent, lent, ràpid-ràpid-lent.",
+    "Avança, així que fes lloc. Passes fermes i lliscades, sense rebotar."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "ràpid, ràpid"
+    ],
+    [
+     6,
+     "lent"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "el two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "two step country"
+   ],
+   "how": [
+    "Ràpid, ràpid: endavant amb l'esquerre i porta el dret al costat. Lent, lent: dues passes endavant.",
+    "Va donant la volta a la sala: ràpid, ràpid, lent, lent."
+   ],
+   "calls": [
+    [
+     0,
+     "ràpid, ràpid"
+    ],
+    [
+     2,
+     "lent"
+    ],
+    [
+     4,
+     "lent"
+    ]
+   ]
   }
  }
 }

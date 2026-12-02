@@ -8,8 +8,8 @@ way dance teachers count, and has [ovos-skill-jamband](https://github.com/emkay-
 play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
-> **Status: alpha.** Nine basic steps to learn and dance with Emkay – waltz, cha-cha, rumba, swing, jive,
-> salsa, bachata, polka and a line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
+> **Status: alpha.** Eleven basic steps to learn and dance with Emkay – waltz, cha-cha, rumba, swing, jive,
+> salsa, bachata, polka, tango, the two-step and a line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
 > slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
 
@@ -85,10 +85,11 @@ routine here.
 ## The dances
 
 Now: the waltz box step, the cha-cha basic, the rumba box (slow, quick-quick), the swing six-count
-basic, the jive basic, the salsa basic on 1, the bachata basic, the polka step (in 2/4), and Emkay's
-line dance (a grapevine right and left, three steps forward and back – sixteen counts, our own,
-not one that belongs to a song). Dances that travel across the floor – tango, foxtrot, quickstep, the two-step – need the floor
-view to follow the dancer, and come next. Planned:
+basic, the jive basic, the salsa basic on 1, the bachata basic, the polka step (in 2/4), the tango walks and tango close (slow, slow,
+quick-quick-slow), the country two-step (quick, quick, slow, slow), and Emkay's line dance (a grapevine right and left, three steps forward and back – sixteen counts, our own,
+not one that belongs to a song). The tango and the two-step travel across the floor: their file says how far a round goes
+(`"travel": [0, 3.0]` – three foot lengths forward), and the floor follows the dancer, its boards
+going by. Foxtrot and quickstep can come the same way. Planned:
 
 1. **Basic steps, couples and alone:** waltz (box step), foxtrot, cha-cha, salsa, swing / lindy, tango,
    rumba, polka.

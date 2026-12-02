@@ -1,0 +1,19 @@
+{
+ "_about": "The country two-step, the leader's part: quick, quick, slow, slow - forward with the left and bring the right up to it, then two slow walks forward. It travels round the floor, round after round.",
+ "title": "Two-step – the basic",
+ "style": "country",
+ "tempo": 168,
+ "slow": 126,
+ "beats": 6,
+ "arms": "frame",
+ "rounds": 4,
+ "travel": [0, 2.7],
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 0.9], "count": "1"},
+  {"at": 1, "foot": "R", "to": [0.4, 0.9], "count": "2"},
+  {"at": 2, "foot": "L", "to": [-0.4, 1.8], "count": "3"},
+  {"at": 4, "foot": "R", "to": [0.4, 2.7], "count": "5"}
+ ]
+}

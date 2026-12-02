@@ -110,7 +110,7 @@ def test_the_control_panel(skill):
     assert {i["id"] for i in items} == set(DANCES) >= {"waltz", "chacha", "swing", "salsa", "line_dance", "polka"}
     waltz = [i for i in items if i["id"] == "waltz"][0]
     assert waltz["name"] == "The waltz" and waltz["picture"] == "waltz.svg" and waltz["slow"] < waltz["tempo"]
-    assert _ask(skill, "ovos.dance_teacher.lesson", {"id": "tango"})["error"] == "unknown dance"
+    assert _ask(skill, "ovos.dance_teacher.lesson", {"id": "hula"})["error"] == "unknown dance"
     skill._running = "salsa"
     assert _ask(skill, "ovos.dance_teacher.start", {"id": "waltz"})["error"] == "busy"
     assert _ask(skill, "ovos.dance_teacher.stop")["stopped"]

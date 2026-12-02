@@ -21,8 +21,11 @@ def test_every_dance_adds_up(did):
         assert 0 <= s["at"] < d["beats"] and s["foot"] in ("L", "R") and s["count"]
     # a round ends where the next can begin: the feet back about where they started
     end, _weight = _round_end(d)
+    tx, ty = d["travel"]                     # a dance that travels ends that much further on
+    slack = 1.0 if tx or ty else 0.6
     for foot in ("L", "R"):
-        assert abs(end[foot][0] - d["start"][foot][0]) <= 0.6 and abs(end[foot][1] - d["start"][foot][1]) <= 0.6, foot
+        assert abs(end[foot][0] - d["start"][foot][0] - tx) <= slack, foot
+        assert abs(end[foot][1] - d["start"][foot][1] - ty) <= slack, foot
     # the two feet never land on top of each other
     for rnd in range(2):
         for s in d["steps"]:
@@ -135,3 +138,14 @@ def test_the_follower_mirrors_the_leader():
             svg = frame(did, 1.3, part=part)
             xml.dom.minidom.parseString(svg)
             assert ("#ff5c9a" in svg) == ("follower" in d), (did, part)
+
+
+def test_a_dance_that_travels_moves_on_and_the_floor_follows():
+    d = DANCES["tango"]
+    assert state_at(d, 0.1)["feet"]["L"][:2] == (-0.4, 1.0)
+    assert state_at(d, 8.0 + 1e-6)["feet"]["L"][:2] == (-0.4, 4.0)            # round two: 3 foot lengths on
+    a, b = frame("tango", 0.5), frame("tango", 16.5)
+    assert 'clip-path="url(#floor12)"' in a
+    xml.dom.minidom.parseString(b)
+    f = DANCES["tango"]["follower"]
+    assert f["travel"] == (0, -3.0)                                          # the follower goes backwards

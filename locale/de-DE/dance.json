@@ -286,6 +286,60 @@
      "Cha-Cha-Cha"
     ]
    ]
+  },
+  "tango": {
+   "name": "Tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Zwei langsame Schritte, links und rechts, dann kurz vor mit links, kurz zur Seite mit rechts, und langsam den linken heranziehen – lang, lang, kurz-kurz-lang.",
+    "Er bewegt sich vorwärts, also mach etwas Platz. Feste, gleitende Schritte, nicht federn."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "kurz, kurz"
+    ],
+    [
+     6,
+     "lang"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "Two-Step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step"
+   ],
+   "how": [
+    "Kurz, kurz: vor mit links und den rechten heranholen. Lang, lang: zwei Schritte vor.",
+    "Er wandert durch den Raum – kurz, kurz, lang, lang."
+   ],
+   "calls": [
+    [
+     0,
+     "kurz, kurz"
+    ],
+    [
+     2,
+     "lang"
+    ],
+    [
+     4,
+     "lang"
+    ]
+   ]
   }
  }
 }

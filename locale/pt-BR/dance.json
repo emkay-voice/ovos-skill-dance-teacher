@@ -284,6 +284,60 @@
      "chá-chá-chá"
     ]
    ]
+  },
+  "tango": {
+   "name": "o tango",
+   "names": [
+    "tango"
+   ],
+   "how": [
+    "Dois passos lentos, esquerdo e direito, depois rápido para a frente com o esquerdo, rápido para o lado com o direito, e arraste devagar o esquerdo até ele – devagar, devagar, rápido-rápido-devagar.",
+    "Ele avança, então abra espaço. Passos firmes e deslizados, sem pular."
+   ],
+   "calls": [
+    [
+     0,
+     "devagar"
+    ],
+    [
+     2,
+     "devagar"
+    ],
+    [
+     4,
+     "rápido, rápido"
+    ],
+    [
+     6,
+     "devagar"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "o two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "two step country"
+   ],
+   "how": [
+    "Rápido, rápido: para a frente com o esquerdo e traga o direito junto. Devagar, devagar: dois passos para a frente.",
+    "Ele roda pela sala – rápido, rápido, devagar, devagar."
+   ],
+   "calls": [
+    [
+     0,
+     "rápido, rápido"
+    ],
+    [
+     2,
+     "devagar"
+    ],
+    [
+     4,
+     "devagar"
+    ]
+   ]
   }
  }
 }
