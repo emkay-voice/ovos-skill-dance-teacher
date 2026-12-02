@@ -182,6 +182,108 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "a rumba",
+   "names": [
+    "rumba",
+    "caixa de rumba"
+   ],
+   "how": [
+    "A caixa da rumba: devagar, rápido-rápido. Para a frente com o esquerdo no devagar, depois para o lado e junte nos rápidos.",
+    "Depois para trás com o direito no devagar, para o lado e junte. Os quadris seguem os pés."
+   ],
+   "calls": [
+    [
+     0,
+     "devagar"
+    ],
+    [
+     2,
+     "rápido, rápido"
+    ],
+    [
+     4,
+     "devagar"
+    ],
+    [
+     6,
+     "rápido, rápido"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "a bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Lado, junta, lado e um toque com um pouco de quadril – para a esquerda no um, dois, três, quatro.",
+    "Depois o mesmo para a direita no cinco, seis, sete, oito. Joelhos macios!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "toque"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "toque"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "a polca",
+   "names": [
+    "polca",
+    "polka"
+   ],
+   "how": [
+    "Lado, junta, lado para a esquerda: um-e-dois. Depois o mesmo para a direita.",
+    "Leve nos pés – quando fica rápido, um pulinho antes de cada um vem sozinho."
+   ],
+   "calls": [
+    [
+     0,
+     "1 e 2"
+    ],
+    [
+     2,
+     "1 e 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "o jive",
+   "names": [
+    "jive"
+   ],
+   "how": [
+    "Um rock step para trás com o esquerdo, depois um chassé para a esquerda e um para a direita: rock step, chá-chá-chá, chá-chá-chá.",
+    "Como o swing, mas mais rápido e com mais balanço – fique na ponta dos pés."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "chá-chá-chá"
+    ],
+    [
+     4,
+     "chá-chá-chá"
+    ]
+   ]
   }
  }
 }

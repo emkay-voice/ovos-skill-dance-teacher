@@ -184,6 +184,108 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "Rumba",
+   "names": [
+    "rumba",
+    "rumba box",
+    "rumba grundschritt"
+   ],
+   "how": [
+    "Die Rumba-Box: lang, kurz-kurz. Vor mit links auf lang, dann zur Seite und schließen auf kurz-kurz.",
+    "Dann zurück mit rechts auf lang, zur Seite und schließen. Die Hüften folgen den Füßen."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "kurz, kurz"
+    ],
+    [
+     4,
+     "lang"
+    ],
+    [
+     6,
+     "kurz, kurz"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "Bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Seite, schließen, Seite und ein Tipp mit etwas Hüfte – nach links auf eins, zwei, drei, vier.",
+    "Dann dasselbe nach rechts auf fünf, sechs, sieben, acht. Weiche Knie!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tipp"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tipp"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "Polka",
+   "names": [
+    "polka"
+   ],
+   "how": [
+    "Seite, schließen, Seite nach links: eins-und-zwei. Dann dasselbe nach rechts.",
+    "Leicht auf den Füßen – wenn es schnell wird, kommt vor jeder Eins von allein ein kleiner Hüpfer."
+   ],
+   "calls": [
+    [
+     0,
+     "1 und 2"
+    ],
+    [
+     2,
+     "1 und 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "Jive",
+   "names": [
+    "jive"
+   ],
+   "how": [
+    "Ein Rock Step zurück mit links, dann ein Chassé nach links und eins nach rechts: Rock Step, Cha-Cha-Cha, Cha-Cha-Cha.",
+    "Wie der Swing, nur schneller und federnder – bleib auf den Fußballen."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "Cha-Cha-Cha"
+    ],
+    [
+     4,
+     "Cha-Cha-Cha"
+    ]
+   ]
   }
  }
 }

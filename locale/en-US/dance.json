@@ -184,6 +184,111 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "the rumba",
+   "names": [
+    "rumba",
+    "rumba box",
+    "the rumba box"
+   ],
+   "how": [
+    "The rumba box: slow, quick-quick. Forward with your left on the slow, then side and close on the quicks.",
+    "Then back with your right on the slow, side and close. Let your hips follow the feet."
+   ],
+   "calls": [
+    [
+     0,
+     "slow"
+    ],
+    [
+     2,
+     "quick, quick"
+    ],
+    [
+     4,
+     "slow"
+    ],
+    [
+     6,
+     "quick, quick"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata",
+    "the bachata"
+   ],
+   "how": [
+    "Side, close, side, and a tap with a little hip – to the left on one, two, three, four.",
+    "Then the same to the right on five, six, seven, eight. Soft knees!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tap"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tap"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "the polka",
+   "names": [
+    "polka",
+    "the polka"
+   ],
+   "how": [
+    "Side, close, side to the left: one-and-two. Then the same to the right.",
+    "Light on your feet – when it goes fast, a little hop comes before each one by itself."
+   ],
+   "calls": [
+    [
+     0,
+     "1 and 2"
+    ],
+    [
+     2,
+     "1 and 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "the jive",
+   "names": [
+    "jive",
+    "the jive"
+   ],
+   "how": [
+    "A rock step back with your left, then a chassé to the left and one to the right: rock step, cha-cha-cha, cha-cha-cha.",
+    "Like the swing basic, but faster and bouncier – stay on the balls of your feet."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
   }
  }
 }

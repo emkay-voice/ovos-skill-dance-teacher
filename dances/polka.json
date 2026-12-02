@@ -1,0 +1,21 @@
+{
+ "_about": "The polka step, side to side, the leader's part: side, close, side to the left - one-and-two - and the same to the right. In 2/4; the little hop before each one comes by itself once it goes fast.",
+ "title": "Polka – the basic",
+ "style": "polka",
+ "meter": 2,
+ "tempo": 120,
+ "slow": 92,
+ "beats": 4,
+ "arms": "frame",
+ "rounds": 6,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-1.0, 0], "count": "1"},
+  {"at": 0.5, "foot": "R", "to": [-0.6, 0], "count": "&"},
+  {"at": 1, "foot": "L", "to": [-1.4, 0], "count": "2"},
+  {"at": 2, "foot": "R", "to": [0.0, 0], "count": "1"},
+  {"at": 2.5, "foot": "L", "to": [-0.4, 0], "count": "&"},
+  {"at": 3, "foot": "R", "to": [0.4, 0], "count": "2"}
+ ]
+}

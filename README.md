@@ -8,8 +8,8 @@ way dance teachers count, and has [ovos-skill-jamband](https://github.com/emkay-
 play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
-> **Status: alpha.** Five basic steps to learn and dance with Emkay – waltz, cha-cha, swing, salsa and a
-> line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
+> **Status: alpha.** Nine basic steps to learn and dance with Emkay – waltz, cha-cha, rumba, swing, jive,
+> salsa, bachata, polka and a line dance of our own – with footprints, the figure, the counts and the band, in lessons that start
 > slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
 > here and in ovos-skill-jamband.
 
@@ -84,9 +84,11 @@ routine here.
 
 ## The dances
 
-Now: the waltz box step, the cha-cha basic, the swing six-count basic, the salsa basic on 1, and
-Emkay's line dance (a grapevine right and left, three steps forward and back – sixteen counts, our own,
-not one that belongs to a song). Planned:
+Now: the waltz box step, the cha-cha basic, the rumba box (slow, quick-quick), the swing six-count
+basic, the jive basic, the salsa basic on 1, the bachata basic, the polka step (in 2/4), and Emkay's
+line dance (a grapevine right and left, three steps forward and back – sixteen counts, our own,
+not one that belongs to a song). Dances that travel across the floor – tango, foxtrot, quickstep, the two-step – need the floor
+view to follow the dancer, and come next. Planned:
 
 1. **Basic steps, couples and alone:** waltz (box step), foxtrot, cha-cha, salsa, swing / lindy, tango,
    rumba, polka.

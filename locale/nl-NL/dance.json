@@ -184,6 +184,107 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "de rumba",
+   "names": [
+    "rumba",
+    "rumba box"
+   ],
+   "how": [
+    "De rumba box: lang, kort-kort. Vooruit met links op lang, dan opzij en sluiten op kort-kort.",
+    "Dan achteruit met rechts op lang, opzij en sluiten. Laat je heupen de voeten volgen."
+   ],
+   "calls": [
+    [
+     0,
+     "lang"
+    ],
+    [
+     2,
+     "kort, kort"
+    ],
+    [
+     4,
+     "lang"
+    ],
+    [
+     6,
+     "kort, kort"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Opzij, sluiten, opzij en een tik met wat heup – naar links op een, twee, drie, vier.",
+    "Dan hetzelfde naar rechts op vijf, zes, zeven, acht. Zachte knieën!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tik"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tik"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "de polka",
+   "names": [
+    "polka"
+   ],
+   "how": [
+    "Opzij, sluiten, opzij naar links: een-en-twee. Dan hetzelfde naar rechts.",
+    "Licht op je voeten – als het snel gaat, komt er vanzelf een huppeltje voor elke een."
+   ],
+   "calls": [
+    [
+     0,
+     "1 en 2"
+    ],
+    [
+     2,
+     "1 en 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "de jive",
+   "names": [
+    "jive"
+   ],
+   "how": [
+    "Een rock step achteruit met links, dan een chassé naar links en een naar rechts: rock step, cha-cha-cha, cha-cha-cha.",
+    "Zoals swing, maar sneller en veriger – blijf op de bal van je voet."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
   }
  }
 }

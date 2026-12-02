@@ -180,6 +180,108 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "rumba",
+   "names": [
+    "rumba",
+    "rumba kaxa"
+   ],
+   "how": [
+    "Rumbaren kaxa: motel, azkar-azkar. Aurrera ezkerrarekin motelean, gero albora eta elkartu azkarretan.",
+    "Gero atzera eskuinarekin motelean, albora eta elkartu. Aldakek oinei jarrai diezaietela."
+   ],
+   "calls": [
+    [
+     0,
+     "motel"
+    ],
+    [
+     2,
+     "azkar, azkar"
+    ],
+    [
+     4,
+     "motel"
+    ],
+    [
+     6,
+     "azkar, azkar"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Albo, elkartu, albo eta ukitu bat aldaka pixka batekin – ezkerrera batean, bian, hiruan, lauan.",
+    "Gero gauza bera eskuinera bostean, seian, zazpian, zortzian. Belaun leunak!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "ukitu"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "ukitu"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "polka",
+   "names": [
+    "polka"
+   ],
+   "how": [
+    "Albo, elkartu, albo ezkerrera: bat-eta-bi. Gero gauza bera eskuinera.",
+    "Oinetan arin – azkar doanean, salto txiki bat dator berez bat bakoitzaren aurretik."
+   ],
+   "calls": [
+    [
+     0,
+     "1 eta 2"
+    ],
+    [
+     2,
+     "1 eta 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "jivea",
+   "names": [
+    "jive",
+    "jivea"
+   ],
+   "how": [
+    "Rock step bat atzera ezkerrarekin, gero chassé bat ezkerrera eta beste bat eskuinera: rock step, txa-txa-txa, txa-txa-txa.",
+    "Swinga bezala, baina azkarrago eta saltokariago – egon oin-puntetan."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "txa-txa-txa"
+    ],
+    [
+     4,
+     "txa-txa-txa"
+    ]
+   ]
   }
  }
 }

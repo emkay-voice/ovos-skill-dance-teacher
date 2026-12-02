@@ -1,0 +1,22 @@
+{
+ "_about": "The bachata basic, side to side, the leader's part: side, close, side and a tap (with a little hip) to the left on 1-2-3-4, then the same to the right on 5-6-7-8.",
+ "title": "Bachata – the basic",
+ "style": "rumba",
+ "tempo": 128,
+ "slow": 104,
+ "beats": 8,
+ "arms": "frame",
+ "rounds": 4,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-1.2, 0], "count": "1"},
+  {"at": 1, "foot": "R", "to": [-0.8, 0], "count": "2"},
+  {"at": 2, "foot": "L", "to": [-1.6, 0], "count": "3"},
+  {"at": 3, "foot": "R", "to": [-0.9, 0], "count": "4", "weight": false},
+  {"at": 4, "foot": "R", "to": [-0.1, 0], "count": "5"},
+  {"at": 5, "foot": "L", "to": [-0.5, 0], "count": "6"},
+  {"at": 6, "foot": "R", "to": [0.4, 0], "count": "7"},
+  {"at": 7, "foot": "L", "to": [-0.3, 0], "count": "8", "weight": false}
+ ]
+}

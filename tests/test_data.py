@@ -94,6 +94,9 @@ def test_a_name_finds_its_dance(texts):
     assert find_dance("lær mig linedance", texts["da-DK"]) == "line_dance"
     assert find_dance("lad os danse cha-cha-cha", texts["da-DK"]) == "chacha"
     assert find_dance("bring mir Walzer bei", texts["de-DE"]) == "waltz"
+    assert find_dance("teach me the jive", texts["en-US"]) == "jive"
+    assert find_dance("lad os danse rumba", texts["da-DK"]) == "rumba"
+    assert find_dance("une polka", texts["fr-FR"]) == "polka"
     assert find_dance("the weather", texts["en-US"]) is None
 
 

@@ -187,6 +187,110 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "rumba",
+   "names": [
+    "rumba",
+    "rumbaboksen",
+    "rumba boks"
+   ],
+   "how": [
+    "Rumbaboksen: langsom, hurtig-hurtig. Frem med venstre på den langsomme, så til siden og saml på de hurtige.",
+    "Så tilbage med højre på den langsomme, til siden og saml. Lad hofterne følge fødderne."
+   ],
+   "calls": [
+    [
+     0,
+     "langsom"
+    ],
+    [
+     2,
+     "hurtig, hurtig"
+    ],
+    [
+     4,
+     "langsom"
+    ],
+    [
+     6,
+     "hurtig, hurtig"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Side, saml, side, og et tap med lidt hofte – til venstre på en, to, tre, fire.",
+    "Så det samme til højre på fem, seks, syv, otte. Bløde knæ!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tap"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tap"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "polka",
+   "names": [
+    "polka",
+    "polkaen"
+   ],
+   "how": [
+    "Side, saml, side til venstre: en-og-to. Så det samme til højre.",
+    "Let på fødderne – når det går hurtigt, kommer der et lille hop før hver ener af sig selv."
+   ],
+   "calls": [
+    [
+     0,
+     "1 og 2"
+    ],
+    [
+     2,
+     "1 og 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "jive",
+   "names": [
+    "jive",
+    "jiven"
+   ],
+   "how": [
+    "Et rock step tilbage med venstre, så en chassé til venstre og en til højre: rock step, cha-cha-cha, cha-cha-cha.",
+    "Som swing, bare hurtigere og mere fjedrende – bliv på forfoden."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
   }
  }
 }

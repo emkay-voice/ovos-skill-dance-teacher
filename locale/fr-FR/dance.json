@@ -182,6 +182,107 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "la rumba",
+   "names": [
+    "rumba",
+    "boîte de rumba"
+   ],
+   "how": [
+    "La boîte de rumba : lent, vite-vite. En avant du gauche sur le lent, puis côté et on ramène sur les vites.",
+    "Puis en arrière du droit sur le lent, côté et on ramène. Les hanches suivent les pieds."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "vite, vite"
+    ],
+    [
+     4,
+     "lent"
+    ],
+    [
+     6,
+     "vite, vite"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "la bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Côté, ramène, côté et une touche avec un peu de hanche – vers la gauche sur un, deux, trois, quatre.",
+    "Puis pareil vers la droite sur cinq, six, sept, huit. Genoux souples !"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "touche"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "touche"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "la polka",
+   "names": [
+    "polka"
+   ],
+   "how": [
+    "Côté, ramène, côté vers la gauche : un-et-deux. Puis pareil vers la droite.",
+    "Léger sur les pieds – quand ça va vite, un petit sautillé vient tout seul avant chaque un."
+   ],
+   "calls": [
+    [
+     0,
+     "1 et 2"
+    ],
+    [
+     2,
+     "1 et 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "le jive",
+   "names": [
+    "jive"
+   ],
+   "how": [
+    "Un rock step en arrière du gauche, puis un chassé à gauche et un à droite : rock step, cha-cha-cha, cha-cha-cha.",
+    "Comme le swing, mais plus vite et plus rebondi – reste sur l'avant du pied."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
   }
  }
 }

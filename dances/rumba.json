@@ -1,0 +1,20 @@
+{
+ "_about": "The rumba box, the leader's part: slow, quick-quick - forward with the left on the slow, side and close on the quicks; then back with the right, side and close.",
+ "title": "Rumba – the box",
+ "style": "rumba",
+ "tempo": 104,
+ "slow": 88,
+ "beats": 8,
+ "arms": "frame",
+ "rounds": 4,
+ "start": {"L": [-0.4, 0], "R": [0.4, 0]},
+ "weight": "R",
+ "steps": [
+  {"at": 0, "foot": "L", "to": [-0.4, 1.0], "count": "1"},
+  {"at": 2, "foot": "R", "to": [1.2, 1.0], "count": "3"},
+  {"at": 3, "foot": "L", "to": [0.4, 1.0], "count": "4"},
+  {"at": 4, "foot": "R", "to": [1.2, 0], "count": "5"},
+  {"at": 6, "foot": "L", "to": [-0.4, 0], "count": "7"},
+  {"at": 7, "foot": "R", "to": [0.4, 0], "count": "8"}
+ ]
+}

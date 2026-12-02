@@ -106,7 +106,8 @@ def _ask(skill, msg_type, data=None):
 def test_the_control_panel(skill):
     skill.initialize()
     items = _ask(skill, "ovos.dance_teacher.dances")["items"]
-    assert {i["id"] for i in items} == {"waltz", "chacha", "swing", "salsa", "line_dance"}
+    from ovos_skill_dance_teacher.drawing import DANCES
+    assert {i["id"] for i in items} == set(DANCES) >= {"waltz", "chacha", "swing", "salsa", "line_dance", "polka"}
     waltz = [i for i in items if i["id"] == "waltz"][0]
     assert waltz["name"] == "The waltz" and waltz["picture"] == "waltz.svg" and waltz["slow"] < waltz["tempo"]
     assert _ask(skill, "ovos.dance_teacher.lesson", {"id": "tango"})["error"] == "unknown dance"

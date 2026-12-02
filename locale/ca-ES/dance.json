@@ -183,6 +183,108 @@
     ]
    ],
    "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "la rumba",
+   "names": [
+    "rumba",
+    "caixa de rumba"
+   ],
+   "how": [
+    "La caixa de rumba: lent, ràpid-ràpid. Endavant amb l'esquerre al lent, després al costat i ajunta als ràpids.",
+    "Després enrere amb el dret al lent, al costat i ajunta. Que els malucs segueixin els peus."
+   ],
+   "calls": [
+    [
+     0,
+     "lent"
+    ],
+    [
+     2,
+     "ràpid, ràpid"
+    ],
+    [
+     4,
+     "lent"
+    ],
+    [
+     6,
+     "ràpid, ràpid"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "la bachata",
+   "names": [
+    "bachata"
+   ],
+   "how": [
+    "Costat, ajunta, costat i un toc amb una mica de maluc – a l'esquerra a l'u, dos, tres, quatre.",
+    "Després el mateix a la dreta al cinc, sis, set, vuit. Genolls suaus!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "toc"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "toc"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "la polca",
+   "names": [
+    "polca",
+    "polka"
+   ],
+   "how": [
+    "Costat, ajunta, costat a l'esquerra: u-i-dos. Després el mateix a la dreta.",
+    "Lleuger de peus – quan va ràpid, un saltet abans de cada u surt sol."
+   ],
+   "calls": [
+    [
+     0,
+     "1 i 2"
+    ],
+    [
+     2,
+     "1 i 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "el jive",
+   "names": [
+    "jive"
+   ],
+   "how": [
+    "Un rock step enrere amb l'esquerre, després un chassé a l'esquerra i un a la dreta: rock step, txa-txa-txa, txa-txa-txa.",
+    "Com el swing, però més ràpid i amb més rebot – queda't a la punta dels peus."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "txa-txa-txa"
+    ],
+    [
+     4,
+     "txa-txa-txa"
+    ]
+   ]
   }
  }
 }
