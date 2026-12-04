@@ -224,5 +224,4 @@ python tools/draw.py            # docs/steps.svg
 
 ## License
 
-Apache-2.0, like the rest of emkay-voice. Made for [Emkay](https://emkay.ai) by emkay-voice; maintained
-by Andreas Lorensen.
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.
