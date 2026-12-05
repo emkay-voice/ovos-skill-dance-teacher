@@ -1,0 +1,575 @@
+{
+ "say": {
+  "intro": "Nu dansar vi {name}.",
+  "ready": [
+   "Nu dansar vi den tillsammans.",
+   "Nu dansar vi den ihop.",
+   "Då kör vi."
+  ],
+  "go": "Redo, och",
+  "on_your_own": [
+   "Nu på egen hand!",
+   "Du kan den, fortsätt!",
+   "Nu utan att jag räknar!"
+  ],
+  "well_done": [
+   "Bra dansat!",
+   "Härlig dans!",
+   "Snyggt gjort!"
+  ],
+  "again": "Från början.",
+  "stopped": "Okej, vi slutar dansa.",
+  "busy": "Vi dansar redan. Säg stopp för att sluta.",
+  "which": "Vilken dans? {list}",
+  "unknown": "Jag uppfattade inte vilken dans. Fråga bara igen.",
+  "list": "Jag kan lära dig {list}.",
+  "or": "eller",
+  "and": "och",
+  "mirror_on": "Som i en spegel: din vänstra är till vänster.",
+  "mirror_off": "Inte spegelvänt.",
+  "watch": "Titta först: långsamt, utan musik.",
+  "count_slow": "Nu långsamt, och jag räknar.",
+  "with_band": "Nu med bandet, fortfarande långsamt.",
+  "faster": [
+   "Lite snabbare.",
+   "Och lite snabbare.",
+   "Snabbare nu."
+  ],
+  "full_tempo": "Och nu i dansens riktiga tempo!",
+  "slower": "Lite långsammare.",
+  "paused": "Paus. Säg fortsätt när du är redo.",
+  "continue": [
+   "Vi fortsätter.",
+   "Och vidare."
+  ],
+  "follower_how": "Följaren gör samma sak med den andra foten, åt andra hållet: där föraren går fram med vänster går följaren bakåt med höger.",
+  "part_leader": "Förarens del.",
+  "part_follower": "Följarens del, i rosa.",
+  "part_both": "Båda delarna: föraren i gult, följaren i rosa.",
+  "walk_through": "Först en genomgång, långsamt, utan musik – jag ropar ut den."
+ },
+ "dances": {
+  "waltz": {
+   "name": "valsen",
+   "names": [
+    "vals",
+    "box step",
+    "långsam vals",
+    "engelsk vals"
+   ],
+   "how": [
+    "Box step: fram med vänster fot, åt sidan med höger, och för ihop vänster med den.",
+    "Sedan bakåt med höger, åt sidan med vänster, och för ihop. Ett, två, tre; fyra, fem, sex."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "cha-cha",
+   "names": [
+    "cha-cha",
+    "cha cha",
+    "cha-cha-cha",
+    "cha cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "En rock framåt på två, tillbaka på tre, och tre små steg åt sidan: cha-cha-cha.",
+    "Sedan en rock bakåt, och cha-cha-cha åt andra hållet. Det räknas två, tre, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swing",
+   "names": [
+    "swing",
+    "east coast swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "Ett rock step bakåt med vänster fot, sedan ett triple step åt vänster och ett åt höger.",
+    "Rock step, triple step, triple step. Håll det studsigt!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "salsa on one",
+    "mambo"
+   ],
+   "how": [
+    "Fram med vänster på ett, tillbaka på höger på två, och ihop på tre. Fyra är en paus.",
+    "Sedan bakåt med höger på fem, fram på vänster på sex, ihop på sju, och paus på åtta."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "linedansen",
+   "names": [
+    "linedans",
+    "linedance",
+    "emkays linedans",
+    "countrydans"
+   ],
+   "how": [
+    "En grapevine åt höger: sida, bakom, sida, tap. Och en åt vänster.",
+    "Sedan tre steg fram och en tap, och tre bakåt och en tap. Vi räknar in med fem, sex, sju, åtta."
+   ],
+   "calls": [
+    [
+     0,
+     "vine till höger"
+    ],
+    [
+     4,
+     "vine till vänster"
+    ],
+    [
+     8,
+     "fram"
+    ],
+    [
+     12,
+     "och tillbaka"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "rumban",
+   "names": [
+    "rumba",
+    "rumba box",
+    "rumbaboxen"
+   ],
+   "how": [
+    "Rumbaboxen: långsamt, snabb-snabb. Fram med vänster på det långsamma, sedan åt sidan och ihop på de snabba.",
+    "Sedan bakåt med höger på det långsamma, åt sidan och ihop. Låt höfterna följa fötterna."
+   ],
+   "calls": [
+    [
+     0,
+     "långsamt"
+    ],
+    [
+     2,
+     "snabb, snabb"
+    ],
+    [
+     4,
+     "långsamt"
+    ],
+    [
+     6,
+     "snabb, snabb"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata",
+    "bachatan"
+   ],
+   "how": [
+    "Sida, ihop, sida, och en tap med en liten höft – åt vänster på ett, två, tre, fyra.",
+    "Sedan samma sak åt höger på fem, sex, sju, åtta. Mjuka knän!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tap"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tap"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "polkan",
+   "names": [
+    "polka",
+    "polkan"
+   ],
+   "how": [
+    "Sida, ihop, sida åt vänster: ett-och-två. Sedan samma sak åt höger.",
+    "Lätt på fötterna – när det går fort kommer ett litet hopp före varje av sig självt."
+   ],
+   "calls": [
+    [
+     0,
+     "1 och 2"
+    ],
+    [
+     2,
+     "1 och 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "jiven",
+   "names": [
+    "jive",
+    "jiven"
+   ],
+   "how": [
+    "Ett rock step bakåt med vänster, sedan en chassé åt vänster och en åt höger: rock step, cha-cha-cha, cha-cha-cha.",
+    "Som swingens grundsteg, men snabbare och studsigare – stanna på trampdynorna."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "tango": {
+   "name": "tangon",
+   "names": [
+    "tango",
+    "tangon",
+    "tangosteg"
+   ],
+   "how": [
+    "Två långsamma steg, vänster och höger, sedan snabbt fram med vänster, snabbt åt sidan med höger, och för långsamt vänster till den – långsamt, långsamt, snabb-snabb-långsamt.",
+    "Den rör sig framåt, så gör lite plats. Starka, mjuka steg, inget studsande."
+   ],
+   "calls": [
+    [
+     0,
+     "långsamt"
+    ],
+    [
+     2,
+     "långsamt"
+    ],
+    [
+     4,
+     "snabb, snabb"
+    ],
+    [
+     6,
+     "långsamt"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step",
+    "tvåsteg"
+   ],
+   "how": [
+    "Snabb, snabb: fram med vänster och för höger till den. Långsamt, långsamt: två steg fram.",
+    "Den rör sig runt rummet – snabb, snabb, långsamt, långsamt."
+   ],
+   "calls": [
+    [
+     0,
+     "snabb, snabb"
+    ],
+    [
+     2,
+     "långsamt"
+    ],
+    [
+     4,
+     "långsamt"
+    ]
+   ]
+  },
+  "foxtrot": {
+   "name": "foxtroten",
+   "names": [
+    "foxtrot",
+    "foxtroten",
+    "social foxtrot"
+   ],
+   "how": [
+    "Långsamt, långsamt, snabb, snabb: två steg fram, vänster och höger, sedan åt sidan med vänster och för höger till den.",
+    "Mjukt och glidande – den rör sig vidare runt rummet."
+   ],
+   "calls": [
+    [
+     0,
+     "långsamt"
+    ],
+    [
+     2,
+     "långsamt"
+    ],
+    [
+     4,
+     "snabb, snabb"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "quickstepen",
+   "names": [
+    "quickstep",
+    "quickstepen"
+   ],
+   "how": [
+    "Långsamt, långsamt, snabb-snabb-långsamt: två steg och en chassé åt vänster, sedan samma sak med start på höger, åt höger.",
+    "Lätt och snabbt, på trampdynorna."
+   ],
+   "calls": [
+    [
+     0,
+     "långsamt"
+    ],
+    [
+     2,
+     "långsamt"
+    ],
+    [
+     4,
+     "snabb, snabb, långsamt"
+    ],
+    [
+     8,
+     "långsamt"
+    ],
+    [
+     10,
+     "långsamt"
+    ],
+    [
+     12,
+     "snabb, snabb, långsamt"
+    ]
+   ]
+  },
+  "square_dance": {
+   "name": "square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "en square dance",
+    "squaredans"
+   ],
+   "how": [
+    "Fyra par i en kvadrat – ni är par ett, med ryggen mot skärmen. Jag är callern: jag ropar varje figur precis innan ni dansar den.",
+    "Buga, ring, allemande, do-si-do, swing och promenad – skärmen visar vart alla går."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "lanciers",
+   "names": [
+    "lanciers",
+    "lanciern",
+    "les lanciers",
+    "lancers",
+    "kadrilj"
+   ],
+   "how": [
+    "Lanciers är den gamla salongskadriljen, för fyra par i en kvadrat – ni är par ett.",
+    "Först bugningar, sedan huvudparen och sidoparen fram och tillbaka och över, damerna in och ut, och en ring. Jag ropar ut den.",
+    "Alla fem turerna, en efter en – eller säg vilken: \"lär mig lanciers, första turen\"."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Buga för din partner",
+    "honour_corner": "Buga för ditt hörn",
+    "heads_forward_back": "Huvudparen fram och tillbaka",
+    "heads_cross": "Huvudparen byter plats",
+    "sides_forward_back": "Sidoparen fram och tillbaka",
+    "sides_cross": "Sidoparen byter plats",
+    "again": "Och tillbaka till era platser",
+    "ladies_center": "Damerna till mitten och tillbaka",
+    "circle_left": "Alla i ring åt vänster",
+    "circle_right": "Och ring tillbaka åt höger",
+    "heads_turn_opposite": "Huvudparen fram och snurra den mittemot",
+    "sides_turn_opposite": "Sidoparen fram och snurra den mittemot",
+    "all_forward_back": "Alla fram och tillbaka",
+    "ladies_star": "Damerna, händerna i kors i mitten, och hem",
+    "gents_star": "Herrarna, händerna i kors i mitten, och hem",
+    "heads_visit_right": "Huvudparen besöker paret till höger",
+    "heads_visit_left": "Och paret till vänster",
+    "sides_visit_right": "Sidoparen besöker paret till höger",
+    "sides_visit_left": "Och paret till vänster",
+    "grand_chain": "Stora kedjan, hela vägen runt",
+    "swing": "Snurra din partner",
+    "promenade": "Marschera runt rummet",
+    "allemande_left": "Snurra ditt hörn",
+    "tour1": "Första turen – Les Tiroirs",
+    "tour2": "Andra turen – Les Lignes",
+    "tour3": "Tredje turen – Les Moulinets",
+    "tour4": "Fjärde turen – Les Visites",
+    "tour5": "Femte turen – Les Lanciers"
+   },
+   "tours": [
+    "första",
+    "andra",
+    "tredje",
+    "fjärde",
+    "femte"
+   ]
+  },
+  "viennese_waltz": {
+   "name": "wienervalsen",
+   "names": [
+    "wienervals",
+    "wiener vals",
+    "wienervalsen",
+    "snurrvals"
+   ],
+   "how": [
+    "Vi börjar med den vridande boxen: valsens box step, med en kvarts vridning åt höger för varje box, runt och runt.",
+    "Titta på den lilla kompassen: den gula stapeln är där skärmen är nu."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "fyrväggs-linedansen",
+   "names": [
+    "fyrväggs",
+    "fyra väggar",
+    "fyrväggs linedans",
+    "fyrväggs-linedans",
+    "emkays fyrväggs"
+   ],
+   "how": [
+    "En grapevine åt höger och vänster, ett steg fram och bakåt med taps, sedan fyra steg på stället medan du vänder en kvarts varv åt höger.",
+    "Så varje runda står du mot en ny vägg. Vi räknar in med fem, sex, sju, åtta."
+   ],
+   "calls": [
+    [
+     0,
+     "vine till höger"
+    ],
+    [
+     4,
+     "vine till vänster"
+    ],
+    [
+     8,
+     "fram, tillbaka"
+    ],
+    [
+     12,
+     "och vänd"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "kontradans",
+   "names": [
+    "kontra",
+    "kontradans",
+    "contra dance",
+    "longwaysdans"
+   ],
+   "how": [
+    "Fyra par i två långa rader, mitt emot din partner – ni är par ett, närmast skärmen. Jag ropar varje figur precis innan ni dansar den.",
+    "Raderna fram och tillbaka, do-si-do, swing, ringar om fyra och ner genom raden. Ropen är på engelska, som kontradans ropas."
+   ],
+   "calls": []
+  },
+  "viennese_turns": {
+   "name": "wienervalsens vridningar",
+   "names": [
+    "wienervalsens vridningar",
+    "wienervridningar",
+    "naturliga vridningar",
+    "den naturliga vridningen"
+   ],
+   "how": [
+    "Den naturliga vridningen: fram med höger, vridande, åt sidan med vänster, ihop; sedan bakåt med vänster, vridande, åt sidan med höger, ihop.",
+    "Ett helt varv åt höger varannan takt – kompassen går hela vägen runt. Lär dig den vridande boxen först."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  }
+ }
+}

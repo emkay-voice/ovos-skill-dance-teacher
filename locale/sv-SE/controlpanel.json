@@ -1,0 +1,23 @@
+{
+ "dance.title": "Danslärare",
+ "dance.intro": "Lär dig dansa hemma: fotspår som lyser upp i takt, en dansande figur, Emkay som räknar och jambandet som spelar. Säg till exempel »lär mig vals« för en lektion som börjar långsamt, eller »nu dansar vi cha-cha« – och »långsammare«, »igen«, »paus«, »spegelvänd« eller »bara fötterna« medan den pågår.",
+ "dance.dances": "Danser",
+ "dance.meta": "{tempo} slag i minuten · lär dig den i {slow}",
+ "dance.lesson": "Lektion på enheten",
+ "dance.dance": "Dansa på enheten",
+ "dance.started": "Den startar på enheten.",
+ "dance.music": "Musik från jambandet",
+ "dance.music.hint": "Spelad av ovos-skill-jamband i dansens stil; utan den räknar Emkay själv.",
+ "dance.music_volume": "Musikens volym",
+ "dance.count": "Räkna högt",
+ "dance.mirror": "Spegelvänt, som en lärare som står vänd mot dig",
+ "dance.mirror.hint": "Din vänstra fot till vänster på skärmen.",
+ "dance.voice_ahead": "Säg varje tal lite tidigare (sekunder)",
+ "dance.voice_ahead.hint": "För en röst som tar en stund på sig att börja tala.",
+ "dance.settings": "Inställningar",
+ "dance.part": "Vilken del",
+ "dance.part.hint": "I pardanser: förarens steg, följarens, eller båda sida vid sida.",
+ "dance.part.leader": "Förarens",
+ "dance.part.follower": "Följarens",
+ "dance.part.both": "Båda"
+}

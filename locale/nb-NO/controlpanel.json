@@ -1,0 +1,23 @@
+{
+ "dance.title": "Dansetrener",
+ "dance.intro": "Lær å danse hjemme: fotspor som lyser opp i takt, en dansende figur, Emkay som teller og jambandet som spiller. Si for eksempel «lær meg vals» for en time som begynner sakte, eller «la oss danse cha-cha» – og «langsommere», «igjen», «pause», «speilvend» eller «bare føttene» underveis.",
+ "dance.dances": "Danser",
+ "dance.meta": "{tempo} slag i minuttet · lær den i {slow}",
+ "dance.lesson": "Time på enheten",
+ "dance.dance": "Dans på enheten",
+ "dance.started": "Den starter på enheten.",
+ "dance.music": "Musikk fra jambandet",
+ "dance.music.hint": "Spilt av ovos-skill-jamband i dansens stil; uten den teller Emkay selv.",
+ "dance.music_volume": "Musikkens lydstyrke",
+ "dance.count": "Tell høyt",
+ "dance.mirror": "Speilvendt, som en lærer som står vendt mot deg",
+ "dance.mirror.hint": "Din venstre fot til venstre på skjermen.",
+ "dance.voice_ahead": "Si hvert tall litt tidligere (sekunder)",
+ "dance.voice_ahead.hint": "For en stemme som bruker et øyeblikk på å begynne å snakke.",
+ "dance.settings": "Innstillinger",
+ "dance.part": "Hvilken del",
+ "dance.part.hint": "I pardanser: førerens trinn, følgerens, eller begge side om side.",
+ "dance.part.leader": "Førerens",
+ "dance.part.follower": "Følgerens",
+ "dance.part.both": "Begge"
+}
