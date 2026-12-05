@@ -1,0 +1,575 @@
+{
+ "say": {
+  "intro": "La oss danse {name}.",
+  "ready": [
+   "La oss danse den sammen.",
+   "Nå danser vi den sammen.",
+   "Da kjører vi."
+  ],
+  "go": "Klar, og",
+  "on_your_own": [
+   "Nå på egen hånd!",
+   "Du kan den, fortsett!",
+   "Nå uten at jeg teller!"
+  ],
+  "well_done": [
+   "Godt danset!",
+   "Nydelig dans!",
+   "Fint gjort!"
+  ],
+  "again": "Fra starten.",
+  "stopped": "Ok, vi slutter å danse.",
+  "busy": "Vi danser allerede. Si stopp for å avslutte.",
+  "which": "Hvilken dans? {list}",
+  "unknown": "Jeg fikk ikke med meg hvilken dans. Bare spør igjen.",
+  "list": "Jeg kan lære deg {list}.",
+  "or": "eller",
+  "and": "og",
+  "mirror_on": "Som i et speil: din venstre er til venstre.",
+  "mirror_off": "Ikke speilvendt.",
+  "watch": "Se først: sakte, uten musikk.",
+  "count_slow": "Nå sakte, og jeg teller.",
+  "with_band": "Nå med bandet, fortsatt sakte.",
+  "faster": [
+   "Litt raskere.",
+   "Og litt raskere.",
+   "Raskere nå."
+  ],
+  "full_tempo": "Og nå i dansens ekte tempo!",
+  "slower": "Litt langsommere.",
+  "paused": "Pause. Si fortsett når du er klar.",
+  "continue": [
+   "La oss fortsette.",
+   "Og videre."
+  ],
+  "follower_how": "Følgeren gjør det samme med den andre foten, den andre veien: der føreren går fram med venstre, går følgeren bakover med høyre.",
+  "part_leader": "Førerens del.",
+  "part_follower": "Følgerens del, i rosa.",
+  "part_both": "Begge delene: føreren i gult, følgeren i rosa.",
+  "walk_through": "Først en gjennomgang, sakte, uten musikk – jeg roper den ut."
+ },
+ "dances": {
+  "waltz": {
+   "name": "valsen",
+   "names": [
+    "vals",
+    "box step",
+    "langsom vals",
+    "engelsk vals"
+   ],
+   "how": [
+    "Box step: fram med venstre fot, til siden med høyre, og før venstre inntil.",
+    "Så bakover med høyre, til siden med venstre, og før inntil. En, to, tre; fire, fem, seks."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "chacha": {
+   "name": "cha-cha",
+   "names": [
+    "cha-cha",
+    "cha cha",
+    "cha-cha-cha",
+    "cha cha cha",
+    "chachacha"
+   ],
+   "how": [
+    "En rock framover på to, tilbake på tre, og tre små steg til siden: cha-cha-cha.",
+    "Så en rock bakover, og cha-cha-cha den andre veien. Det telles to, tre, cha-cha-cha."
+   ],
+   "calls": [
+    [
+     1,
+     "2, 3"
+    ],
+    [
+     3,
+     "cha-cha-cha"
+    ],
+    [
+     5,
+     "2, 3"
+    ],
+    [
+     7,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "swing": {
+   "name": "swing",
+   "names": [
+    "swing",
+    "east coast swing",
+    "lindy",
+    "lindy hop",
+    "jitterbug"
+   ],
+   "how": [
+    "Et rock step bakover med venstre fot, så et triple step til venstre og ett til høyre.",
+    "Rock step, triple step, triple step. Hold det sprettent!"
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "triple step"
+    ],
+    [
+     4,
+     "triple step"
+    ]
+   ]
+  },
+  "salsa": {
+   "name": "salsa",
+   "names": [
+    "salsa",
+    "salsa on one",
+    "mambo"
+   ],
+   "how": [
+    "Fram med venstre på en, tilbake på høyre på to, og sammen på tre. Fire er en pause.",
+    "Så bakover med høyre på fem, fram på venstre på seks, sammen på sju, og pause på åtte."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ]
+   ]
+  },
+  "line_dance": {
+   "name": "linedansen",
+   "names": [
+    "linedans",
+    "line dance",
+    "emkays linedans",
+    "countrydans"
+   ],
+   "how": [
+    "En grapevine til høyre: side, bak, side, tap. Og en til venstre.",
+    "Så tre steg fram og en tap, og tre bakover og en tap. Vi teller inn med fem, seks, sju, åtte."
+   ],
+   "calls": [
+    [
+     0,
+     "vine til høyre"
+    ],
+    [
+     4,
+     "vine til venstre"
+    ],
+    [
+     8,
+     "fram"
+    ],
+    [
+     12,
+     "og tilbake"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  },
+  "rumba": {
+   "name": "rumbaen",
+   "names": [
+    "rumba",
+    "rumba box",
+    "rumbaboksen"
+   ],
+   "how": [
+    "Rumbaboksen: sakte, rask-rask. Fram med venstre på det sakte, så til siden og sammen på de raske.",
+    "Så bakover med høyre på det sakte, til siden og sammen. La hoftene følge føttene."
+   ],
+   "calls": [
+    [
+     0,
+     "sakte"
+    ],
+    [
+     2,
+     "rask, rask"
+    ],
+    [
+     4,
+     "sakte"
+    ],
+    [
+     6,
+     "rask, rask"
+    ]
+   ]
+  },
+  "bachata": {
+   "name": "bachata",
+   "names": [
+    "bachata",
+    "bachataen"
+   ],
+   "how": [
+    "Side, sammen, side, og en tap med en liten hofte – til venstre på en, to, tre, fire.",
+    "Så det samme til høyre på fem, seks, sju, åtte. Myke knær!"
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "tap"
+    ],
+    [
+     4,
+     "5, 6, 7"
+    ],
+    [
+     7,
+     "tap"
+    ]
+   ]
+  },
+  "polka": {
+   "name": "polkaen",
+   "names": [
+    "polka",
+    "polkaen"
+   ],
+   "how": [
+    "Side, sammen, side til venstre: en-og-to. Så det samme til høyre.",
+    "Lett på foten – når det går fort, kommer et lite hopp før hver av seg selv."
+   ],
+   "calls": [
+    [
+     0,
+     "1 og 2"
+    ],
+    [
+     2,
+     "1 og 2"
+    ]
+   ]
+  },
+  "jive": {
+   "name": "jiven",
+   "names": [
+    "jive",
+    "jiven"
+   ],
+   "how": [
+    "Et rock step bakover med venstre, så en chassé til venstre og en til høyre: rock step, cha-cha-cha, cha-cha-cha.",
+    "Som grunntrinnet i swing, men raskere og mer sprettent – hold deg på tærne."
+   ],
+   "calls": [
+    [
+     0,
+     "rock step"
+    ],
+    [
+     2,
+     "cha-cha-cha"
+    ],
+    [
+     4,
+     "cha-cha-cha"
+    ]
+   ]
+  },
+  "tango": {
+   "name": "tangoen",
+   "names": [
+    "tango",
+    "tangoen",
+    "tangotrinn"
+   ],
+   "how": [
+    "To sakte steg, venstre og høyre, så raskt fram med venstre, raskt til siden med høyre, og trekk venstre sakte inntil – sakte, sakte, rask-rask-sakte.",
+    "Den beveger seg framover, så lag litt plass. Sterke, myke steg, ingen spretting."
+   ],
+   "calls": [
+    [
+     0,
+     "sakte"
+    ],
+    [
+     2,
+     "sakte"
+    ],
+    [
+     4,
+     "rask, rask"
+    ],
+    [
+     6,
+     "sakte"
+    ]
+   ]
+  },
+  "two_step": {
+   "name": "two-step",
+   "names": [
+    "two-step",
+    "two step",
+    "country two-step",
+    "totrinn"
+   ],
+   "how": [
+    "Rask, rask: fram med venstre og før høyre inntil. Sakte, sakte: to steg fram.",
+    "Den beveger seg rundt rommet – rask, rask, sakte, sakte."
+   ],
+   "calls": [
+    [
+     0,
+     "rask, rask"
+    ],
+    [
+     2,
+     "sakte"
+    ],
+    [
+     4,
+     "sakte"
+    ]
+   ]
+  },
+  "foxtrot": {
+   "name": "foxtroten",
+   "names": [
+    "foxtrot",
+    "foxtroten",
+    "social foxtrot"
+   ],
+   "how": [
+    "Sakte, sakte, rask, rask: to steg fram, venstre og høyre, så til siden med venstre og før høyre inntil.",
+    "Mykt og glidende – den beveger seg videre rundt rommet."
+   ],
+   "calls": [
+    [
+     0,
+     "sakte"
+    ],
+    [
+     2,
+     "sakte"
+    ],
+    [
+     4,
+     "rask, rask"
+    ]
+   ]
+  },
+  "quickstep": {
+   "name": "quickstepen",
+   "names": [
+    "quickstep",
+    "quickstepen"
+   ],
+   "how": [
+    "Sakte, sakte, rask-rask-sakte: to steg og en chassé til venstre, så det samme med start på høyre, til høyre.",
+    "Lett og raskt, på tærne."
+   ],
+   "calls": [
+    [
+     0,
+     "sakte"
+    ],
+    [
+     2,
+     "sakte"
+    ],
+    [
+     4,
+     "rask, rask, sakte"
+    ],
+    [
+     8,
+     "sakte"
+    ],
+    [
+     10,
+     "sakte"
+    ],
+    [
+     12,
+     "rask, rask, sakte"
+    ]
+   ]
+  },
+  "square_dance": {
+   "name": "square dance",
+   "names": [
+    "square dance",
+    "squaredance",
+    "en square dance",
+    "squaredans"
+   ],
+   "how": [
+    "Fire par i en firkant – dere er par én, med ryggen mot skjermen. Jeg er calleren: jeg roper hver figur rett før dere danser den.",
+    "Buk, ring, allemande, do-si-do, swing og promenade – skjermen viser hvor alle går."
+   ],
+   "calls": []
+  },
+  "lanciers": {
+   "name": "lanciers",
+   "names": [
+    "lanciers",
+    "lancieren",
+    "les lanciers",
+    "lancers",
+    "kadrilje"
+   ],
+   "how": [
+    "Lanciers er den gamle selskapskadriljen, for fire par i en firkant – dere er par én.",
+    "Først hilsener, så hovedparene og sideparene fram og tilbake og over, damene inn og ut, og en ring. Jeg roper den ut.",
+    "Alle fem turene, den ene etter den andre – eller si hvilken: \"lær meg lanciers, første tur\"."
+   ],
+   "calls": [],
+   "moves": {
+    "honour_partner": "Hils på partneren din",
+    "honour_corner": "Hils på hjørnet ditt",
+    "heads_forward_back": "Hovedparene fram og tilbake",
+    "heads_cross": "Hovedparene bytter plass",
+    "sides_forward_back": "Sideparene fram og tilbake",
+    "sides_cross": "Sideparene bytter plass",
+    "again": "Og tilbake til plassene deres",
+    "ladies_center": "Damene til midten og tilbake",
+    "circle_left": "Alle i ring til venstre",
+    "circle_right": "Og ring tilbake til høyre",
+    "heads_turn_opposite": "Hovedparene fram og sving den motsatte",
+    "sides_turn_opposite": "Sideparene fram og sving den motsatte",
+    "all_forward_back": "Alle fram og tilbake",
+    "ladies_star": "Damene, hendene i kors i midten, og hjem",
+    "gents_star": "Herrene, hendene i kors i midten, og hjem",
+    "heads_visit_right": "Hovedparene besøker paret til høyre",
+    "heads_visit_left": "Og paret til venstre",
+    "sides_visit_right": "Sideparene besøker paret til høyre",
+    "sides_visit_left": "Og paret til venstre",
+    "grand_chain": "Store kjede, hele veien rundt",
+    "swing": "Sving partneren din",
+    "promenade": "Marsjer rundt rommet",
+    "allemande_left": "Sving hjørnet ditt",
+    "tour1": "Første tur – Les Tiroirs",
+    "tour2": "Andre tur – Les Lignes",
+    "tour3": "Tredje tur – Les Moulinets",
+    "tour4": "Fjerde tur – Les Visites",
+    "tour5": "Femte tur – Les Lanciers"
+   },
+   "tours": [
+    "første",
+    "andre",
+    "tredje",
+    "fjerde",
+    "femte"
+   ]
+  },
+  "viennese_waltz": {
+   "name": "wienervalsen",
+   "names": [
+    "wienervals",
+    "wiener vals",
+    "wienervalsen",
+    "snurrevals"
+   ],
+   "how": [
+    "Vi begynner med den roterende boksen: valsens box step, en kvart omdreining til høyre for hver boks, rundt og rundt.",
+    "Se på det lille kompasset: den gule streken er der skjermen er nå."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  },
+  "four_wall": {
+   "name": "firevegglinedansen",
+   "names": [
+    "firevegg",
+    "fire vegger",
+    "firevegg linedans",
+    "firevegglinedans",
+    "emkays firevegg"
+   ],
+   "how": [
+    "En grapevine til høyre og venstre, et steg fram og tilbake med taps, så fire steg på stedet mens du snur en kvart omdreining til høyre.",
+    "Så hver runde står du mot en ny vegg. Vi teller inn med fem, seks, sju, åtte."
+   ],
+   "calls": [
+    [
+     0,
+     "vine til høyre"
+    ],
+    [
+     4,
+     "vine til venstre"
+    ],
+    [
+     8,
+     "fram, tilbake"
+    ],
+    [
+     12,
+     "og snu"
+    ]
+   ],
+   "count_in": "5, 6, 7, 8"
+  },
+  "contra": {
+   "name": "kontradans",
+   "names": [
+    "kontra",
+    "kontradans",
+    "contra dance",
+    "longwaysdans"
+   ],
+   "how": [
+    "Fire par i to lange rekker, vendt mot partneren – dere er par én, nærmest skjermen. Jeg roper hver figur rett før dere danser den.",
+    "Rekkene fram og tilbake, do-si-do, swing, ringer på fire og ned gjennom rekken. Ropene er på engelsk, slik kontradans ropes."
+   ],
+   "calls": []
+  },
+  "viennese_turns": {
+   "name": "wienervalsens omdreininger",
+   "names": [
+    "wienervalsens omdreininger",
+    "wieneromdreininger",
+    "naturlige omdreininger",
+    "den naturlige omdreiningen"
+   ],
+   "how": [
+    "Den naturlige omdreiningen: fram med høyre, roterende, til siden med venstre, sammen; så bakover med venstre, roterende, til siden med høyre, sammen.",
+    "En hel omdreining til høyre annenhver takt – kompasset går hele veien rundt. Lær den roterende boksen først."
+   ],
+   "calls": [
+    [
+     0,
+     "1, 2, 3"
+    ],
+    [
+     3,
+     "4, 5, 6"
+    ]
+   ]
+  }
+ }
+}

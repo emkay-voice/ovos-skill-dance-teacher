@@ -1,0 +1,22 @@
+{
+  "skill_id": "ovos-skill-dance-teacher.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-dance-teacher",
+  "package_name": "ovos-skill-dance-teacher",
+  "pip_spec": "ovos-skill-dance-teacher",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Danslärare",
+  "description": "Lär dig dansa hemma, med fotspår som lyser upp i takt, en dansande figur och Emkay som räknar – vals, cha-cha, swing, salsa, linedans, tango och fler, med jambandet som spelar.",
+  "examples": [
+    "Lär mig vals",
+    "Nu dansar vi cha-cha",
+    "Vilka danser kan du?"
+  ],
+  "tags": [
+    "dance",
+    "music",
+    "fun",
+    "exercise"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-dance-teacher/main/icon.png"
+}
