@@ -8,12 +8,12 @@ way dance teachers count, and has [ovos-skill-jamband](https://github.com/emkay-
 play the music, in the right style and tempo, on
 [ovos-phal-plugin-midi](https://github.com/emkay-voice/ovos-phal-plugin-midi).
 
-> **Status: alpha.** Sixteen dances to learn and dance with Emkay – waltz, Viennese waltz (the turning box and
+> Sixteen dances to learn and dance with Emkay – waltz, Viennese waltz (the turning box and
 > the natural turns), foxtrot,
 > quickstep, tango, cha-cha, rumba, swing, jive, salsa, bachata, polka, the two-step and two line dances
 > of our own – and three
 > dances in a set, square dance, the lanciers and contra dance, with Emkay as the caller – with footprints, the figure, the counts and the band, in lessons that start
-> slow and get faster, the leader's and the follower's part. The lanciers and square dance are next; the work is tracked in the issues
+> slow and get faster, the leader's and the follower's part. What comes next is tracked in the issues
 > here and in ovos-skill-jamband.
 
 ```
@@ -161,7 +161,7 @@ started and that the feet never land on each other.
   least two bars and `steady` (not turned down while Emkay counts); the dance starts on the band's
   `top_start`, counted in `beats_per_bar`; `ovos.jamband.background.tempo` makes it faster in a
   lesson, and the next part starts on the bar the new tempo begins on. Needs ovos-skill-jamband
-  0.3.0a10.
+  0.3.0 or newer.
 
 ## The control panel's page
 
@@ -180,7 +180,7 @@ For the control panel (each answered with `.response`): `ovos.dance_teacher.danc
 
 ## What the jam band needs
 
-Done in ovos-skill-jamband 0.3.0a10: time signatures (3/4, 2/4) with `beats_per_bar` in the beat
+Done in ovos-skill-jamband 0.3.0: time signatures (3/4, 2/4) with `beats_per_bar` in the beat
 grid, the new styles, and tempo changes while it plays. As it was planned:
 
 The jam band played in 4/4, and the coach asks for its background music
