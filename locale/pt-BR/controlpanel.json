@@ -19,5 +19,7 @@
  "dance.part.hint": "Nas danças de par: os passos de quem conduz, de quem é conduzido, ou os dois lado a lado.",
  "dance.part.leader": "Quem conduz",
  "dance.part.follower": "Quem é conduzido",
- "dance.part.both": "As duas"
+ "dance.part.both": "As duas",
+ "dance-teacher.answer_seconds": "Tempo para pensar (segundos)",
+ "dance-teacher.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil."
 }

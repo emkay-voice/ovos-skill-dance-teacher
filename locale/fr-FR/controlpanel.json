@@ -19,5 +19,7 @@
  "dance.part.hint": "Dans les danses de couple : les pas du guide, du suiveur, ou les deux côte à côte.",
  "dance.part.leader": "Le guide",
  "dance.part.follower": "Le suiveur",
- "dance.part.both": "Les deux"
+ "dance.part.both": "Les deux",
+ "dance-teacher.answer_seconds": "Temps de réflexion (secondes)",
+ "dance-teacher.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
 }

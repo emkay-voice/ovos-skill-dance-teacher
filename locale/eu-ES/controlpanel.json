@@ -19,5 +19,7 @@
  "dance.part.hint": "Bikote dantzetan: gidariaren pausoak, jarraitzailearenak, edo biak elkarren ondoan.",
  "dance.part.leader": "Gidariarena",
  "dance.part.follower": "Jarraitzailearena",
- "dance.part.both": "Biak"
+ "dance.part.both": "Biak",
+ "dance-teacher.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "dance-teacher.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
 }

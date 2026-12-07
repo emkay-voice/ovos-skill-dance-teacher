@@ -19,5 +19,7 @@
  "dance.part.hint": "Bei Paartänzen: die Schritte des Führenden, der Folgenden oder beide nebeneinander.",
  "dance.part.leader": "Führende",
  "dance.part.follower": "Folgende",
- "dance.part.both": "Beide"
+ "dance.part.both": "Beide",
+ "dance-teacher.answer_seconds": "Bedenkzeit (Sekunden)",
+ "dance-teacher.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
 }

@@ -19,5 +19,7 @@
  "dance.part.hint": "Bij paardansen: de passen van de leider, van de volger, of beide naast elkaar.",
  "dance.part.leader": "De leider",
  "dance.part.follower": "De volger",
- "dance.part.both": "Beide"
+ "dance.part.both": "Beide",
+ "dance-teacher.answer_seconds": "Bedenktijd (seconden)",
+ "dance-teacher.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering."
 }

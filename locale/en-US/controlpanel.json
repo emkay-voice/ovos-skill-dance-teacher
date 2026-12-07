@@ -19,5 +19,7 @@
  "dance.part.hint": "In couple dances: the leader's steps, the follower's, or both side by side.",
  "dance.part.leader": "The leader's",
  "dance.part.follower": "The follower's",
- "dance.part.both": "Both"
+ "dance.part.both": "Both",
+ "dance-teacher.answer_seconds": "Time to think (seconds)",
+ "dance-teacher.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder."
 }

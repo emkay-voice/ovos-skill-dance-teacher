@@ -28,6 +28,7 @@ import threading
 import time
 
 from ovos_bus_client.message import Message
+from ovos_patient_listening import PatientListening
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
@@ -65,7 +66,8 @@ class _Band:
         self.begin, self.tempo, self.end = skill._band_begin, skill._band_tempo, skill._band_end
 
 
-class DanceTeacherSkill(ConversationalSkill):
+class DanceTeacherSkill(PatientListening, ConversationalSkill):
+    answer_seconds = 30            # quiet seconds before a reminder (ovos-patient-listening)
 
     @classproperty
     def runtime_requirements(self):
@@ -300,7 +302,7 @@ class DanceTeacherSkill(ConversationalSkill):
         if dance_id is None:
             names = join_list(self._names(texts, DANCES), texts["say"]["or"])
             self.speak(texts["say"]["which"].format(list=names), wait=True)
-            answer = self.get_response()
+            answer = self.ask_patiently(reminders=1)   # heard without the wake word (not during the music)
             dance_id = find_dance(answer, texts) if answer else None
         if dance_id is None:
             self.speak(texts["say"]["unknown"])
