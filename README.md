@@ -178,6 +178,9 @@ said this much early, for a voice that takes a moment to start).
 For the control panel (each answered with `.response`): `ovos.dance_teacher.dances`,
 `ovos.dance_teacher.lesson` `{id}`, `ovos.dance_teacher.start` `{id}` and `ovos.dance_teacher.stop`.
 
+**Time to think** (`answer_seconds`, 30 seconds): the questions are answered without the
+wake word – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+
 ## What the jam band needs
 
 Done in ovos-skill-jamband 0.3.0: time signatures (3/4, 2/4) with `beats_per_bar` in the beat

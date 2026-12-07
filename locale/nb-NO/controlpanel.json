@@ -19,5 +19,7 @@
  "dance.part.hint": "I pardanser: førerens trinn, følgerens, eller begge side om side.",
  "dance.part.leader": "Førerens",
  "dance.part.follower": "Følgerens",
- "dance.part.both": "Begge"
+ "dance.part.both": "Begge",
+ "dance-teacher.answer_seconds": "Betenkningstid (sekunder)",
+ "dance-teacher.answer_seconds.hint": "Hvor lenge det ventes stille på et svar – og lyttes uten vekkeord – før en vennlig påminnelse."
 }

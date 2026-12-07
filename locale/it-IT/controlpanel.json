@@ -19,5 +19,7 @@
  "dance.part.hint": "Nei balli di coppia: i passi di chi guida, di chi segue, o tutti e due affiancati.",
  "dance.part.leader": "Chi guida",
  "dance.part.follower": "Chi segue",
- "dance.part.both": "Entrambe"
+ "dance.part.both": "Entrambe",
+ "dance-teacher.answer_seconds": "Tempo per pensare (secondi)",
+ "dance-teacher.answer_seconds.hint": "Quanto aspetta in silenzio una risposta – ascoltando senza parola di attivazione – prima di un gentile promemoria."
 }

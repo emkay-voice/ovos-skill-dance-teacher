@@ -19,5 +19,7 @@
  "dance.part.hint": "Nos bailes de parella: os pasos de quen guía, de quen segue, ou os dous xuntos.",
  "dance.part.leader": "Quen guía",
  "dance.part.follower": "Quen segue",
- "dance.part.both": "As dúas"
+ "dance.part.both": "As dúas",
+ "dance-teacher.answer_seconds": "Tempo para pensar (segundos)",
+ "dance-teacher.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable."
 }

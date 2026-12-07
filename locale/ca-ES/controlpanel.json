@@ -19,5 +19,7 @@
  "dance.part.hint": "Als balls de parella: els passos de qui guia, de qui segueix, o tots dos de costat.",
  "dance.part.leader": "Qui guia",
  "dance.part.follower": "Qui segueix",
- "dance.part.both": "Totes dues"
+ "dance.part.both": "Totes dues",
+ "dance-teacher.answer_seconds": "Temps per pensar (segons)",
+ "dance-teacher.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
 }

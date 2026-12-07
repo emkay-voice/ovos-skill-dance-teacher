@@ -19,5 +19,7 @@
  "dance.part.hint": "I pardanser: förarens steg, följarens, eller båda sida vid sida.",
  "dance.part.leader": "Förarens",
  "dance.part.follower": "Följarens",
- "dance.part.both": "Båda"
+ "dance.part.both": "Båda",
+ "dance-teacher.answer_seconds": "Betänketid (sekunder)",
+ "dance-teacher.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
 }
