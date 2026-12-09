@@ -1,0 +1,7 @@
+{"utterance": "balliamo", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "dance.intent", "machine_generated": true}
+{"utterance": "insegnami a ballare", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "una lezione di ballo", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "lezione di ballo", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "quali balli conosci", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quali balli mi puoi insegnare", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "cosa posso imparare a ballare", "lang": "it-IT", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}

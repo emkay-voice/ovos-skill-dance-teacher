@@ -1,0 +1,8 @@
+{"utterance": "let's dance", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "dance.intent", "machine_generated": true}
+{"utterance": "let us dance", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "dance.intent", "machine_generated": true}
+{"utterance": "teach me to dance", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "a dance lesson", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "dance lesson", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "what dances do you know", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "what dances can you teach me", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "what dance steps can you teach", "lang": "en-US", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}

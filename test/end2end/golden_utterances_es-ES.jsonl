@@ -1,0 +1,7 @@
+{"utterance": "vamos a bailar", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "dance.intent", "machine_generated": true}
+{"utterance": "una clase de baile", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "clase de baile", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "enséñame a bailar", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "qué bailes sabes", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "qué bailes me puedes enseñar", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "qué puedo aprender a bailar", "lang": "es-ES", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}

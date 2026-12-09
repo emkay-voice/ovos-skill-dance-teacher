@@ -1,0 +1,7 @@
+{"utterance": "nu dansar vi", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "dance.intent", "machine_generated": true}
+{"utterance": "lär mig att dansa", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "en danslektion", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "danslektion", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "lesson.intent", "machine_generated": true}
+{"utterance": "vilka danser kan du", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilka danser kan du lära mig", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vad kan jag lära mig att dansa", "lang": "sv-SE", "skill_id": "ovos-skill-dance-teacher.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
