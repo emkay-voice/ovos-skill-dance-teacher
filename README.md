@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#ff5c9a' width='50' height='50' style='vertical-align:bottom'/> Dance teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-dance-teacher/main/icon.png' card_color='#ff5c9a' width='50' height='50' style='vertical-align:bottom'/> Dance teacher
 
 **Learn to dance at home, by voice, with steps on the screen and a band playing along.**
 
@@ -42,7 +42,7 @@ play the music, in the right style and tempo, on
 
 Emkay counts the first rounds of each part aloud, then lets you dance; the picture keeps counting. Without the jam band (or without a MIDI instrument) the dance is counted on the clock.
 
-![Every dance's steps](docs/steps.svg)
+![Every dance's steps](https://raw.githubusercontent.com/emkay-voice/ovos-skill-dance-teacher/main/docs/steps.svg)
 
 It is a sibling of [ovos-skill-exercise-coach](https://github.com/emkay-voice/ovos-skill-exercise-coach)
 and is built the same way: the skill draws its pictures and sends them to the screen in time with the
