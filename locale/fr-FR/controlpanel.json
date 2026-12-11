@@ -21,5 +21,15 @@
  "dance.part.follower": "Le suiveur",
  "dance.part.both": "Les deux",
  "dance-teacher.answer_seconds": "Temps de réflexion (secondes)",
- "dance-teacher.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel."
+ "dance-teacher.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel.",
+ "teacher.answer_questions": "Répondre aux questions",
+ "teacher.answer_questions.hint": "Répondre aux questions sur la danse posées à l'assistant – « c'est quoi une valse ? », « comment compte-t-on le cha-cha ? » – avant Wikipédia, et proposer une leçon.",
+ "teacher.calm": "Mode calme",
+ "teacher.calm.hint": "Mode calme activé ou désactivé pour ce profil",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Profils",
+ "teacher.learners.empty": "Pas encore de profils. Dites « c'est au tour de Sofie » – avec votre prénom ou celui de la personne qui apprend – pour en ajouter un.",
+ "teacher.report": "Télécharger en PDF",
+ "teacher.staffroom": "Tous les professeurs en PDF",
+ "teacher.staffroom_all": "Tous les profils : tous les professeurs en PDF"
 }

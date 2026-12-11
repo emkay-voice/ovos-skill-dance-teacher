@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Danse"
+ ],
+ "qa_what_3": [
+  "On danse {name} à trois temps – un, deux, trois – à environ {tempo} battements par minute."
+ ],
+ "qa_what": [
+  "On danse {name} à environ {tempo} battements par minute."
+ ],
+ "qa_what_set": [
+  "On danse {name} en groupe de couples, avec un meneur qui annonce les figures."
+ ],
+ "qa_counted": [
+  "On compte {name} comme ça : {counts}."
+ ],
+ "qa_counted_set": [
+  "Dans {name}, un meneur annonce les figures, et on les danse en rythme."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} bpm"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} bpm"
+ ],
+ "staff_part_leader": [
+  "guide"
+ ],
+ "staff_part_follower": [
+  "suiveur"
+ ],
+ "staff_part_both": [
+  "les deux"
+ ],
+ "topic_bachata": [
+  "la bachata"
+ ],
+ "topic_chacha": [
+  "le cha-cha-cha"
+ ],
+ "topic_contra": [
+  "la contredanse"
+ ],
+ "topic_four_wall": [
+  "la line dance à quatre murs"
+ ],
+ "topic_foxtrot": [
+  "le fox-trot"
+ ],
+ "topic_jive": [
+  "le jive"
+ ],
+ "topic_lanciers": [
+  "les lanciers"
+ ],
+ "topic_line_dance": [
+  "la line dance"
+ ],
+ "topic_polka": [
+  "la polka"
+ ],
+ "topic_quickstep": [
+  "le quickstep"
+ ],
+ "topic_rumba": [
+  "la rumba"
+ ],
+ "topic_salsa": [
+  "la salsa"
+ ],
+ "topic_square_dance": [
+  "le square dance"
+ ],
+ "topic_swing": [
+  "le swing"
+ ],
+ "topic_tango": [
+  "le tango"
+ ],
+ "topic_two_step": [
+  "le two-step"
+ ],
+ "topic_viennese_turns": [
+  "les tours de la valse viennoise"
+ ],
+ "topic_viennese_waltz": [
+  "la valse viennoise"
+ ],
+ "topic_waltz": [
+  "la valse"
+ ]
+}

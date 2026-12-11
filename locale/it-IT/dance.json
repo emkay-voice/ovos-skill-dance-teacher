@@ -46,7 +46,15 @@
   "part_leader": "La parte di chi guida.",
   "part_follower": "La parte di chi segue, in rosa.",
   "part_both": "Le due parti: chi guida in giallo, chi segue in rosa.",
-  "walk_through": "Prima una prova, piano, senza musica – chiamo io."
+  "walk_through": "Prima una prova, piano, senza musica – chiamo io.",
+  "calm_plan": "Prima guardiamo. Poi contiamo piano. Poi suona la band, piano e poi un po' più veloce. Poi abbiamo finito.",
+  "calm_plan_set": "Prima la ripassiamo piano, senza musica. Poi suona la band. Poi abbiamo finito.",
+  "calm_plan_dance": "La band suona, e balliamo. Poi abbiamo finito.",
+  "calm_ready": "Adesso la band comincia a suonare.",
+  "calm_with_band": "Adesso la band comincia a suonare. Ancora piano.",
+  "calm_faster": "Adesso un po' più veloce. La musica va un po' più veloce.",
+  "calm_full_tempo": "Adesso il tempo vero. La musica va più veloce.",
+  "calm_last": "Ultimo giro. Poi la musica si ferma."
  },
  "dances": {
   "waltz": {

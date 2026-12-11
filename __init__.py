@@ -22,24 +22,32 @@ the band. Footprints that light up on the beat, a dancing figure, and Emkay
 counting the dance's own counts. "Slower", "again", "pause", "continue",
 "mirror it", "just the feet" and "stop" while it runs. Made for Emkay, works on any
 OpenVoiceOS. See README.md.
+
+It is one of the teacher family on ovos-teacher-core (TeacherSkill), but it
+teaches its own way - the beat, the footprints, the figure and the band
+(teacher.py) - so there is no engine contract and no "I show you, we do it
+together, you try". What it takes from teacher-core: the shared learners and
+its section in the staff room (learning.py), the safety layer, calm mode, the
+teacher pipeline and the catalogue (subject.voc, topic_<dance>.voc), answers
+through answer_question ("what is a waltz?") and the shared control panel.
 """
 import base64
 import threading
 import time
+from os.path import dirname, join
 
 from ovos_bus_client.message import Message
-from ovos_patient_listening import PatientListening
+from ovos_teacher_core import report
+from ovos_teacher_core.answer import Answer
+from ovos_teacher_core.engine import Engine, Level
+from ovos_teacher_core.skill import TeacherSkill
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
 
-try:
-    from ovos_workshop.skills.converse import ConversationalSkill
-except ImportError:                                  # older ovos-workshop
-    from ovos_workshop.skills import OVOSSkill as ConversationalSkill
-
+from . import learning
 from .drawing import DANCES, TOURS, dance_by_id, frame, set_calls
-from .teacher import Controls, Stopped, Teacher, find_dance, find_tour, join_list
+from .teacher import Controls, Stopped, Teacher, find_dance, find_tour, join_list, meter_of
 
 BUS = "ovos.dance_teacher."
 STEP_MSG = BUS + "step"
@@ -66,8 +74,22 @@ class _Band:
         self.begin, self.tempo, self.end = skill._band_begin, skill._band_tempo, skill._band_end
 
 
-class DanceTeacherSkill(PatientListening, ConversationalSkill):
+class DanceTopic(Engine):
+    """A dance as teacher-core sees it: a topic with an id and the ages it
+    suits, so the teacher pipeline, the catalogue and school time know it. It
+    makes no problems - the dance teacher teaches in its own way (teacher.py)."""
+    grade_from, grade_to = "p4", "a"
+
+    def __init__(self, dance_id):
+        self.id = dance_id
+        self.levels = [Level("dance", self.grade_from, screen=True)]
+
+
+class DanceTeacherSkill(TeacherSkill):
+    teacher_id = "dance"           # learning.TEACHER_ID; written out, so the catalogue can read it
     answer_seconds = 30            # quiet seconds before a reminder (ovos-patient-listening)
+    #: a dance answer beats a general one ("what is a waltz?" - the steps, and a lesson)
+    QA_CONF_DANCE = 0.85
 
     @classproperty
     def runtime_requirements(self):
@@ -80,7 +102,8 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
     def __init__(self, *args, **kwargs):
         # before OVOSSkill's own setup: OVOS may ask can_converse early
         self._running = None
-        self._teacher = None
+        self._dancer = None              # the Teacher (teacher.py) while a dance runs
+        self._quiet_stop = False         # stopped by the safety layer: nothing more is said or kept
         self._controls = Controls()
         self._lock = threading.Lock()
         self._gui_shown = False
@@ -95,12 +118,30 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
         self._part = "leader"
         super().__init__(*args, **kwargs)
 
+    # -- what teacher-core needs to know ------------------------------------
+
+    def make_engines(self):
+        return [DanceTopic(dance_id) for dance_id in DANCES]
+
+    @property
+    def curriculum_dir(self):
+        return join(dirname(__file__), "curriculum")     # none: a dance has no levels to load
+
+    def make_progress(self, path, owner):
+        return learning.DanceProgress(path, owner=owner)
+
     def initialize(self):
+        super().initialize()
         for msg_type, handler in (("dances", self.handle_panel_dances),
                                   ("lesson", self.handle_panel_lesson),
                                   ("start", self.handle_panel_start),
                                   ("stop", self.handle_panel_stop)):
             self.add_event(BUS + msg_type, handler)
+        if self.pipeline_on():
+            # the teacher pipeline hears "teach me the waltz" first; what it
+            # leaves ("a dance lesson" said some other way) still reaches the
+            # dance teacher's own intent, as before
+            self.register_intent_file("lesson.intent", self.handle_lesson)
 
     # -- settings and language ---------------------------------------------
 
@@ -151,7 +192,7 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
             if counts and -len(counts) <= beat < 0:
                 count_in = counts[int(beat + len(counts))]
             svg = frame(dance, beat, mirror=self._mirror, feet_only=self._feet_only, count_in=count_in,
-                        part=self._part)
+                        part=self._part, plan=film.get("plan"))
             data = "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("ascii")
             # it moves while the dance is on (and stands ready before it)
             more = beat < dance["beats"] * int(dance.get("rounds", 4)) + 1 and film["start"] - self._clock() < 600
@@ -188,6 +229,10 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
         with self._film_lock:
             self._film_id += 1
             self._film = None
+        if self._quiet_stop:          # the helpline is on the screen now: it stays
+            self._gui_shown = False
+            self._last_frame = None
+            return
         if self._gui_shown:
             self._gui_shown = False
             self._last_frame = None
@@ -195,7 +240,7 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
 
     # -- speech --------------------------------------------------------------
 
-    def _say(self, text, wait=True):
+    def _say_line(self, text, wait=True):
         self.speak(text, wait=wait)
 
     # -- music: the jam band plays the dance ----------------------------------
@@ -259,6 +304,7 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
                 return
             self._running = dance_id
             self._controls = Controls()
+            self._quiet_stop = False
         self._mirror = self._flag("mirror")
         self._feet_only = False
         part = str(self._setting("part")).lower()
@@ -267,38 +313,91 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
             voice_ahead = max(0.0, min(1.5, float(self._setting("voice_ahead"))))
         except (TypeError, ValueError):
             voice_ahead = DEFAULTS["voice_ahead"]
-        self._teacher = Teacher(texts, {**DANCES, **TOURS}, say=self._say, show=self._show, controls=self._controls,
-                                clock=self._clock, music=_Band(self),
-                                count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead)
-        self._teacher.part = self._part
-        self._teacher.set_calls = set_calls
+        calm = self._calm_now()          # the learner's calm mode, set in the control panel
+        dancer = self._dancer = Teacher(texts, {**DANCES, **TOURS}, say=self._say_line, show=self._show,
+                                        controls=self._controls, clock=self._clock, music=_Band(self),
+                                        count_aloud=self._flag("count_aloud"), voice_ahead=voice_ahead,
+                                        calm=calm)
+        dancer.part = self._part
+        dancer.set_calls = set_calls
         completed = False
         try:
-            (self._teacher.lesson if lesson else self._teacher.run)(dance_id)
+            (dancer.lesson if lesson else dancer.run)(dance_id)
             completed = True
         except Stopped:
             pass
         finally:
-            self._band_end(finish=completed)
+            self._band_end(finish=completed and not calm)
             self._end_screen(dance_id)
+            if not self._quiet_stop:
+                self._keep(dance_id, dancer, lesson)
             with self._lock:
                 self._running = None
-                self._teacher = None
+                self._dancer = None
+
+    def _keep(self, dance_id, dancer, lesson):
+        """How far the learner came, in the shared learners file and the staff
+        room - only when someone is learning on this device ("it's Sofie now");
+        nobody is asked who it is in the middle of wanting to dance."""
+        try:
+            self.progress.reload()
+            learner = self.progress.learner()
+            dance = {**DANCES, **TOURS}[dance_id]
+            dance_id = dance.get("tour_of") or dance_id      # a tour of the lanciers is the lanciers
+            if not learner or dance_id not in DANCES:
+                return
+            self.progress.danced(learner, dance_id, dancer.reached, DANCES[dance_id]["tempo"], self._part,
+                                 lesson, dancer.completed)
+            self.publish_sections([learner])
+        except Exception as err:  # noqa: BLE001 - the dance is over; keeping it must never fail loudly
+            self.log.warning(f"dance teacher: could not keep the progress: {err!r}")
 
     def _names(self, texts, ids):
         return [texts["dances"][i]["name"] for i in ids]
 
-    @intent_handler("lesson.intent")
+    # lesson.intent is registered by teacher-core's TeacherSkill (and by
+    # initialize when the teacher pipeline is on): the teacher pipeline sends
+    # its requests - lesson, explain, quick, quiz, review, school time -
+    # through these same handlers
     def handle_lesson(self, message):
         self._from(message, lesson=True)
+
+    def handle_explain(self, message):
+        self._from(message, lesson=True)
+
+    def handle_quick(self, message):
+        # "shall we practise the cha-cha?": just dance it
+        self._from(message, lesson=False)
+
+    def handle_quiz(self, message):
+        # dancing has no quiz: a lesson
+        self._from(message, lesson=True)
+
+    def handle_demo(self, message):
+        self.handle_list(message)
 
     @intent_handler("dance.intent")
     def handle_dance(self, message):
         self._from(message, lesson=False)
 
+    def _named(self, message, texts):
+        """The dance asked for: the pipeline's topic (an id or its words), or
+        the dance named in the sentence."""
+        topic = (message.data or {}).get("topic") or ""
+        if topic in DANCES:
+            return topic
+        return find_dance(topic, texts) or find_dance((message.data or {}).get("utterance", ""), texts)
+
     def _from(self, message, lesson):
         texts = self._texts()
-        dance_id = find_dance(message.data.get("utterance", ""), texts)
+        dance_id = self._named(message, texts)
+        data = message.data or {}
+        if dance_id is None and not data.get("utterance") and not data.get("topic") \
+                and data.get("mode") in ("school", "review", None):
+            # school time, or a review: no dance named, so the learner's next one
+            learner = self.progress.learner()
+            if learner:
+                dance_id = learning.next_dance(learner, DANCES)
         if dance_id is None:
             names = join_list(self._names(texts, DANCES), texts["say"]["or"])
             self.speak(texts["say"]["which"].format(list=names), wait=True)
@@ -352,28 +451,139 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
     def handle_panel_stop(self, message):
         self.bus.emit(message.response({"stopped": self.stop()}))
 
+    # -- answers: "what is a waltz?", "how is the cha-cha counted?" ------------------
+
+    def answer_question(self, utterance):
+        """A question about one of the dances - teacher-core's answer hook, in
+        OVOS' common query beside Wikipedia: how it goes, how it is counted,
+        with its picture, and "shall we practise it?" afterwards (then_lesson)."""
+        texts = self._texts()
+        dance_id = find_dance(utterance, texts)
+        if dance_id is None:
+            return None
+        counted = self.voc_match(utterance, "counted")
+        if not (counted or self.voc_match(utterance, "what_is") or self.voc_match(utterance, "how")):
+            return None
+        return self.dance_answer(dance_id, counted)
+
+    def dance_answer(self, dance_id, counted=False):
+        texts = self._texts()
+        r = self._teacher().renderer
+        dance, words = DANCES[dance_id], texts["dances"][dance_id]
+        name = words["name"][:1].upper() + words["name"][1:]
+        a = Answer(name, drawing={"kind": "svg", "svg": self._picture(dance_id)}, conf=self.QA_CONF_DANCE)
+        data = {"name": words["name"], "tempo": int(dance["tempo"])}
+        if counted:
+            calls = [text for _at, text in words.get("calls") or []]
+            if dance.get("kind") == "set" or not calls:
+                a.add(r.pair("qa_counted_set", data))
+            else:
+                a.add(r.pair("qa_counted", {**data, "counts": " – ".join(calls)}))
+        else:
+            key = "qa_what_set" if dance.get("kind") == "set" else "qa_what_3" if meter_of(dance) == 3 else "qa_what"
+            a.add(r.pair(key, data))
+            for line in words["how"]:
+                a.add(line)
+        a.lesson = dance_id                 # "shall we practise the waltz?" - then_lesson
+        return a
+
+    def _picture(self, dance_id):
+        with open(join(dirname(__file__), "images", f"{dance_id}.svg"), encoding="utf-8") as f:
+            return f.read()
+
+    def then_lesson(self, data):
+        """Yes to "shall we practise it?" after an answer: the dance's own lesson."""
+        dance_id = data.get("lesson_engine") or (data.get("offer_data") or {}).get("eid")
+        if dance_id in DANCES:
+            self._start(dance_id, lesson=True)
+
+    # -- the staff room: which dances, at which tempo, in which part --------------------
+
+    def section(self, learner):
+        r = self._teacher().renderer
+        return learning.section(learner, DANCES, self._texts(), r.line, r.line("subject"))
+
+    def handle_panel_learners(self, message):
+        r = self._teacher().renderer
+        texts = self._texts()
+        rows = []
+        for name in self.progress.names():
+            ln = self.progress.learner(name)
+            done = learning.mine(ln)
+            topics = [f'{texts["dances"][d]["name"]} {done[d].get("tempo", 0)}/{DANCES[d]["tempo"]}'
+                      for d in DANCES if d in done]
+            grade = r.line(f'grade_{ln["grade"]}') + (f' · {r.line("calm_mode_name")}' if ln.get("calm") else "")
+            rows.append({"name": ln["name"], "grade": grade, "topics": ", ".join(topics), "totals": ""})
+        self.bus.emit(message.response({"items": rows}))
+
+    def handle_panel_report(self, message):
+        # one PDF with the dance teacher's own section - the same the staff room shows
+        r = self._teacher().renderer
+        self.progress.reload()
+        name = (message.data or {}).get("name")
+        names = [name] if name else self.progress.names()
+        learners = [ln for ln in (self.progress.learner(n) for n in names) if ln]
+        data = report.staffroom_pdf([{**ln, "sections": {self.teacher_id: self.section(ln)}}
+                                     for ln in learners], r)
+        file = "-".join(x for x in (r.line("subject"), learners[0]["name"] if name and learners else "") if x)
+        self.bus.emit(message.response({"pdf": base64.b64encode(data).decode("ascii"), "file": file or "report"}))
+
     # -- while it runs -----------------------------------------------------------
 
     def _command(self, utterance):
         for name in CONTROLS:
             if self.voc_match(utterance or "", name):
                 return name
+        # "I need a break" - teacher-core's words for a pause, in every teacher
+        try:
+            if self._teacher().reader.said(utterance or "", "pause", core=True):
+                return "pause"
+        except Exception:  # noqa: BLE001 - no pause words in this language
+            pass
+        return None
+
+    def _serious(self, utterances):
+        """(kind, danger) when something serious is said in the middle of a
+        dance - teacher-core's safety layer, the same in every teacher."""
+        s = self.safety()
+        for utterance in utterances:
+            kind = s.heard(utterance or "")
+            if kind:
+                return kind, s.danger(utterance)
         return None
 
     def can_converse(self, message=None):
         if self._running is None or message is None:
             return False
-        return any(self._command(u) for u in message.data.get("utterances") or [])
+        utterances = message.data.get("utterances") or []
+        return bool(self._serious(utterances)) or any(self._command(u) for u in utterances)
 
     def converse(self, message=None):
         if self._running is None or message is None:
             return False
-        for utterance in message.data.get("utterances") or []:
+        utterances = message.data.get("utterances") or []
+        serious = self._serious(utterances)
+        if serious:
+            self._safety_stop(*serious)
+            return True
+        for utterance in utterances:
             command = self._command(utterance)
             if command:
                 self._do(command)
                 return True
         return False
+
+    def _safety_stop(self, kind, danger):
+        """A child says something serious while dancing: the music and the
+        dance stop at once, without "well danced" or a last chord, and the
+        teacher answers the way every teacher does. Nothing is kept."""
+        self._quiet_stop = True
+        self._controls.stop()
+        self._band_end(finish=False)
+        with self._film_lock:
+            self._film_id += 1
+            self._film = None
+        self.say_safety(kind, danger)
 
     def _do(self, command):
         texts = self._texts()
@@ -388,8 +598,8 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
             self._controls.do_again()
         elif command in ("leader", "follower", "both"):
             self._part = command
-            if self._teacher:
-                self._teacher.part = command
+            if self._dancer:
+                self._dancer.part = command
             self._redraw()
             self.speak(texts["say"]["part_" + command])
         elif command == "slower":
@@ -404,7 +614,7 @@ class DanceTeacherSkill(PatientListening, ConversationalSkill):
 
     def stop(self):
         if self._running is None:
-            return False
+            return super().stop()
         self._controls.stop()
         try:
             self.speak(self._texts()["say"]["stopped"])

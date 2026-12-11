@@ -46,7 +46,15 @@
   "part_leader": "A parte de quem conduz.",
   "part_follower": "A parte de quem é conduzido, em rosa.",
   "part_both": "As duas partes: quem conduz em amarelo, quem é conduzido em rosa.",
-  "walk_through": "Primeiro um ensaio, devagar, sem música – eu marco."
+  "walk_through": "Primeiro um ensaio, devagar, sem música – eu marco.",
+  "calm_plan": "Primeiro a gente olha. Depois a gente conta devagar. Depois a banda toca, devagar e depois um pouco mais rápido. Depois a gente termina.",
+  "calm_plan_set": "Primeiro a gente passa devagar, sem música. Depois a banda toca. Depois a gente termina.",
+  "calm_plan_dance": "A banda toca, e a gente dança. Depois a gente termina.",
+  "calm_ready": "Agora a banda começa a tocar.",
+  "calm_with_band": "Agora a banda começa a tocar. Ainda devagar.",
+  "calm_faster": "Agora um pouco mais rápido. A música fica um pouco mais rápida.",
+  "calm_full_tempo": "Agora o ritmo de verdade. A música fica mais rápida.",
+  "calm_last": "Última volta. Depois a música para."
  },
  "dances": {
   "waltz": {

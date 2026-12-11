@@ -46,7 +46,15 @@
   "part_leader": "La parte de quien guía.",
   "part_follower": "La parte de quien sigue, en rosa.",
   "part_both": "Las dos partes: quien guía en amarillo, quien sigue en rosa.",
-  "walk_through": "Primero un repaso, despacio, sin música; yo lo canto."
+  "walk_through": "Primero un repaso, despacio, sin música; yo lo canto.",
+  "calm_plan": "Primero miramos. Luego contamos despacio. Luego toca la banda, despacio y luego un poco más rápido. Luego terminamos.",
+  "calm_plan_set": "Primero la repasamos despacio, sin música. Luego toca la banda. Luego terminamos.",
+  "calm_plan_dance": "La banda toca, y bailamos. Luego terminamos.",
+  "calm_ready": "Ahora la banda empieza a tocar.",
+  "calm_with_band": "Ahora la banda empieza a tocar. Todavía despacio.",
+  "calm_faster": "Ahora un poco más rápido. La música va un poco más rápido.",
+  "calm_full_tempo": "Ahora el tempo de verdad. La música va más rápido.",
+  "calm_last": "Última vuelta. Luego la música para."
  },
  "dances": {
   "waltz": {

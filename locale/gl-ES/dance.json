@@ -46,7 +46,15 @@
   "part_leader": "A parte de quen guía.",
   "part_follower": "A parte de quen segue, en rosa.",
   "part_both": "As dúas partes: quen guía en amarelo, quen segue en rosa.",
-  "walk_through": "Primeiro un ensaio, amodo, sen música; eu cántoo."
+  "walk_through": "Primeiro un ensaio, amodo, sen música; eu cántoo.",
+  "calm_plan": "Primeiro miramos. Despois contamos amodo. Despois toca a banda, amodo e despois un pouco máis rápido. Despois rematamos.",
+  "calm_plan_set": "Primeiro repasámola amodo, sen música. Despois toca a banda. Despois rematamos.",
+  "calm_plan_dance": "A banda toca, e bailamos. Despois rematamos.",
+  "calm_ready": "Agora a banda comeza a tocar.",
+  "calm_with_band": "Agora a banda comeza a tocar. Aínda amodo.",
+  "calm_faster": "Agora un pouco máis rápido. A música vai un pouco máis rápido.",
+  "calm_full_tempo": "Agora o tempo de verdade. A música vai máis rápido.",
+  "calm_last": "Última volta. Despois a música para."
  },
  "dances": {
   "waltz": {

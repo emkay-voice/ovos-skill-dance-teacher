@@ -30,6 +30,11 @@ A lesson goes:
 holds until "continue". A dance without the lesson is the last steps
 only: with the band, counted at first, then on your own.
 
+Calm mode (``calm=True``, ovos-teacher-core's per-learner setting): the plan
+is said first ("First we watch. Then …"), the watching is slower and twice,
+the same words every time, a warning before the band starts, before it gets
+faster and before the last time round, and no big last chord.
+
 Timing: every count is put on the clock from the music's bar lines (or
 the clock's, without music) - not after the speech - so the counting
 keeps the pace of the music and the picture even when the voice is a
@@ -137,6 +142,10 @@ COUNTED_ROUNDS = 2
 LEAD_IN_BEATS = 6
 #: the watching step and the first counted one, this much of the tempo to learn at
 WATCH_SPEED, COUNT_SPEED = 0.6, 0.8
+#: calm mode: the watching slower, and twice round
+CALM_WATCH_SPEED, CALM_WATCH_ROUNDS = 0.5, 2
+#: the parts danced to the music (or counted on the clock) - what counts as reached
+DANCED = ("band", "faster", "routine", "dance", "set")
 #: the tempo steps from the tempo to learn at up to the dance's own
 FASTER_STEPS = 2
 MIN_TEMPO = 40
@@ -146,15 +155,18 @@ def meter_of(dance):
     return int(dance.get("meter", 3 if dance.get("style") in ("waltz", "viennese_waltz") else 4))
 
 
-def lesson_plan(dance):
+def lesson_plan(dance, calm=False):
     """The lesson's parts: (kind, tempo, rounds, counted rounds). A dance in
     a set (square dance, the lanciers): a walk-through, slowly without
-    music, the caller calling - then with the band."""
+    music, the caller calling - then with the band. Calm: the watching
+    slower, and twice."""
     slow, full = int(dance.get("slow") or dance["tempo"]), int(dance["tempo"])
     if dance.get("kind") == "set":
         rounds = int(dance.get("rounds", 1))
         return [("walk", max(MIN_TEMPO, round(slow * COUNT_SPEED)), 1, 1), ("set", full, rounds, rounds)]
-    plan = [("watch", max(MIN_TEMPO, round(slow * WATCH_SPEED)), 1, 0),
+    watch = (max(MIN_TEMPO, round(slow * CALM_WATCH_SPEED)), CALM_WATCH_ROUNDS) if calm else \
+        (max(MIN_TEMPO, round(slow * WATCH_SPEED)), 1)
+    plan = [("watch", watch[0], watch[1], 0),
             ("count", max(MIN_TEMPO, round(slow * COUNT_SPEED)), 1, 1),
             ("band", slow, 2, 2)]
     if full > slow:
@@ -176,7 +188,7 @@ def dance_plan(dance):
 
 class Teacher:
     def __init__(self, texts, dances, *, say, show, controls, clock=time.monotonic,
-                 music=None, count_aloud=True, pick=None, voice_ahead=0.0):
+                 music=None, count_aloud=True, pick=None, voice_ahead=0.0, calm=False):
         """
         Args:
             texts: the language's dance.json.
@@ -191,6 +203,7 @@ class Teacher:
                 "beat", "bar", "start" (when the dance may begin: after the
                 intro, or on the bar the new tempo begins)}. None: no music.
             voice_ahead: seconds a count is said early (a slow voice).
+            calm: calm mode (see the module's doc).
         """
         self.texts, self.dances = texts, dances
         self._say, self._show = say, show
@@ -205,6 +218,10 @@ class Teacher:
         self._grid = None            # the band's beat grid while it plays
         self._tempo = None           # the band's tempo now
         self.status = {}
+        self.calm = calm
+        self._plan = None            # (parts, the part now) - shown as dots in calm mode
+        self.reached = 0             # the fastest tempo danced all through, to the music or the count
+        self.completed = False       # the lesson (or the dance) went all the way through
 
     # -- small pieces ------------------------------------------------------
 
@@ -222,9 +239,12 @@ class Teacher:
             raise Slower()
 
     def phrase(self, key, **values):
-        text = self.texts["say"][key]
+        """A line from the language's dance.json. Calm: its ``calm_<key>`` if
+        there is one, and always the first way of saying it."""
+        say = self.texts["say"]
+        text = say.get("calm_" + key, say[key]) if self.calm else say[key]
         if isinstance(text, list):
-            text = self._pick(text)
+            text = text[0] if self.calm else self._pick(text)
         text = text.format(**values)
         return text[:1].upper() + text[1:]
 
@@ -242,8 +262,14 @@ class Teacher:
                 return
             self.controls.wait(left)
 
+    def show(self, motion):
+        """Show a motion - in calm mode with the lesson's plan (dots on the screen)."""
+        if self.calm and self._plan:
+            motion = dict(motion, plan=self._plan)
+        self._show(motion)
+
     def _ready(self, dance_id):
-        self._show({"dance": dance_id, "start": self._clock() + 3600, "beat": 1.0, "frozen": True})
+        self.show({"dance": dance_id, "start": self._clock() + 3600, "beat": 1.0, "frozen": True})
 
     # -- music ---------------------------------------------------------------
 
@@ -271,10 +297,16 @@ class Teacher:
     # -- a lesson, or a dance ---------------------------------------------------
 
     def lesson(self, dance_id):
-        self._run(dance_id, lesson_plan(self.dances[dance_id]), lesson=True)
+        self._run(dance_id, lesson_plan(self.dances[dance_id], self.calm), lesson=True)
 
     def run(self, dance_id):
         self._run(dance_id, dance_plan(self.dances[dance_id]), lesson=False)
+
+    def _calm_plan(self, dance, lesson):
+        """Calm mode: what is going to happen, said first."""
+        if not lesson:
+            return self.phrase("calm_plan_dance")
+        return self.phrase("calm_plan_set" if dance.get("kind") == "set" else "calm_plan")
 
     def _run(self, dance_id, plan, lesson):
         dance = self.dances[dance_id]
@@ -282,8 +314,12 @@ class Teacher:
         if dance.get("kind") == "set":            # the caller's calls
             if self.set_calls:
                 words = dict(words, calls=self.set_calls(dance, words))
+        self.reached, self.completed = 0, False
+        self._plan = (len(plan), 0)
         self._ready(dance_id)
         self.say(self.phrase("intro", name=words["name"]))
+        if self.calm:
+            self.say(self._calm_plan(dance, lesson))
         if not lesson:
             for line in self._how(dance, words):
                 self.say(line)
@@ -292,8 +328,11 @@ class Teacher:
             while i < len(plan):
                 kind, tempo, rounds, counted = plan[i]
                 self.status = {"dance": dance_id, "part": kind, "tempo": tempo}
+                self._plan = (len(plan), i)
                 try:
                     self._part(dance_id, dance, words, kind, tempo, rounds, counted, lesson)
+                    if kind in DANCED:
+                        self.reached = max(self.reached, tempo)
                     i += 1
                 except Again:
                     self._say(self.phrase("again"), True)
@@ -314,8 +353,11 @@ class Teacher:
                         raise Stopped()
                     self._say(self.phrase("continue"), True)
         finally:
-            self._silence(finish=not self.controls.stopped)
+            # calm: no big last chord - the music just stops, as it said it would
+            self._silence(finish=not self.controls.stopped and not self.calm)
         self.status = {}
+        self.completed = True
+        self._plan = (len(plan), len(plan))
         self._ready(dance_id)
         self.say(self.phrase("well_done"))
 
@@ -337,7 +379,7 @@ class Teacher:
                 # the step slowly, while Emkay tells how it goes
                 self.say(self.phrase("watch"))
                 start = self._clock() + beat
-                self._show({"dance": dance_id, "start": start, "beat": beat})
+                self.show({"dance": dance_id, "start": start, "beat": beat})
                 for line in self._how(dance, words):
                     self.say(line)
                 done = math.ceil(max(1.0, (self._clock() - start) / (beats * beat)) - 1e-9)
@@ -351,25 +393,30 @@ class Teacher:
             first = self._grid is None
             say_first = {"band": "with_band", "faster": "faster", "routine": "full_tempo",
                          "set": "full_tempo" if lesson_part else None}.get(kind)
+            warned = False
             if first and say_first:
                 self.say(self.phrase(say_first))
             elif first:
                 self.say(self.phrase("ready"))
+            elif say_first and self.calm:
+                # calm: the warning before the band gets faster, not as it does
+                self.say(self.phrase(say_first))
+                warned = True
             grid = self._band(dance, tempo, intro)
             if grid:
                 beat = grid["beat"]
                 top = grid["start"]
                 if not first:          # a breather: say what comes, the dance from the bar after
-                    if say_first:
+                    if say_first and not warned:
                         self.say(self.phrase(say_first), wait=False)
                     top += max(grid["bar"], 2 * beat if not count_in else 4 * beat)
             else:
                 beat = 60.0 / tempo
-                if not first and say_first:
+                if not first and say_first and not warned:
                     self.say(self.phrase(say_first), wait=False)
                 top = self._clock() + LEAD_IN_BEATS * beat
-        self._show({"dance": dance_id, "start": top, "beat": beat,
-                    "count_in": ["5", "6", "7", "8"] if count_in else []})
+        self.show({"dance": dance_id, "start": top, "beat": beat,
+                   "count_in": ["5", "6", "7", "8"] if count_in else []})
         if count_in:
             self.until(top - 4 * beat - self.voice_ahead)
             if self.count_aloud:
@@ -386,6 +433,10 @@ class Teacher:
             elif r == 0 and kind == "routine":
                 self.until(top - self.voice_ahead)
                 self.say(self.phrase("on_your_own"), wait=False)
+            elif self.calm and kind in ("routine", "dance") and r == rounds - 1 and r > 0:
+                # calm: no surprise when it ends - "last time round, then the music stops"
+                self.until(top + r * beats * beat - beat - self.voice_ahead)
+                self.say(self.phrase("calm_last"), wait=False)
             for at, text in calls:
                 self.until(top + (r * beats + at) * beat - self.voice_ahead)
                 if self.count_aloud and r < counted:

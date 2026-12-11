@@ -21,5 +21,15 @@
  "dance.part.follower": "Qui segueix",
  "dance.part.both": "Totes dues",
  "dance-teacher.answer_seconds": "Temps per pensar (segons)",
- "dance-teacher.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable."
+ "dance-teacher.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable.",
+ "teacher.answer_questions": "Respondre preguntes",
+ "teacher.answer_questions.hint": "Respondre les preguntes sobre ball que es fan a l'assistent – «què és un vals?», «com es compta el txa-txa-txa?» – abans que la Viquipèdia, i oferir una classe.",
+ "teacher.calm": "Mode tranquil",
+ "teacher.calm.hint": "Mode tranquil sí o no per a aquest perfil",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Perfils",
+ "teacher.learners.empty": "Encara no hi ha perfils. Digues «li toca a la Sofia», amb el teu nom o el de qui aprèn, per afegir-ne un.",
+ "teacher.report": "Baixa en PDF",
+ "teacher.staffroom": "Tots els mestres en PDF",
+ "teacher.staffroom_all": "Tots els perfils: tots els mestres en PDF"
 }

@@ -35,6 +35,7 @@ jobs:
           ls dist/*-py3-none-any.whl
           unzip -p dist/*.whl '*.dist-info/entry_points.txt'
           unzip -l dist/*.whl | grep -q 'locale/da-DK/dance.json'
+          unzip -l dist/*.whl | grep -q 'locale/da-DK/teacher.json'
           unzip -l dist/*.whl | grep -q 'dances/waltz.json'
           unzip -l dist/*.whl | grep -q 'controlpanel.json'
           unzip -l dist/*.whl | grep -q 'images/waltz.svg'

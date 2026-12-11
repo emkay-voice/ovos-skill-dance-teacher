@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Baile"
+ ],
+ "qa_what_3": [
+  "{name} báilase en tres – un, dous, tres – a uns {tempo} pulsos por minuto."
+ ],
+ "qa_what": [
+  "{name} báilase a uns {tempo} pulsos por minuto."
+ ],
+ "qa_what_set": [
+  "{name} báilase nun grupo de parellas, con alguén que vai cantando as figuras."
+ ],
+ "qa_counted": [
+  "{name} cóntase así: {counts}."
+ ],
+ "qa_counted_set": [
+  "En {name} alguén canta as figuras, e bailádelas ao ritmo."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} ppm"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} ppm"
+ ],
+ "staff_part_leader": [
+  "quen guía"
+ ],
+ "staff_part_follower": [
+  "quen segue"
+ ],
+ "staff_part_both": [
+  "os dous"
+ ],
+ "topic_bachata": [
+  "a bachata"
+ ],
+ "topic_chacha": [
+  "o chachachá"
+ ],
+ "topic_contra": [
+  "a contradanza"
+ ],
+ "topic_four_wall": [
+  "o baile en liña de catro paredes"
+ ],
+ "topic_foxtrot": [
+  "o foxtrot"
+ ],
+ "topic_jive": [
+  "o jive"
+ ],
+ "topic_lanciers": [
+  "os lanceiros"
+ ],
+ "topic_line_dance": [
+  "o baile en liña"
+ ],
+ "topic_polka": [
+  "a polca"
+ ],
+ "topic_quickstep": [
+  "o quickstep"
+ ],
+ "topic_rumba": [
+  "a rumba"
+ ],
+ "topic_salsa": [
+  "a salsa"
+ ],
+ "topic_square_dance": [
+  "o square dance"
+ ],
+ "topic_swing": [
+  "o swing"
+ ],
+ "topic_tango": [
+  "o tango"
+ ],
+ "topic_two_step": [
+  "o two-step"
+ ],
+ "topic_viennese_turns": [
+  "os xiros da valsa vienesa"
+ ],
+ "topic_viennese_waltz": [
+  "a valsa vienesa"
+ ],
+ "topic_waltz": [
+  "a valsa"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Tanzen"
+ ],
+ "qa_what_3": [
+  "Du tanzt {name} im Dreier – eins, zwei, drei – mit etwa {tempo} Schlägen pro Minute."
+ ],
+ "qa_what": [
+  "Du tanzt {name} mit etwa {tempo} Schlägen pro Minute."
+ ],
+ "qa_what_set": [
+  "Du tanzt {name} in einer Gruppe von Paaren, und ein Caller sagt die Figuren an."
+ ],
+ "qa_counted": [
+  "Du zählst {name} so: {counts}."
+ ],
+ "qa_counted_set": [
+  "Bei {name} sagt ein Caller die Figuren an, und ihr tanzt sie im Takt."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} Schläge/min"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} Schläge/min"
+ ],
+ "staff_part_leader": [
+  "Führende"
+ ],
+ "staff_part_follower": [
+  "Folgende"
+ ],
+ "staff_part_both": [
+  "beide"
+ ],
+ "topic_bachata": [
+  "Bachata"
+ ],
+ "topic_chacha": [
+  "Cha-Cha-Cha"
+ ],
+ "topic_contra": [
+  "Contra Dance"
+ ],
+ "topic_four_wall": [
+  "Four-Wall Line Dance"
+ ],
+ "topic_foxtrot": [
+  "Foxtrott"
+ ],
+ "topic_jive": [
+  "Jive"
+ ],
+ "topic_lanciers": [
+  "Lanciers"
+ ],
+ "topic_line_dance": [
+  "Line Dance"
+ ],
+ "topic_polka": [
+  "Polka"
+ ],
+ "topic_quickstep": [
+  "Quickstep"
+ ],
+ "topic_rumba": [
+  "Rumba"
+ ],
+ "topic_salsa": [
+  "Salsa"
+ ],
+ "topic_square_dance": [
+  "Square Dance"
+ ],
+ "topic_swing": [
+  "Swing"
+ ],
+ "topic_tango": [
+  "Tango"
+ ],
+ "topic_two_step": [
+  "Two-Step"
+ ],
+ "topic_viennese_turns": [
+  "die Drehungen im Wiener Walzer"
+ ],
+ "topic_viennese_waltz": [
+  "Wiener Walzer"
+ ],
+ "topic_waltz": [
+  "Walzer"
+ ]
+}

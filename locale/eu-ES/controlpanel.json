@@ -21,5 +21,15 @@
  "dance.part.follower": "Jarraitzailearena",
  "dance.part.both": "Biak",
  "dance-teacher.answer_seconds": "Pentsatzeko denbora (segundoak)",
- "dance-teacher.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik."
+ "dance-teacher.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik.",
+ "teacher.answer_questions": "Galderei erantzun",
+ "teacher.answer_questions.hint": "Laguntzaileari dantzari buruz egiten zaizkion galderei erantzun – \"zer da baltsa?\", \"nola zenbatzen da txa-txa-txa?\" – Wikipedia baino lehen, eta eskola bat eskaini.",
+ "teacher.calm": "Modu lasaia",
+ "teacher.calm.hint": "Modu lasaia piztu edo itzali profil honentzat",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Profilak",
+ "teacher.learners.empty": "Oraindik ez dago profilik. Esan «Sofiaren txanda da», zure izenarekin edo ikasten ari denarenarekin, bat gehitzeko.",
+ "teacher.report": "Deskargatu PDF gisa",
+ "teacher.staffroom": "Irakasle guztiak PDFan",
+ "teacher.staffroom_all": "Profil guztiak: irakasle guztiak PDFan"
 }

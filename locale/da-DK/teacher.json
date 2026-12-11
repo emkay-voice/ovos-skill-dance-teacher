@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Dans"
+ ],
+ "qa_what_3": [
+  "Du danser {name} i tre – en, to, tre – ved omkring {tempo} slag i minuttet."
+ ],
+ "qa_what": [
+  "Du danser {name} ved omkring {tempo} slag i minuttet."
+ ],
+ "qa_what_set": [
+  "Du danser {name} i et sæt af par, med en caller, der kalder figurerne."
+ ],
+ "qa_counted": [
+  "Du tæller {name} sådan her: {counts}."
+ ],
+ "qa_counted_set": [
+  "I {name} kalder en caller figurerne, og I danser dem på takten."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} slag/min"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} slag/min"
+ ],
+ "staff_part_leader": [
+  "fører"
+ ],
+ "staff_part_follower": [
+  "følger"
+ ],
+ "staff_part_both": [
+  "begge"
+ ],
+ "topic_bachata": [
+  "bachata"
+ ],
+ "topic_chacha": [
+  "cha-cha-cha"
+ ],
+ "topic_contra": [
+  "kontradans"
+ ],
+ "topic_four_wall": [
+  "firevægs-linedance"
+ ],
+ "topic_foxtrot": [
+  "foxtrot"
+ ],
+ "topic_jive": [
+  "jive"
+ ],
+ "topic_lanciers": [
+  "lanciers"
+ ],
+ "topic_line_dance": [
+  "linedance"
+ ],
+ "topic_polka": [
+  "polka"
+ ],
+ "topic_quickstep": [
+  "quickstep"
+ ],
+ "topic_rumba": [
+  "rumba"
+ ],
+ "topic_salsa": [
+  "salsa"
+ ],
+ "topic_square_dance": [
+  "squaredance"
+ ],
+ "topic_swing": [
+  "swing"
+ ],
+ "topic_tango": [
+  "tango"
+ ],
+ "topic_two_step": [
+  "two-step"
+ ],
+ "topic_viennese_turns": [
+  "wienervalsens drejninger"
+ ],
+ "topic_viennese_waltz": [
+  "wienervals"
+ ],
+ "topic_waltz": [
+  "vals"
+ ]
+}
