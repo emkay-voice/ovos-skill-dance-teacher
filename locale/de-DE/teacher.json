@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "Bei {name} sagt ein Caller die Figuren an, und ihr tanzt sie im Takt."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} Schläge/min"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} Schläge/min"
- ],
  "staff_part_leader": [
   "Führende"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "Walzer"
+ ],
+ "staff_note": [
+  "{tempo} von {full_tempo} Schläge/min"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} von {full_tempo} Schläge/min"
+ ],
+ "staff_box_danced": [
+  "Mal getanzt"
+ ],
+ "staff_box_full": [
+  "im vollen Tempo getanzt"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Getanzt"
  ]
 }

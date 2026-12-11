@@ -56,10 +56,10 @@
   },
   {
    "type": "list",
-   "query": "ovos.teacher.dance.learners",
+   "query": "ovos.dance_teacher.learners",
    "key": "name",
    "title": "{name}",
-   "text": "{grade}",
+   "text": "{grade} · {totals}",
    "meta": "teacher.learner.meta",
    "empty": "teacher.learners.empty",
    "heading": "teacher.learners",
@@ -67,7 +67,7 @@
    "actions": [
     {
      "label": "teacher.report",
-     "download": "ovos.teacher.dance.report",
+     "download": "ovos.dance_teacher.report",
      "file": {
       "data": "pdf",
       "name": "{file}.pdf",
@@ -76,7 +76,7 @@
     },
     {
      "label": "teacher.staffroom",
-     "download": "ovos.teacher.dance.staffroom",
+     "download": "ovos.dance_teacher.staffroom",
      "file": {
       "data": "pdf",
       "name": "{file}.pdf",
@@ -85,7 +85,7 @@
     },
     {
      "label": "teacher.calm",
-     "send": "ovos.teacher.dance.calm"
+     "send": "ovos.dance_teacher.calm"
     }
    ]
   },
@@ -94,12 +94,27 @@
    "actions": [
     {
      "label": "teacher.staffroom_all",
-     "download": "ovos.teacher.dance.staffroom",
+     "download": "ovos.dance_teacher.staffroom",
      "file": {
       "data": "pdf",
       "name": "{file}.pdf",
       "type": "application/pdf"
      }
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "answer_questions",
+     "label": "teacher.answer_questions",
+     "hint": "dance.answer_questions.hint",
+     "type": "checkbox",
+     "default": true
     }
    ]
   },
@@ -178,13 +193,6 @@
      "min": 10,
      "max": 300,
      "step": 5
-    },
-    {
-     "name": "answer_questions",
-     "label": "teacher.answer_questions",
-     "hint": "teacher.answer_questions.hint",
-     "type": "checkbox",
-     "default": true
     }
    ],
    "heading": "dance.settings"

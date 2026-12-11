@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "I {name} kalder en caller figurerne, og I danser dem på takten."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} slag/min"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} slag/min"
- ],
  "staff_part_leader": [
   "fører"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "vals"
+ ],
+ "staff_note": [
+  "{tempo} af {full_tempo} slag/min"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} af {full_tempo} slag/min"
+ ],
+ "staff_box_danced": [
+  "gange danset"
+ ],
+ "staff_box_full": [
+  "danset i fuldt tempo"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Danset"
  ]
 }

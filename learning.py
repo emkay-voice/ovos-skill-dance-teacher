@@ -89,7 +89,8 @@ def next_dance(learner: Optional[dict], dances: dict) -> str:
 def section(learner: dict, dances: dict, texts: dict, line, title: str, now: Optional[float] = None) -> dict:
     """The staff room's section (ovos-teacher-core docs/staffroom.md): which
     dances, at which tempo, in which part. A topic's bar is the dance's tempo
-    steps reached - the tempo to learn it at up to its own."""
+    steps reached - the tempo to learn it at up to its own - and its note
+    says the tempo and the part: "leader · 84 of 90 bpm"."""
     from .teacher import lesson_plan, DANCED
     now = now or time.time()
     done = mine(learner)
@@ -103,12 +104,12 @@ def section(learner: dict, dances: dict, texts: dict, line, title: str, now: Opt
         tempi = [t for kind, t, *_ in lesson_plan(dance) if kind in DANCED]
         reached = int(st.get("tempo", 0))
         step = sum(1 for t in tempi if reached >= t) if not st.get("full") else len(tempi)
-        data = {"name": name, "tempo": reached, "full_tempo": int(dance["tempo"])}
-        key = "staff_topic"
+        data = {"tempo": reached, "full_tempo": int(dance["tempo"])}
+        key = "staff_note"
         if dance.get("follower") and st.get("part") in ("leader", "follower", "both"):
             data["part"] = line(f"staff_part_{st['part']}")
-            key = "staff_topic_part"
-        topics.append({"title": line(key, data), "step": step, "steps": len(tempi) or 1,
+            key = "staff_note_part"
+        topics.append({"title": name, "note": line(key, data), "step": step, "steps": len(tempi) or 1,
                        "tried": int(st.get("danced", 0)), "pct": None, "due": False,
                        "full": bool(st.get("full")), "last_seen": st.get("last_seen")})
         if st.get("full"):
@@ -117,6 +118,10 @@ def section(learner: dict, dances: dict, texts: dict, line, title: str, now: Opt
             covered.append(name)
         if st.get("last_seen") and now - st["last_seen"] < WEEK:
             week.append(name)
+    tried = sum(t["tried"] for t in topics)
     return {"teacher": TEACHER_ID, "title": title, "made": int(now), "grade": learner.get("grade"),
-            "mastered": len(strong), "tried": sum(t["tried"] for t in topics), "pct": None,
+            "mastered": len(strong), "tried": tried, "pct": None,
+            "boxes": [{"value": tried, "label": line("staff_box_danced")},
+                      {"value": len(strong), "label": line("staff_box_full")}],
+            "step_label": line("staff_step"), "tried_label": line("staff_tried"),
             "strong": strong, "this_week": week, "covered": covered, "topics": topics}

@@ -39,7 +39,7 @@ from os.path import dirname, join
 from ovos_bus_client.message import Message
 from ovos_teacher_core import report
 from ovos_teacher_core.answer import Answer
-from ovos_teacher_core.engine import Engine, Level
+from ovos_teacher_core.engine import Topic
 from ovos_teacher_core.skill import TeacherSkill
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
@@ -72,17 +72,6 @@ class _Band:
 
     def __init__(self, skill):
         self.begin, self.tempo, self.end = skill._band_begin, skill._band_tempo, skill._band_end
-
-
-class DanceTopic(Engine):
-    """A dance as teacher-core sees it: a topic with an id and the ages it
-    suits, so the teacher pipeline, the catalogue and school time know it. It
-    makes no problems - the dance teacher teaches in its own way (teacher.py)."""
-    grade_from, grade_to = "p4", "a"
-
-    def __init__(self, dance_id):
-        self.id = dance_id
-        self.levels = [Level("dance", self.grade_from, screen=True)]
 
 
 class DanceTeacherSkill(TeacherSkill):
@@ -121,7 +110,11 @@ class DanceTeacherSkill(TeacherSkill):
     # -- what teacher-core needs to know ------------------------------------
 
     def make_engines(self):
-        return [DanceTopic(dance_id) for dance_id in DANCES]
+        return []                      # no engines: the dance teacher teaches its own way
+
+    def make_topics(self):
+        # every dance - so the teacher pipeline, the catalogue and school time know them
+        return [Topic(dance_id, "p4", "a") for dance_id in DANCES]
 
     @property
     def curriculum_dir(self):
@@ -137,6 +130,11 @@ class DanceTeacherSkill(TeacherSkill):
                                   ("start", self.handle_panel_start),
                                   ("stop", self.handle_panel_stop)):
             self.add_event(BUS + msg_type, handler)
+        # teacher-core's shared learners list, under this page's own prefix (the
+        # control panel only lets a page send messages that start with it)
+        for name, handler in (("learners", self.handle_panel_learners), ("report", self.handle_panel_report),
+                              ("staffroom", self.handle_panel_staffroom), ("calm", self.handle_panel_calm)):
+            self.add_event(BUS + name, handler)
         if self.pipeline_on():
             # the teacher pipeline hears "teach me the waltz" first; what it
             # leaves ("a dance lesson" said some other way) still reaches the
@@ -462,7 +460,7 @@ class DanceTeacherSkill(TeacherSkill):
         if dance_id is None:
             return None
         counted = self.voc_match(utterance, "counted")
-        if not (counted or self.voc_match(utterance, "what_is") or self.voc_match(utterance, "how")):
+        if not (counted or any(self.asks(utterance, kind) for kind in ("what", "how", "tell"))):
             return None
         return self.dance_answer(dance_id, counted)
 
@@ -484,7 +482,9 @@ class DanceTeacherSkill(TeacherSkill):
             a.add(r.pair(key, data))
             for line in words["how"]:
                 a.add(line)
-        a.lesson = dance_id                 # "shall we practise the waltz?" - then_lesson
+        # "shall we practise the waltz?" - then_lesson starts the dance's own lesson
+        a.offer, a.then = "qa_offer_lesson", "lesson"
+        a.offer_data = {"topic": words["name"], "eid": dance_id}
         return a
 
     def _picture(self, dance_id):
@@ -502,6 +502,7 @@ class DanceTeacherSkill(TeacherSkill):
     def section(self, learner):
         r = self._teacher().renderer
         return learning.section(learner, DANCES, self._texts(), r.line, r.line("subject"))
+
 
     def handle_panel_learners(self, message):
         r = self._teacher().renderer

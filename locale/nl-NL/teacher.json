@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "Bij {name} roept een caller de figuren af, en jullie dansen ze op de maat."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} tellen/min"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} tellen/min"
- ],
  "staff_part_leader": [
   "leider"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "de wals"
+ ],
+ "staff_note": [
+  "{tempo} van {full_tempo} tellen/min"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} van {full_tempo} tellen/min"
+ ],
+ "staff_box_danced": [
+  "keer gedanst"
+ ],
+ "staff_box_full": [
+  "op vol tempo gedanst"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Gedanst"
  ]
 }

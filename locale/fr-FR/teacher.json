@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "Dans {name}, un meneur annonce les figures, et on les danse en rythme."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} bpm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} bpm"
- ],
  "staff_part_leader": [
   "guide"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "la valse"
+ ],
+ "staff_note": [
+  "{tempo} sur {full_tempo} bpm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} sur {full_tempo} bpm"
+ ],
+ "staff_box_danced": [
+  "fois dansé"
+ ],
+ "staff_box_full": [
+  "dansé au vrai tempo"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Dansé"
  ]
 }

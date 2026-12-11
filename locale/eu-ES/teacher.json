@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "Dantza honetan norbaitek irudiak esaten ditu, eta erritmoan dantzatzen dituzue. Dantza: {name}."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} kolpe/min"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} kolpe/min"
- ],
  "staff_part_leader": [
   "gidaria"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "baltsa"
+ ],
+ "staff_note": [
+  "{tempo}/{full_tempo} kolpe/min"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo}/{full_tempo} kolpe/min"
+ ],
+ "staff_box_danced": [
+  "aldiz dantzatua"
+ ],
+ "staff_box_full": [
+  "benetako tempoan dantzatua"
+ ],
+ "staff_step": [
+  "Tempoa"
+ ],
+ "staff_tried": [
+  "Dantzatua"
  ]
 }
