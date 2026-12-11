@@ -105,8 +105,8 @@ there are no exercises and no "I show you, we do it together, you try".
   through a whole lesson, and which part they danced (leader, follower or both). Nobody is asked who
   it is before a dance – with no learner, nothing is kept. Nothing of what is said is kept.
 - **The staff room.** That is the dance teacher's section in the shared overview of a learner, and in
-  the "all teachers" PDF from the control panel: "The waltz (leader) – 84/90 bpm", with a bar for the
-  tempo steps reached.
+  the "all teachers" PDF from the control panel: "The waltz", "leader · 84 of 90 bpm", with a bar for
+  the tempo steps reached.
 - **The safety layer.** If a child says something serious in the middle of a dance, the music and the
   dance stop at once and the teacher answers the calm way every teacher does – a grown-up to tell, the
   helpline said and shown. Nothing is kept. "I need a break" pauses the dance, as in every teacher.
@@ -247,8 +247,9 @@ python tools/draw.py            # docs/steps.svg
 `drawing.py` draws the pictures from the step data (pure Python, it runs in Emkay's browser too),
 `teacher.py` gives a lesson or dances a dance on the clock (nothing in it knows about OVOS), `learning.py`
 keeps how far a learner came and writes the staff room's section, `__init__.py` is the skill, on
-ovos-teacher-core's `TeacherSkill`. Each dance is a topic to teacher-core (`DanceTopic`), only so the
-pipeline, the catalogue and school time know it.
+ovos-teacher-core's `TeacherSkill`. The dances are teacher-core topics without engines (`make_topics`), so
+the pipeline, the catalogue and school time know them. The control panel's page is built from
+`controlpanel.teacher.json` with `python -m ovos_teacher_core.controlpanel .`.
 
 ## Plan
 

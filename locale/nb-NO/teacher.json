@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "I {name} roper en caller ut turene, og dere danser dem i takt."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} slag/min"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} slag/min"
- ],
  "staff_part_leader": [
   "fører"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "valsen"
+ ],
+ "staff_note": [
+  "{tempo} av {full_tempo} slag/min"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} av {full_tempo} slag/min"
+ ],
+ "staff_box_danced": [
+  "ganger danset"
+ ],
+ "staff_box_full": [
+  "danset i fullt tempo"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Danset"
  ]
 }

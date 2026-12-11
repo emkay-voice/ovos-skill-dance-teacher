@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "In {name} qualcuno chiama le figure, e voi le ballate a tempo."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} bpm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} bpm"
- ],
  "staff_part_leader": [
   "chi guida"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "il valzer"
+ ],
+ "staff_note": [
+  "{tempo} su {full_tempo} bpm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} su {full_tempo} bpm"
+ ],
+ "staff_box_danced": [
+  "volte ballato"
+ ],
+ "staff_box_full": [
+  "ballato a tempo pieno"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Ballato"
  ]
 }

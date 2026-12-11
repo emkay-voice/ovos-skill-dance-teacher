@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "In {name} a caller calls the figures, and you dance them on the beat."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} bpm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} bpm"
- ],
  "staff_part_leader": [
   "leader"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "the waltz"
+ ],
+ "staff_note": [
+  "{tempo} of {full_tempo} bpm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} of {full_tempo} bpm"
+ ],
+ "staff_box_danced": [
+  "times danced"
+ ],
+ "staff_box_full": [
+  "danced at full tempo"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Danced"
  ]
 }

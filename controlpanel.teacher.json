@@ -1,0 +1,148 @@
+{
+ "controlpanel": 1,
+ "id": "dance-teacher",
+ "title": "dance.title",
+ "group": "learning",
+ "groups": [
+  {
+   "id": "learning",
+   "title": {
+    "key": "nav.group.learning",
+    "label": "Learning"
+   },
+   "order": 8,
+   "level": "everyday"
+  }
+ ],
+ "icon": "controlpanel.svg",
+ "pictures": "images",
+ "bus": "ovos.dance_teacher.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "dance.intro"
+  },
+  {
+   "type": "list",
+   "query": "ovos.dance_teacher.dances",
+   "key": "id",
+   "title": "{name}",
+   "text": "{text}",
+   "meta": "dance.meta",
+   "picture": "picture",
+   "refresh": 10,
+   "actions": [
+    {
+     "label": "dance.lesson",
+     "send": "ovos.dance_teacher.lesson",
+     "done": "dance.started"
+    },
+    {
+     "label": "dance.dance",
+     "send": "ovos.dance_teacher.start",
+     "done": "dance.started"
+    }
+   ],
+   "heading": "dance.dances"
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "common.stop",
+     "send": "ovos.dance_teacher.stop"
+    }
+   ]
+  },
+  {
+   "type": "teacher-core",
+   "only": [
+    "learners",
+    "staffroom_all",
+    "answer_questions"
+   ],
+   "hints": {
+    "answer_questions": "dance.answer_questions.hint"
+   }
+  },
+  {
+   "type": "form",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "music",
+     "label": "dance.music",
+     "type": "checkbox",
+     "default": true,
+     "hint": "dance.music.hint"
+    },
+    {
+     "name": "music_volume",
+     "label": "dance.music_volume",
+     "type": "slider",
+     "default": 40,
+     "min": 10,
+     "max": 100,
+     "step": 5
+    },
+    {
+     "name": "count_aloud",
+     "label": "dance.count",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "part",
+     "label": "dance.part",
+     "type": "select",
+     "default": "leader",
+     "hint": "dance.part.hint",
+     "options": [
+      {
+       "value": "leader",
+       "label": "dance.part.leader"
+      },
+      {
+       "value": "follower",
+       "label": "dance.part.follower"
+      },
+      {
+       "value": "both",
+       "label": "dance.part.both"
+      }
+     ]
+    },
+    {
+     "name": "mirror",
+     "label": "dance.mirror",
+     "type": "checkbox",
+     "default": true,
+     "hint": "dance.mirror.hint"
+    },
+    {
+     "name": "voice_ahead",
+     "label": "dance.voice_ahead",
+     "type": "number",
+     "default": 0.15,
+     "min": 0,
+     "max": 1.5,
+     "step": 0.05,
+     "hint": "dance.voice_ahead.hint"
+    },
+    {
+     "name": "answer_seconds",
+     "label": "dance-teacher.answer_seconds",
+     "hint": "dance-teacher.answer_seconds.hint",
+     "type": "number",
+     "default": 30,
+     "min": 10,
+     "max": 300,
+     "step": 5
+    }
+   ],
+   "heading": "dance.settings"
+  }
+ ]
+}

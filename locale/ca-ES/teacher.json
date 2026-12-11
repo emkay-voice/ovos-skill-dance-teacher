@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "A {name} algú canta les figures, i les balleu al ritme."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} ppm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} ppm"
- ],
  "staff_part_leader": [
   "qui guia"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "el vals"
+ ],
+ "staff_note": [
+  "{tempo} de {full_tempo} ppm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} de {full_tempo} ppm"
+ ],
+ "staff_box_danced": [
+  "vegades ballat"
+ ],
+ "staff_box_full": [
+  "ballat a tempo real"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Ballat"
  ]
 }

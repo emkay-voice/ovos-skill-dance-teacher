@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "Em {name} alguém anuncia as figuras, e vocês dançam no ritmo."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} bpm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} bpm"
- ],
  "staff_part_leader": [
   "quem conduz"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "a valsa"
+ ],
+ "staff_note": [
+  "{tempo} de {full_tempo} bpm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} de {full_tempo} bpm"
+ ],
+ "staff_box_danced": [
+  "vezes dançado"
+ ],
+ "staff_box_full": [
+  "dançado no ritmo real"
+ ],
+ "staff_step": [
+  "Ritmo"
+ ],
+ "staff_tried": [
+  "Dançado"
  ]
 }

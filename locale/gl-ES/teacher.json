@@ -17,12 +17,6 @@
  "qa_counted_set": [
   "En {name} alguén canta as figuras, e bailádelas ao ritmo."
  ],
- "staff_topic": [
-  "{name} – {tempo}/{full_tempo} ppm"
- ],
- "staff_topic_part": [
-  "{name} ({part}) – {tempo}/{full_tempo} ppm"
- ],
  "staff_part_leader": [
   "quen guía"
  ],
@@ -88,5 +82,23 @@
  ],
  "topic_waltz": [
   "a valsa"
+ ],
+ "staff_note": [
+  "{tempo} de {full_tempo} ppm"
+ ],
+ "staff_note_part": [
+  "{part} · {tempo} de {full_tempo} ppm"
+ ],
+ "staff_box_danced": [
+  "veces bailado"
+ ],
+ "staff_box_full": [
+  "bailado a tempo real"
+ ],
+ "staff_step": [
+  "Tempo"
+ ],
+ "staff_tried": [
+  "Bailado"
  ]
 }

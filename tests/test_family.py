@@ -70,12 +70,13 @@ def test_the_texts_are_there_in_every_language(texts):
         assert calm <= set(texts[lang]["say"]), lang
         teacher = json.loads((ROOT / "locale" / lang / "teacher.json").read_text(encoding="utf-8"))
         for key in ("subject", "qa_what", "qa_what_3", "qa_what_set", "qa_counted", "qa_counted_set",
-                    "staff_topic", "staff_topic_part", "staff_part_leader", "staff_part_follower", "staff_part_both"):
+                    "staff_note", "staff_note_part", "staff_box_danced", "staff_box_full", "staff_step",
+                    "staff_tried", "staff_part_leader", "staff_part_follower", "staff_part_both"):
             assert teacher.get(key), (lang, key)
         for dance_id in DANCES:
             assert teacher[f"topic_{dance_id}"] == [texts[lang]["dances"][dance_id]["name"]]
             assert (ROOT / "locale" / lang / f"topic_{dance_id}.voc").read_text(encoding="utf-8").strip()
-        for voc in ("subject", "what_is", "how", "counted"):
+        for voc in ("subject", "counted"):
             assert (ROOT / "locale" / lang / f"{voc}.voc").read_text(encoding="utf-8").strip(), (lang, voc)
 
 
@@ -107,7 +108,9 @@ def test_how_far_sofie_came_is_kept_in_the_shared_file(skill, learners):
     assert waltz["part"] == "leader" and waltz["lesson_at"]
     section = data["learners"]["sofie"]["sections"]["dance"]
     assert section["title"] == "Dance" and section["mastered"] == 1
-    assert section["topics"][0]["title"] == "The waltz (leader) – 90/90 bpm" and section["topics"][0]["full"]
+    assert section["topics"][0]["title"] == "The waltz" and section["topics"][0]["full"]
+    assert section["topics"][0]["note"] == "leader · 90 of 90 bpm" and section["step_label"] == "Tempo"
+    assert section["boxes"] == [{"value": 1, "label": "times danced"}, {"value": 1, "label": "danced at full tempo"}]
     assert section["covered"] == ["The waltz"]
 
 
@@ -146,14 +149,15 @@ def test_the_other_teachers_parts_are_left_alone(skill, learners):
 def test_the_staff_room_pdf_has_the_dance_teachers_section(skill, learners):
     skill.handle_dance(utterance("let's dance the polka"))
     answers = []
-    skill.bus.on("ovos.teacher.dance.staffroom.response", lambda m: answers.append(m.data))
-    skill.handle_panel_staffroom(Message("ovos.teacher.dance.staffroom", {"name": "Sofie"}))
+    skill.bus.on("ovos.dance_teacher.staffroom.response", lambda m: answers.append(m.data))
+    skill.bus.emit(Message("ovos.dance_teacher.staffroom", {"name": "Sofie"}))
     assert base64.b64decode(answers[-1]["pdf"]).startswith(b"%PDF")
     sofie = json.load(open(learners, encoding="utf-8"))["learners"]["sofie"]
-    assert sofie["sections"]["dance"]["topics"][0]["title"] == "The polka (leader) – 120/120 bpm"
+    assert sofie["sections"]["dance"]["topics"][0]["title"] == "The polka"
+    assert sofie["sections"]["dance"]["topics"][0]["note"] == "leader · 120 of 120 bpm"
     rows = []
-    skill.bus.on("ovos.teacher.dance.learners.response", lambda m: rows.append(m.data))
-    skill.handle_panel_learners(Message("ovos.teacher.dance.learners"))
+    skill.bus.on("ovos.dance_teacher.learners.response", lambda m: rows.append(m.data))
+    skill.bus.emit(Message("ovos.dance_teacher.learners"))
     assert rows[-1]["items"][0]["name"] == "Sofie" and "the polka" in rows[-1]["items"][0]["topics"]
 
 
@@ -245,7 +249,8 @@ def test_i_need_a_break_pauses_the_dance(skill):
 
 def test_what_is_a_waltz(skill):
     a = skill.answer_question("what is a waltz")
-    assert a.title == "The waltz" and a.lesson == "waltz" and a.conf >= 0.85
+    assert a.title == "The waltz" and a.conf >= 0.85
+    assert a.offer == "qa_offer_lesson" and a.then == "lesson" and a.offer_data["eid"] == "waltz"
     assert a.lines[0][0] == "You dance the waltz in threes – one, two, three – at about 90 beats a minute."
     assert a.lines[1][0].startswith("The box step")
     assert a.drawing["kind"] == "svg" and a.drawing["svg"].startswith("<svg")
@@ -296,11 +301,35 @@ def test_the_catalogue_reads_it(skill):
 
 def test_the_control_panel_has_the_shared_learners(texts):
     page = json.loads((ROOT / "controlpanel.json").read_text(encoding="utf-8"))
-    learners = [b for b in page["blocks"] if b.get("query") == "ovos.teacher.dance.learners"][0]
+    learners = [b for b in page["blocks"] if b.get("query") == "ovos.dance_teacher.learners"][0]
     sends = {a.get("send") or a.get("download") for a in learners["actions"]}
-    assert sends == {"ovos.teacher.dance.report", "ovos.teacher.dance.staffroom", "ovos.teacher.dance.calm"}
+    assert sends == {"ovos.dance_teacher.report", "ovos.dance_teacher.staffroom", "ovos.dance_teacher.calm"}
     fields = {f["name"] for b in page["blocks"] if b["type"] == "form" for f in b["fields"]}
     assert "answer_questions" in fields and "practice_count" not in fields
     for lang in LANGS:
         words = json.loads((ROOT / "locale" / lang / "controlpanel.json").read_text(encoding="utf-8"))
-        assert {"teacher.learners", "teacher.calm", "teacher.staffroom", "teacher.answer_questions"} <= set(words)
+        assert {"teacher.learners", "teacher.calm", "teacher.staffroom", "teacher.answer_questions",
+                "dance.answer_questions.hint"} <= set(words)
+
+
+def test_the_page_only_sends_its_own_messages():
+    """The control panel refuses a page whose messages don't start with its own prefix."""
+    page = json.loads((ROOT / "controlpanel.json").read_text(encoding="utf-8"))
+    sent = set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            sent.update(v for k, v in o.items() if k in ("query", "send", "download"))
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(page)
+    assert sent and all(m.startswith(page["bus"]) for m in sent), sent
+
+
+def test_the_page_is_built_from_controlpanel_teacher_json():
+    from ovos_teacher_core import controlpanel
+    page, _ = controlpanel.build(str(ROOT))
+    assert page == json.loads((ROOT / "controlpanel.json").read_text(encoding="utf-8"))
