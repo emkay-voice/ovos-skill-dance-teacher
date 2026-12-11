@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Ball"
+ ],
+ "qa_what_3": [
+  "{name} es balla en tres – un, dos, tres – a uns {tempo} polsos per minut."
+ ],
+ "qa_what": [
+  "{name} es balla a uns {tempo} polsos per minut."
+ ],
+ "qa_what_set": [
+  "{name} es balla en un grup de parelles, amb algú que va cantant les figures."
+ ],
+ "qa_counted": [
+  "{name} es compta així: {counts}."
+ ],
+ "qa_counted_set": [
+  "A {name} algú canta les figures, i les balleu al ritme."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} ppm"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} ppm"
+ ],
+ "staff_part_leader": [
+  "qui guia"
+ ],
+ "staff_part_follower": [
+  "qui segueix"
+ ],
+ "staff_part_both": [
+  "tots dos"
+ ],
+ "topic_bachata": [
+  "la bachata"
+ ],
+ "topic_chacha": [
+  "el txa-txa-txa"
+ ],
+ "topic_contra": [
+  "la contradansa"
+ ],
+ "topic_four_wall": [
+  "el ball en línia de quatre parets"
+ ],
+ "topic_foxtrot": [
+  "el foxtrot"
+ ],
+ "topic_jive": [
+  "el jive"
+ ],
+ "topic_lanciers": [
+  "els llancers"
+ ],
+ "topic_line_dance": [
+  "el ball en línia"
+ ],
+ "topic_polka": [
+  "la polca"
+ ],
+ "topic_quickstep": [
+  "el quickstep"
+ ],
+ "topic_rumba": [
+  "la rumba"
+ ],
+ "topic_salsa": [
+  "la salsa"
+ ],
+ "topic_square_dance": [
+  "el square dance"
+ ],
+ "topic_swing": [
+  "el swing"
+ ],
+ "topic_tango": [
+  "el tango"
+ ],
+ "topic_two_step": [
+  "el two-step"
+ ],
+ "topic_viennese_turns": [
+  "els girs del vals vienès"
+ ],
+ "topic_viennese_waltz": [
+  "el vals vienès"
+ ],
+ "topic_waltz": [
+  "el vals"
+ ]
+}

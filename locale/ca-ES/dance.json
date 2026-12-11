@@ -46,7 +46,15 @@
   "part_leader": "La part de qui guia.",
   "part_follower": "La part de qui segueix, en rosa.",
   "part_both": "Les dues parts: qui guia en groc, qui segueix en rosa.",
-  "walk_through": "Primer un assaig, a poc a poc, sense música; jo ho canto."
+  "walk_through": "Primer un assaig, a poc a poc, sense música; jo ho canto.",
+  "calm_plan": "Primer mirem. Després comptem a poc a poc. Després toca la banda, a poc a poc i després una mica més ràpid. Després hem acabat.",
+  "calm_plan_set": "Primer la repassem a poc a poc, sense música. Després toca la banda. Després hem acabat.",
+  "calm_plan_dance": "La banda toca, i ballem. Després hem acabat.",
+  "calm_ready": "Ara la banda comença a tocar.",
+  "calm_with_band": "Ara la banda comença a tocar. Encara a poc a poc.",
+  "calm_faster": "Ara una mica més ràpid. La música va una mica més ràpid.",
+  "calm_full_tempo": "Ara el tempo de veritat. La música va més ràpid.",
+  "calm_last": "Última volta. Després la música s'atura."
  },
  "dances": {
   "waltz": {

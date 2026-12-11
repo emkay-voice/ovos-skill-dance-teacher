@@ -21,5 +21,15 @@
  "dance.part.follower": "Quem é conduzido",
  "dance.part.both": "As duas",
  "dance-teacher.answer_seconds": "Tempo para pensar (segundos)",
- "dance-teacher.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil."
+ "dance-teacher.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – ouvindo sem palavra de ativação – antes de um lembrete gentil.",
+ "teacher.answer_questions": "Responder perguntas",
+ "teacher.answer_questions.hint": "Responder a perguntas sobre dança feitas ao assistente – \"o que é uma valsa?\", \"como se conta o chá-chá-chá?\" – antes da Wikipédia, e oferecer uma aula.",
+ "teacher.calm": "Modo calmo",
+ "teacher.calm.hint": "Modo calmo ligado ou desligado para este perfil",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Perfis",
+ "teacher.learners.empty": "Ainda não há perfis. Diga «é a vez da Sofia», com o seu nome ou o de quem aprende, para adicionar um.",
+ "teacher.report": "Baixar em PDF",
+ "teacher.staffroom": "Todos os professores em PDF",
+ "teacher.staffroom_all": "Todos os perfis: todos os professores em PDF"
 }

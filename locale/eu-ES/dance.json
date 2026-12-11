@@ -46,7 +46,15 @@
   "part_leader": "Gidariaren zatia.",
   "part_follower": "Jarraitzailearen zatia, arrosaz.",
   "part_both": "Bi zatiak: gidaria horiz, jarraitzailea arrosaz.",
-  "walk_through": "Lehenik entsegu bat, poliki, musikarik gabe; nik deituko dut."
+  "walk_through": "Lehenik entsegu bat, poliki, musikarik gabe; nik deituko dut.",
+  "calm_plan": "Lehenik begiratu egingo dugu. Gero poliki zenbatuko dugu. Gero taldeak joko du, poliki eta gero pixka bat azkarrago. Gero amaituko dugu.",
+  "calm_plan_set": "Lehenik poliki errepasatuko dugu, musikarik gabe. Gero taldeak joko du. Gero amaituko dugu.",
+  "calm_plan_dance": "Taldeak jotzen du, eta dantzatu egingo dugu. Gero amaituko dugu.",
+  "calm_ready": "Orain taldea jotzen hasiko da.",
+  "calm_with_band": "Orain taldea jotzen hasiko da. Oraindik poliki.",
+  "calm_faster": "Orain pixka bat azkarrago. Musika pixka bat azkartuko da.",
+  "calm_full_tempo": "Orain benetako tempoa. Musika azkartuko da.",
+  "calm_last": "Azken itzulia. Gero musika geldituko da."
  },
  "dances": {
   "waltz": {

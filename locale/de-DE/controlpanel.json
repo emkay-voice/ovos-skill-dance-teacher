@@ -21,5 +21,15 @@
  "dance.part.follower": "Folgende",
  "dance.part.both": "Beide",
  "dance-teacher.answer_seconds": "Bedenkzeit (Sekunden)",
- "dance-teacher.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung."
+ "dance-teacher.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung.",
+ "teacher.answer_questions": "Fragen beantworten",
+ "teacher.answer_questions.hint": "Fragen zum Tanzen an den Assistenten beantworten – „Was ist ein Walzer?\", „Wie zählt man Cha-Cha?\" – vor Wikipedia, und eine Stunde anbieten.",
+ "teacher.calm": "Ruhiger Modus",
+ "teacher.calm.hint": "Ruhigen Modus für diese Person ein- oder ausschalten",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Lernende",
+ "teacher.learners.empty": "Noch keine Lernenden. Sag „Sofie ist dran“ – mit deinem Namen oder dem von dem, der lernt –, um jemanden hinzuzufügen.",
+ "teacher.report": "Als PDF herunterladen",
+ "teacher.staffroom": "Alle Lehrer als PDF",
+ "teacher.staffroom_all": "Alle Lernenden: alle Lehrer als PDF"
 }

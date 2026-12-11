@@ -8,6 +8,10 @@
   "name": "Dantza irakaslea",
   "description": "Ikasi etxean dantzatzen, ahotsarekin: erritmoan pizten diren oinatzak, dantzan ari den irudi bat eta Emkay dantzaren denborak zenbatzen, jam bandak musika jotzen duen bitartean. Hasteko, baltsa, txa-txa-txa, swinga, salsa eta lerroko dantza bat.",
   "examples": [
+    "Irakatsi iezadazu dantza.",
+    "Baltsa irakatsiko al didazu?",
+    "Eskola ordua da!",
+    "Zer ikasiko dugu gaur?",
     "irakatsi baltsa",
     "dantza dezagun txa-txa-txa",
     "erakutsi salsa nola dantzatzen den",

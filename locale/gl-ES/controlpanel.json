@@ -21,5 +21,15 @@
  "dance.part.follower": "Quen segue",
  "dance.part.both": "As dúas",
  "dance-teacher.answer_seconds": "Tempo para pensar (segundos)",
- "dance-teacher.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable."
+ "dance-teacher.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable.",
+ "teacher.answer_questions": "Responder preguntas",
+ "teacher.answer_questions.hint": "Responder ás preguntas sobre baile que se lle fan ao asistente – «que é un valse?», «como se conta o chachachá?» – antes ca a Wikipedia, e ofrecer unha clase.",
+ "teacher.calm": "Modo tranquilo",
+ "teacher.calm.hint": "Modo tranquilo si ou non para este perfil",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Perfís",
+ "teacher.learners.empty": "Aínda non hai perfís. Di «tócalle a Sofía», co teu nome ou o de quen aprende, para engadir un.",
+ "teacher.report": "Descargar en PDF",
+ "teacher.staffroom": "Todos os mestres en PDF",
+ "teacher.staffroom_all": "Todos os perfís: todos os mestres en PDF"
 }

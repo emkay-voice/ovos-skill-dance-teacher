@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Dansen"
+ ],
+ "qa_what_3": [
+  "Je danst {name} in drieën – een, twee, drie – op ongeveer {tempo} tellen per minuut."
+ ],
+ "qa_what": [
+  "Je danst {name} op ongeveer {tempo} tellen per minuut."
+ ],
+ "qa_what_set": [
+  "Je danst {name} in een groep paren, en een caller roept de figuren af."
+ ],
+ "qa_counted": [
+  "Je telt {name} zo: {counts}."
+ ],
+ "qa_counted_set": [
+  "Bij {name} roept een caller de figuren af, en jullie dansen ze op de maat."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} tellen/min"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} tellen/min"
+ ],
+ "staff_part_leader": [
+  "leider"
+ ],
+ "staff_part_follower": [
+  "volger"
+ ],
+ "staff_part_both": [
+  "beide"
+ ],
+ "topic_bachata": [
+  "bachata"
+ ],
+ "topic_chacha": [
+  "de cha-cha-cha"
+ ],
+ "topic_contra": [
+  "contra dance"
+ ],
+ "topic_four_wall": [
+  "de four-wall line dance"
+ ],
+ "topic_foxtrot": [
+  "de foxtrot"
+ ],
+ "topic_jive": [
+  "de jive"
+ ],
+ "topic_lanciers": [
+  "de lanciers"
+ ],
+ "topic_line_dance": [
+  "de line dance"
+ ],
+ "topic_polka": [
+  "de polka"
+ ],
+ "topic_quickstep": [
+  "de quickstep"
+ ],
+ "topic_rumba": [
+  "de rumba"
+ ],
+ "topic_salsa": [
+  "salsa"
+ ],
+ "topic_square_dance": [
+  "square dance"
+ ],
+ "topic_swing": [
+  "swing"
+ ],
+ "topic_tango": [
+  "de tango"
+ ],
+ "topic_two_step": [
+  "de two-step"
+ ],
+ "topic_viennese_turns": [
+  "de draaien van de Weense wals"
+ ],
+ "topic_viennese_waltz": [
+  "de Weense wals"
+ ],
+ "topic_waltz": [
+  "de wals"
+ ]
+}

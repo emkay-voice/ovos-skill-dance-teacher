@@ -46,7 +46,15 @@
   "part_leader": "The leader's part.",
   "part_follower": "The follower's part, in pink.",
   "part_both": "Both parts: the leader in yellow, the follower in pink.",
-  "walk_through": "First a walk-through, slowly, without music – I'll call it."
+  "walk_through": "First a walk-through, slowly, without music – I'll call it.",
+  "calm_plan": "First we watch. Then we count slowly. Then the band plays, slowly and then a little faster. Then we are done.",
+  "calm_plan_set": "First we walk it through slowly, without music. Then the band plays. Then we are done.",
+  "calm_plan_dance": "The band plays, and we dance. Then we are done.",
+  "calm_ready": "Now the band starts playing.",
+  "calm_with_band": "Now the band starts playing. Still slowly.",
+  "calm_faster": "Now a little faster. The music gets a little faster.",
+  "calm_full_tempo": "Now the real tempo. The music gets faster.",
+  "calm_last": "Last time round. Then the music stops."
  },
  "dances": {
   "waltz": {

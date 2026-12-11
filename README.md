@@ -92,6 +92,37 @@ You can say "slower" (back a step; with the band, the band a bit slower), "again
 or so. When a dance has more figures than its basic step, they will be put together into a small
 routine here.
 
+## One of the teacher family
+
+The dance teacher is one of Emkay's teachers on
+[ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), and shares with them what isn't
+about dancing. It still teaches its own way – the beat, the footprints, the figure and the band – so
+there are no exercises and no "I show you, we do it together, you try".
+
+- **The same learners as the other teachers.** "It's Sofie's turn" means Sofie here too. When someone
+  is learning on the device, the dance teacher keeps which dances they have danced, the fastest tempo
+  they danced each one at, whether they got all the way to the dance's own tempo, whether they went
+  through a whole lesson, and which part they danced (leader, follower or both). Nobody is asked who
+  it is before a dance – with no learner, nothing is kept. Nothing of what is said is kept.
+- **The staff room.** That is the dance teacher's section in the shared overview of a learner, and in
+  the "all teachers" PDF from the control panel: "The waltz (leader) – 84/90 bpm", with a bar for the
+  tempo steps reached.
+- **The safety layer.** If a child says something serious in the middle of a dance, the music and the
+  dance stop at once and the teacher answers the calm way every teacher does – a grown-up to tell, the
+  helpline said and shown. Nothing is kept. "I need a break" pauses the dance, as in every teacher.
+- **Calm mode**, turned on per learner in the control panel, without any label or reason. The plan
+  first ("First we watch. Then we count slowly. Then the band plays … Then we are done."), the
+  watching slower and twice, the same words every time, a warning before the band starts, before it
+  gets faster and before the last time round, no big last chord – and the lesson's parts as dots in the
+  corner of the picture, filled in as you go.
+- **The teacher pipeline and the catalogue.** "Teach me the tango", "shall we practise the jive?",
+  "school time" – the pipeline knows every dance (`subject.voc`, `topic_<dance>.voc`), so Emkay can
+  point to the dance teacher, offer to fetch it, and only load it when someone wants to dance.
+- **Answers.** "What is a waltz?", "how is the cha-cha counted?" are answered with the dance's
+  picture, before Wikipedia – and "Shall we practise it?" afterwards starts a lesson.
+- **The control panel** has the shared learners list (PDFs, calm mode) and "answer questions" beside
+  the dances and the dance settings.
+
 ## The dances
 
 Now: the waltz box step, the cha-cha basic, the rumba box (slow, quick-quick), the swing six-count
@@ -214,7 +245,10 @@ python tools/draw.py            # docs/steps.svg
 ```
 
 `drawing.py` draws the pictures from the step data (pure Python, it runs in Emkay's browser too),
-`teacher.py` gives a lesson or dances a dance on the clock (nothing in it knows about OVOS), `__init__.py` is the skill.
+`teacher.py` gives a lesson or dances a dance on the clock (nothing in it knows about OVOS), `learning.py`
+keeps how far a learner came and writes the staff room's section, `__init__.py` is the skill, on
+ovos-teacher-core's `TeacherSkill`. Each dance is a topic to teacher-core (`DanceTopic`), only so the
+pipeline, the catalogue and school time know it.
 
 ## Plan
 
@@ -224,6 +258,8 @@ python tools/draw.py            # docs/steps.svg
 4. More dances and styles; ~~couples with the leader and the follower~~ (done: the leader in yellow,
    the follower in pink, side by side or one part alone; a setting and "I'm the follower").
 5. Lanciers, contra and square dance, with formations from above and Emkay as the caller.
+6. ~~One of the teacher family on ovos-teacher-core: learners, the staff room, safety, calm mode, the
+   pipeline and answers (#11).~~
 
 ## License
 

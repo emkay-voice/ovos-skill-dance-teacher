@@ -46,7 +46,15 @@
   "part_leader": "Der Part des Führenden.",
   "part_follower": "Der Part der Folgenden, in Rosa.",
   "part_both": "Beide Parts: der Führende in Gelb, die Folgende in Rosa.",
-  "walk_through": "Zuerst ein Durchgang, langsam, ohne Musik – ich sage an."
+  "walk_through": "Zuerst ein Durchgang, langsam, ohne Musik – ich sage an.",
+  "calm_plan": "Erst schauen wir zu. Dann zählen wir langsam. Dann spielt die Band, langsam und dann etwas schneller. Dann sind wir fertig.",
+  "calm_plan_set": "Erst gehen wir ihn langsam durch, ohne Musik. Dann spielt die Band. Dann sind wir fertig.",
+  "calm_plan_dance": "Die Band spielt, und wir tanzen. Dann sind wir fertig.",
+  "calm_ready": "Jetzt fängt die Band an zu spielen.",
+  "calm_with_band": "Jetzt fängt die Band an zu spielen. Noch langsam.",
+  "calm_faster": "Jetzt etwas schneller. Die Musik wird etwas schneller.",
+  "calm_full_tempo": "Jetzt das richtige Tempo. Die Musik wird schneller.",
+  "calm_last": "Letzte Runde. Dann hört die Musik auf."
  },
  "dances": {
   "waltz": {

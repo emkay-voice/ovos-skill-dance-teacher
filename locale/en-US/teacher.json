@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Dance"
+ ],
+ "qa_what_3": [
+  "You dance {name} in threes – one, two, three – at about {tempo} beats a minute."
+ ],
+ "qa_what": [
+  "You dance {name} at about {tempo} beats a minute."
+ ],
+ "qa_what_set": [
+  "You dance {name} in a set of couples, with a caller calling the figures."
+ ],
+ "qa_counted": [
+  "You count {name} like this: {counts}."
+ ],
+ "qa_counted_set": [
+  "In {name} a caller calls the figures, and you dance them on the beat."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} bpm"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} bpm"
+ ],
+ "staff_part_leader": [
+  "leader"
+ ],
+ "staff_part_follower": [
+  "follower"
+ ],
+ "staff_part_both": [
+  "both parts"
+ ],
+ "topic_bachata": [
+  "bachata"
+ ],
+ "topic_chacha": [
+  "the cha-cha"
+ ],
+ "topic_contra": [
+  "contra dance"
+ ],
+ "topic_four_wall": [
+  "the four-wall line dance"
+ ],
+ "topic_foxtrot": [
+  "the foxtrot"
+ ],
+ "topic_jive": [
+  "the jive"
+ ],
+ "topic_lanciers": [
+  "the lanciers"
+ ],
+ "topic_line_dance": [
+  "the line dance"
+ ],
+ "topic_polka": [
+  "the polka"
+ ],
+ "topic_quickstep": [
+  "the quickstep"
+ ],
+ "topic_rumba": [
+  "the rumba"
+ ],
+ "topic_salsa": [
+  "salsa"
+ ],
+ "topic_square_dance": [
+  "square dance"
+ ],
+ "topic_swing": [
+  "swing"
+ ],
+ "topic_tango": [
+  "the tango"
+ ],
+ "topic_two_step": [
+  "the two-step"
+ ],
+ "topic_viennese_turns": [
+  "the Viennese waltz turns"
+ ],
+ "topic_viennese_waltz": [
+  "the Viennese waltz"
+ ],
+ "topic_waltz": [
+  "the waltz"
+ ]
+}

@@ -46,7 +46,15 @@
   "part_leader": "Førerens del.",
   "part_follower": "Følgerens del, i rosa.",
   "part_both": "Begge delene: føreren i gult, følgeren i rosa.",
-  "walk_through": "Først en gjennomgang, sakte, uten musikk – jeg roper den ut."
+  "walk_through": "Først en gjennomgang, sakte, uten musikk – jeg roper den ut.",
+  "calm_plan": "Først ser vi. Så teller vi sakte. Så spiller bandet, sakte og så litt fortere. Så er vi ferdige.",
+  "calm_plan_set": "Først går vi gjennom den sakte, uten musikk. Så spiller bandet. Så er vi ferdige.",
+  "calm_plan_dance": "Bandet spiller, og vi danser. Så er vi ferdige.",
+  "calm_ready": "Nå begynner bandet å spille.",
+  "calm_with_band": "Nå begynner bandet å spille. Fortsatt sakte.",
+  "calm_faster": "Nå litt fortere. Musikken blir litt fortere.",
+  "calm_full_tempo": "Nå det riktige tempoet. Musikken blir fortere.",
+  "calm_last": "Siste runde. Så stopper musikken."
  },
  "dances": {
   "waltz": {

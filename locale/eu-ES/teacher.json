@@ -1,0 +1,92 @@
+{
+ "subject": [
+  "Dantza"
+ ],
+ "qa_what_3": [
+  "Dantza hau hirunaka dantzatzen da – bat, bi, hiru – minutuko {tempo} bat kolperekin. Izena: {name}."
+ ],
+ "qa_what": [
+  "Dantza hau minutuko {tempo} bat kolperekin dantzatzen da. Izena: {name}."
+ ],
+ "qa_what_set": [
+  "Dantza hau bikote-talde batean dantzatzen da, eta norbaitek irudiak esaten ditu. Izena: {name}."
+ ],
+ "qa_counted": [
+  "Honela zenbatzen da: {counts}. Dantza: {name}."
+ ],
+ "qa_counted_set": [
+  "Dantza honetan norbaitek irudiak esaten ditu, eta erritmoan dantzatzen dituzue. Dantza: {name}."
+ ],
+ "staff_topic": [
+  "{name} – {tempo}/{full_tempo} kolpe/min"
+ ],
+ "staff_topic_part": [
+  "{name} ({part}) – {tempo}/{full_tempo} kolpe/min"
+ ],
+ "staff_part_leader": [
+  "gidaria"
+ ],
+ "staff_part_follower": [
+  "jarraitzailea"
+ ],
+ "staff_part_both": [
+  "biak"
+ ],
+ "topic_bachata": [
+  "bachata"
+ ],
+ "topic_chacha": [
+  "txa-txa-txa"
+ ],
+ "topic_contra": [
+  "kontradantza"
+ ],
+ "topic_four_wall": [
+  "lau hormako lerroko dantza"
+ ],
+ "topic_foxtrot": [
+  "foxtrota"
+ ],
+ "topic_jive": [
+  "jivea"
+ ],
+ "topic_lanciers": [
+  "lanzeroak"
+ ],
+ "topic_line_dance": [
+  "lerroko dantza"
+ ],
+ "topic_polka": [
+  "polka"
+ ],
+ "topic_quickstep": [
+  "quickstepa"
+ ],
+ "topic_rumba": [
+  "rumba"
+ ],
+ "topic_salsa": [
+  "salsa"
+ ],
+ "topic_square_dance": [
+  "square dancea"
+ ],
+ "topic_swing": [
+  "swinga"
+ ],
+ "topic_tango": [
+  "tangoa"
+ ],
+ "topic_two_step": [
+  "two-stepa"
+ ],
+ "topic_viennese_turns": [
+  "Vienako baltsaren birak"
+ ],
+ "topic_viennese_waltz": [
+  "Vienako baltsa"
+ ],
+ "topic_waltz": [
+  "baltsa"
+ ]
+}

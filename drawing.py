@@ -520,6 +520,27 @@ def big_count(st, count_in=None, x=22, anchor="start", accent=LIT):
             f'{FONT}>{escape(text)}</text>')
 
 
+def plan_dots(plan):
+    """Calm mode: the lesson's parts as a row of dots in the top corner - the
+    ones done filled, the one now lit and bigger, the ones to come open. No
+    words, so it is the same in every language."""
+    if not plan:
+        return ""
+    n, at = int(plan[0]), int(plan[1])
+    gap = 15
+    x0 = W - 14 - (n - 1) * gap
+    out = []
+    for i in range(n):
+        x = x0 + i * gap
+        if i < at:
+            out.append(f'<circle cx="{x}" cy="14" r="4" fill="{GREY}"/>')
+        elif i == at:
+            out.append(f'<circle cx="{x}" cy="14" r="6" fill="{LIT}"/>')
+        else:
+            out.append(f'<circle cx="{x}" cy="14" r="4" stroke="{GREY}" stroke-width="1.5"/>')
+    return "".join(out)
+
+
 def svg(body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" fill="none" '
             f'stroke-linecap="round" stroke-linejoin="round"><style>{STYLE}</style>{body}</svg>\n')
@@ -529,13 +550,21 @@ def svg(body):
 HALVES = ((8, 112, 236, 360), (244, 112, 472, 360))
 
 
-def frame(dance, beat, mirror=True, feet_only=False, count_in=None, part="leader"):
+def frame(dance, beat, mirror=True, feet_only=False, count_in=None, part="leader", plan=None):
     """The picture at `beat` (beats since the dance began; before 0 it stands
     ready). `dance` is a dance (DANCES[id]) or its id. mirror: like a teacher
     facing the class (your left on the left). feet_only: just the footprints.
     count_in: a count to show big before the dance begins ("5" ... "8").
     part: "leader", "follower" (in the follower's colour) or "both" - the
-    two parts side by side, each in its colour, a small figure above each."""
+    two parts side by side, each in its colour, a small figure above each.
+    plan: (parts, the part now) - calm mode's dots in the top corner."""
+    picture = _frame(dance, beat, mirror, feet_only, count_in, part)
+    if not plan:
+        return picture
+    return picture.replace("</svg>", plan_dots(plan) + "</svg>")
+
+
+def _frame(dance, beat, mirror, feet_only, count_in, part):
     if isinstance(dance, str):
         dance = DANCES[dance]
     if dance.get("kind") == "set":

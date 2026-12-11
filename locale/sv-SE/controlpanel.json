@@ -21,5 +21,15 @@
  "dance.part.follower": "Följarens",
  "dance.part.both": "Båda",
  "dance-teacher.answer_seconds": "Betänketid (sekunder)",
- "dance-teacher.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse."
+ "dance-teacher.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse.",
+ "teacher.answer_questions": "Svara på frågor",
+ "teacher.answer_questions.hint": "Svara på frågor om dans som ställs till assistenten – \"vad är en vals?\", \"hur räknas cha-cha?\" – före Wikipedia, och erbjud en lektion.",
+ "teacher.calm": "Lugnt läge",
+ "teacher.calm.hint": "Lugnt läge på eller av för den här profilen",
+ "teacher.learner.meta": "{topics}",
+ "teacher.learners": "Profiler",
+ "teacher.learners.empty": "Inga profiler än. Säg ”det är Sofies tur” – med ditt eget namn eller namnet på den som ska lära sig – för att lägga till en.",
+ "teacher.report": "Ladda ner som PDF",
+ "teacher.staffroom": "Alla lärare som PDF",
+ "teacher.staffroom_all": "Alla profiler: alla lärare som PDF"
 }

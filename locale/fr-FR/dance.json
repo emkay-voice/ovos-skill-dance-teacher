@@ -46,7 +46,15 @@
   "part_leader": "La partie du guide.",
   "part_follower": "La partie du suiveur, en rose.",
   "part_both": "Les deux parties : le guide en jaune, le suiveur en rose.",
-  "walk_through": "D'abord une répétition, lentement, sans musique – j'annonce."
+  "walk_through": "D'abord une répétition, lentement, sans musique – j'annonce.",
+  "calm_plan": "D'abord, on regarde. Ensuite, on compte lentement. Ensuite, l'orchestre joue, lentement puis un peu plus vite. Ensuite, on a fini.",
+  "calm_plan_set": "D'abord, on la parcourt lentement, sans musique. Ensuite, l'orchestre joue. Ensuite, on a fini.",
+  "calm_plan_dance": "L'orchestre joue, et on danse. Ensuite, on a fini.",
+  "calm_ready": "Maintenant, l'orchestre commence à jouer.",
+  "calm_with_band": "Maintenant, l'orchestre commence à jouer. Toujours lentement.",
+  "calm_faster": "Maintenant un peu plus vite. La musique va un peu plus vite.",
+  "calm_full_tempo": "Maintenant le vrai tempo. La musique va plus vite.",
+  "calm_last": "Dernier tour. Ensuite, la musique s'arrête."
  },
  "dances": {
   "waltz": {
