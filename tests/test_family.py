@@ -159,6 +159,7 @@ def test_the_staff_room_pdf_has_the_dance_teachers_section(skill, learners):
     skill.bus.on("ovos.dance_teacher.learners.response", lambda m: rows.append(m.data))
     skill.bus.emit(Message("ovos.dance_teacher.learners"))
     assert rows[-1]["items"][0]["name"] == "Sofie" and "the polka" in rows[-1]["items"][0]["topics"]
+    assert len(rows) == 1           # one answer: teacher-core hears the page's prefix, nobody twice
 
 
 def test_school_time_picks_the_dance_begun(skill, learners):
