@@ -130,11 +130,8 @@ class DanceTeacherSkill(TeacherSkill):
                                   ("start", self.handle_panel_start),
                                   ("stop", self.handle_panel_stop)):
             self.add_event(BUS + msg_type, handler)
-        # teacher-core's shared learners list, under this page's own prefix (the
-        # control panel only lets a page send messages that start with it)
-        for name, handler in (("learners", self.handle_panel_learners), ("report", self.handle_panel_report),
-                              ("staffroom", self.handle_panel_staffroom), ("calm", self.handle_panel_calm)):
-            self.add_event(BUS + name, handler)
+        # teacher-core's shared blocks (learners, report, staff room, calm) are
+        # heard under this page's own prefix by TeacherSkill itself (0.1.0a50)
         if self.pipeline_on():
             # the teacher pipeline hears "teach me the waltz" first; what it
             # leaves ("a dance lesson" said some other way) still reaches the
