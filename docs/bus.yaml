@@ -1,0 +1,26 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.jamband.background.start:
+    when: the jam band plays the dance's style at tempo, after intro bars; the dance starts on its top
+  ovos.jamband.background.stop:
+    when: stops the jam band's background music
+    data: '{finish, source}'
+  ovos.jamband.background.tempo:
+    when: 'the band a little faster (or slower) from the next bar line: the new grid, its start the bar the new
+      tempo begins on'
+    data: '{tempo}'
+listens:
+  ovos.dance_teacher.dances:
+    does: 'control panel: the dances it teaches'
+  ovos.dance_teacher.lesson:
+    does: 'control panel: the lesson on now'
+  ovos.dance_teacher.start:
+    does: 'control panel: starts a dance'
+  ovos.dance_teacher.stop:
+    does: 'control panel: stops the dance'
+  ovos.jamband.background.start.response:
+    does: 'the jam band''s answer: whether background music started'
+  ovos.jamband.background.tempo.response:
+    does: the answer to ovos.jamband.background.tempo, which it asked
