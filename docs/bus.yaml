@@ -2,6 +2,12 @@
 # (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
 
 emits:
+  ovos.dance_teacher.ended:
+    when: a dance ended
+    data: '{dance}'
+  ovos.dance_teacher.step:
+    when: the next step of the dance
+    data: '{dance, running}'
   ovos.jamband.background.start:
     when: the jam band plays the dance's style at tempo, after intro bars; the dance starts on its top
   ovos.jamband.background.stop:
