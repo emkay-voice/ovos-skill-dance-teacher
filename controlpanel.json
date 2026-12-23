@@ -86,6 +86,10 @@
     {
      "label": "teacher.calm",
      "send": "ovos.dance_teacher.calm"
+    },
+    {
+     "label": "teacher.faces",
+     "send": "ovos.dance_teacher.faces"
     }
    ]
   },
