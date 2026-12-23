@@ -304,7 +304,8 @@ def test_the_control_panel_has_the_shared_learners(texts):
     page = json.loads((ROOT / "controlpanel.json").read_text(encoding="utf-8"))
     learners = [b for b in page["blocks"] if b.get("query") == "ovos.dance_teacher.learners"][0]
     sends = {a.get("send") or a.get("download") for a in learners["actions"]}
-    assert sends == {"ovos.dance_teacher.report", "ovos.dance_teacher.staffroom", "ovos.dance_teacher.calm"}
+    assert sends == {"ovos.dance_teacher.report", "ovos.dance_teacher.staffroom", "ovos.dance_teacher.calm",
+                     "ovos.dance_teacher.faces"}
     fields = {f["name"] for b in page["blocks"] if b["type"] == "form" for f in b["fields"]}
     assert "answer_questions" in fields and "practice_count" not in fields
     for lang in LANGS:
