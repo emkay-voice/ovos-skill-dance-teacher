@@ -202,15 +202,43 @@ a lesson and one for just the dance on the device, a stop button, and the settin
 
 ## Settings
 
-On the page, and in the skill's `settings.json`: `music` (true: the jam band plays), `music_volume`
-(40), `count_aloud` (true), `mirror` (true: your left on the left), `voice_ahead` (0.15 s: a count is
-said this much early, for a voice that takes a moment to start).
+On the dance teacher's page in the control panel, or in the file below.
 
 For the control panel (each answered with `.response`): `ovos.dance_teacher.dances`,
 `ovos.dance_teacher.lesson` `{id}`, `ovos.dance_teacher.start` `{id}` and `ovos.dance_teacher.stop`.
 
-**Time to think** (`answer_seconds`, 30 seconds): the questions are answered without the
-wake word – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the music plays; then the wake word is the way in.
+The questions are answered without the wake word – the listener's hybrid mode, through
+[ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening) – but never while the
+music plays; then the wake word is the way in.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-dance-teacher.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `answer_questions` | `true` | Answer questions about dancing when they're asked of the assistant, before Wikipedia, and offer a lesson |
+| `music` | `true` | The [jam band](https://github.com/emkay-voice/ovos-skill-jamband) plays in the dance's style. Without it, Emkay counts on its own |
+| `music_volume` | `40` | How loud the music is, 10–100 |
+| `count_aloud` | `true` | Count aloud |
+| `part` | `"leader"` | In couple dances: the steps of the `"leader"`, the `"follower"` or `"both"` side by side |
+| `mirror` | `true` | Mirrored, like a teacher facing you: your left foot on the left of the screen |
+| `voice_ahead` | `0.15` | Say each count this many seconds early, for a voice that takes a moment to start, 0–1.5 |
+| `answer_seconds` | `30` | How long it waits for an answer before a kind reminder, 10–300 seconds |
+| `break_seconds` | `600` | After "I need a break": how long it listens for "ready" before it wants the wake word |
+| `calm` | not set | `true` gives half as long again to answer. Not set, it follows the learner in [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), if you have it |
+
+For example, the follower's steps, and louder music:
+
+```json
+{
+  "part": "follower",
+  "music_volume": 60
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work from the next dance.
 
 ## What the jam band needs
 
