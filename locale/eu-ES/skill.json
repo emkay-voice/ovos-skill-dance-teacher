@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Dantza irakaslea",
-  "description": "Ikasi etxean dantzatzen, ahotsarekin: erritmoan pizten diren oinatzak, dantzan ari den irudi bat eta Emkay dantzaren denborak zenbatzen, jam bandak musika jotzen duen bitartean. Hasteko, baltsa, txa-txa-txa, swinga, salsa eta lerroko dantza bat.",
+  "description": "Ikasi etxean dantzatzen, ahotsarekin: erritmoan pizten diren oinatzak, dantzan ari den irudi bat eta Emkay dantzaren denborak zenbatzen, jam bandak musika jotzen duen bitartean. Hasteko, baltsa, txa-txa-txa, swinga, salsa eta lerroko dantza bat. Testuak oraindik ez dituzte profesionalek berrikusi.",
   "examples": [
     "Irakatsi iezadazu dantza.",
     "Baltsa irakatsiko al didazu?",
