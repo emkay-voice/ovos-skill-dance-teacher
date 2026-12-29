@@ -1,5 +1,8 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-dance-teacher/main/icon.png' card_color='#ff5c9a' width='50' height='50' style='vertical-align:bottom'/> Dance teacher
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 **Learn to dance at home, by voice, with steps on the screen and a band playing along.**
 
 A dance teacher for [OpenVoiceOS](https://openvoiceos.org), made for [Emkay](https://emkay.ai) and working on
